@@ -69,4 +69,78 @@ describe("embedded panel", () => {
     expect(window.location.search).toBe("");
     expect(readDonation()).toBeNull();
   });
+
+  test("thanks a monthly supporter back from a redirect and says it repeats", async () => {
+    setURL("?qj_donation=cs_test_1");
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ status: "paid", monthly: true }), {
+        headers: { "content-type": "application/json" },
+      })) as unknown as typeof fetch;
+
+    const { panel } = mount();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const thanks = Array.from(panel.querySelectorAll(".quietjar-panel__thanks"), (el) =>
+      el.textContent?.trim(),
+    );
+    expect(thanks.some((text) => text?.includes("repeats every month"))).toBe(true);
+  });
+});
+
+describe("monthly donations", () => {
+  function monthlyBox(panel: HTMLElement): HTMLInputElement | null {
+    return panel.querySelector<HTMLInputElement>(".quietjar-panel__monthly input");
+  }
+
+  function submitLabel(panel: HTMLElement): string | undefined {
+    return panel.querySelector(".quietjar-panel__submit")?.textContent?.trim();
+  }
+
+  test("offers the option unticked, and labels the amount per month once ticked", () => {
+    const { panel } = mount({ amounts: [2, 4], currency: "eur" });
+    const box = monthlyBox(panel);
+    expect(box?.checked).toBe(false);
+    expect(submitLabel(panel)).toBe("Support €4");
+
+    if (!box) throw new Error("no monthly option");
+    box.checked = true;
+    box.dispatchEvent(new Event("change"));
+    expect(submitLabel(panel)).toBe("Support €4 / month");
+  });
+
+  test("leaves the option out when the creator turned it off", () => {
+    const { panel } = mount({ monthly: false });
+    expect(monthlyBox(panel)).toBeNull();
+  });
+
+  test("asks for a monthly session only when the box is ticked", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      return new Response(JSON.stringify({ error: "rate_limited" }), { status: 429 });
+    }) as unknown as typeof fetch;
+    const stripe = window as unknown as { Stripe?: unknown };
+    stripe.Stripe = () => ({});
+
+    try {
+      const { panel } = mount({ amounts: [2, 4], currency: "eur" });
+      panel.querySelector<HTMLButtonElement>(".quietjar-panel__submit")?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      panel.querySelector<HTMLButtonElement>(".quietjar-panel__submit")?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      const box = monthlyBox(panel);
+      if (!box) throw new Error("no monthly option");
+      box.checked = true;
+      box.dispatchEvent(new Event("change"));
+      panel.querySelector<HTMLButtonElement>(".quietjar-panel__submit")?.click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect(bodies[0]?.monthly).toBeUndefined();
+      expect(bodies[1]?.monthly).toBe(true);
+    } finally {
+      delete stripe.Stripe;
+    }
+  });
 });

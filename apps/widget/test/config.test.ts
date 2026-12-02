@@ -36,6 +36,7 @@ describe("resolveConfig", () => {
       goal: "",
       goalReached: DEFAULT_GOAL_REACHED,
       amounts: amountScale(DEFAULT_CURRENCY).presets,
+      monthly: true,
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
       minimizeLabel: DEFAULT_MINIMIZE_LABEL,
@@ -63,6 +64,7 @@ describe("resolveConfig", () => {
         api: "https://api.example.com/ignored/path",
         currency: "GBP",
         amounts: [10, 2, 2, 5],
+        monthly: false,
         labels: {
           headline: "Leave a tip",
           body: "Every coffee helps",
@@ -86,6 +88,7 @@ describe("resolveConfig", () => {
       goal: "",
       goalReached: DEFAULT_GOAL_REACHED,
       amounts: [2, 5, 10],
+      monthly: false,
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
       minimizeLabel: DEFAULT_MINIMIZE_LABEL,

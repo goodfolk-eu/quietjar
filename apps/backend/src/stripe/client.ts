@@ -352,6 +352,8 @@ export interface DonationSessionInput {
   /** Goal the donation counts toward, when the widget named a usable one. */
   goalId: string | null;
   productName: string;
+  /** Charges the same amount again every month until the supporter cancels. */
+  monthly: boolean;
 }
 
 /**
@@ -359,6 +361,10 @@ export interface DonationSessionInput {
  * method logic, the widget mounts the Payment Element against the client
  * secret. Created on the connected account so the creator is the merchant of
  * record and the funds land in their balance.
+ *
+ * A monthly donation is a subscription session. Stripe then only offers the
+ * methods that can charge again later, and the metadata rides on the
+ * subscription so every later invoice still says which site it belongs to.
  */
 export async function createDonationSession(
   config: StripeConfig,
@@ -371,7 +377,7 @@ export async function createDonationSession(
   const session = await stripeClient(config).checkout.sessions.create(
     {
       ui_mode: "elements",
-      mode: "payment",
+      mode: input.monthly ? "subscription" : "payment",
       line_items: [
         {
           quantity: 1,
@@ -379,12 +385,16 @@ export async function createDonationSession(
             currency: input.currency,
             unit_amount: input.amount,
             product_data: { name: input.productName },
+            ...(input.monthly ? { recurring: { interval: "month" as const } } : {}),
           },
         },
       ],
-      // No application_fee_amount: an explicit fee overrides the platform
+      // No application fee anywhere: an explicit fee overrides the platform
       // pricing scheme, and the scheme is the only place the fee rule lives.
-      payment_intent_data: { metadata },
+      // It applies to subscription invoices too.
+      ...(input.monthly
+        ? { subscription_data: { metadata } }
+        : { payment_intent_data: { metadata } }),
       metadata,
       return_url: returnUrlWithMarker(input.returnUrl),
     },
@@ -395,6 +405,61 @@ export async function createDonationSession(
     throw new Error("Checkout Session was created without a client secret");
   }
   return { id: session.id, clientSecret: session.client_secret };
+}
+
+/**
+ * The payment intent behind a paid invoice. Invoices stopped naming it
+ * directly; it now sits in the payments list, which Stripe leaves out unless
+ * asked for.
+ */
+export async function invoicePaymentIntent(
+  config: StripeConfig,
+  accountId: string,
+  invoiceId: string,
+): Promise<string | null> {
+  const invoice = await stripeClient(config).invoices.retrieve(
+    invoiceId,
+    { expand: ["payments"] },
+    { stripeAccount: accountId },
+  );
+  for (const entry of invoice.payments?.data ?? []) {
+    const intent = entry.payment.payment_intent;
+    if (entry.status === "paid" && intent) return typeof intent === "string" ? intent : intent.id;
+  }
+  return null;
+}
+
+/**
+ * A customer portal configuration on the connected account that only lets a
+ * supporter see and cancel their monthly donation. Subscriptions live on the
+ * connected account, so the platform's own portal settings never reach them.
+ */
+export async function createPortalConfiguration(
+  config: StripeConfig,
+  accountId: string,
+): Promise<string> {
+  const configuration = await stripeClient(config).billingPortal.configurations.create(
+    {
+      features: {
+        subscription_cancel: { enabled: true, mode: "immediately" },
+        invoice_history: { enabled: true },
+      },
+    },
+    { stripeAccount: accountId },
+  );
+  return configuration.id;
+}
+
+/** Portal sessions expire within minutes, so one is made for every visit. */
+export async function createPortalSession(
+  config: StripeConfig,
+  input: { accountId: string; customerId: string; configuration: string },
+): Promise<string> {
+  const session = await stripeClient(config).billingPortal.sessions.create(
+    { customer: input.customerId, configuration: input.configuration },
+    { stripeAccount: input.accountId },
+  );
+  return session.url;
 }
 
 /**

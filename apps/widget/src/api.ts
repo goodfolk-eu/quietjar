@@ -5,6 +5,8 @@ export interface SessionRequest {
   returnUrl: string;
   /** Goal the donation should count toward; empty when none is configured. */
   goal: string;
+  /** Charge the same amount every month until the supporter cancels. */
+  monthly: boolean;
 }
 
 export interface SessionResponse {
@@ -15,7 +17,11 @@ export interface SessionResponse {
   currency: string;
 }
 
-export type DonationStatus = "paid" | "pending";
+export interface DonationStatus {
+  paid: boolean;
+  /** A monthly donation, so the thank you can say so after a redirect too. */
+  monthly: boolean;
+}
 
 export class ApiError extends Error {
   constructor(readonly code: string) {
@@ -42,6 +48,7 @@ export async function createSession(input: SessionRequest): Promise<SessionRespo
       amount: input.amount,
       returnUrl: input.returnUrl,
       ...(input.goal === "" ? {} : { goal: input.goal }),
+      ...(input.monthly ? { monthly: true } : {}),
     }),
   });
   if (!response.ok) throw new ApiError(await errorCode(response));
@@ -57,8 +64,8 @@ export async function fetchStatus(
   if (site) params.set("site", site);
   const response = await fetch(`${api}/api/pay/status?${params.toString()}`);
   if (!response.ok) throw new ApiError(await errorCode(response));
-  const body = (await response.json()) as { status?: DonationStatus };
-  return body.status === "paid" ? "paid" : "pending";
+  const body = (await response.json()) as { status?: string; monthly?: boolean };
+  return { paid: body.status === "paid", monthly: body.monthly === true };
 }
 
 export interface DonationDetailsRequest {

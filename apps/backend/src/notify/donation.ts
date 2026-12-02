@@ -50,6 +50,8 @@ function subjectName(name: string): string {
 export interface DonationEmailInput {
   amount: number;
   currency: string;
+  /** The first payment of a monthly donation; later ones are not announced. */
+  monthly: boolean;
   name: string | null;
   message: string | null;
 }
@@ -63,6 +65,10 @@ export function donationEmail(input: DonationEmailInput): { subject: string; htm
   const name = normalizeName(input.name);
   const message = present(input.message);
   const amount = formatMoney(input.amount, input.currency);
+  const headline = input.monthly
+    ? `${amount} received, every month from now on`
+    : `${amount} received`;
+  const supporter = input.monthly ? "monthly supporter" : "supporter";
 
   const origin = frontendOrigin();
   // The backend has no notion of a user's locale, so the dashboard links are
@@ -72,7 +78,7 @@ export function donationEmail(input: DonationEmailInput): { subject: string; htm
 
   const lines: string[] = [
     `<img src="${origin}/brand/lockup-blue-green-2x.png" alt="quietjar" width="197" height="63" style="display:block;border:0;margin:0 0 32px" />`,
-    `<p style="margin:0;font-size:24px;font-weight:600;color:#003399">${escapeHtml(amount)} received</p>`,
+    `<p style="margin:0;font-size:24px;font-weight:600;color:#003399">${escapeHtml(headline)}</p>`,
   ];
 
   if (name && message) {
@@ -97,7 +103,7 @@ export function donationEmail(input: DonationEmailInput): { subject: string; htm
   );
 
   return {
-    subject: name ? `${subjectName(name)} became a supporter` : "Someone became a supporter",
+    subject: name ? `${subjectName(name)} became a ${supporter}` : `Someone became a ${supporter}`,
     html: `<div style="max-width:520px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.5;color:#111827">${lines.join("")}</div>`,
   };
 }

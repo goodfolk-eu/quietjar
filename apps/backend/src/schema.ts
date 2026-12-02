@@ -60,6 +60,15 @@ const MIGRATIONS = [
     created_at INTEGER NOT NULL,
     updated_at INTEGER NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS subscriptions (
+    id TEXT PRIMARY KEY,
+    site_id TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    customer_id TEXT NOT NULL,
+    goal_id TEXT,
+    manage_token TEXT NOT NULL UNIQUE,
+    created_at INTEGER NOT NULL
+  )`,
 ];
 
 /**
@@ -71,6 +80,11 @@ const COLUMN_MIGRATIONS = [
   { table: "donations", name: "net", type: "INTEGER" },
   { table: "donations", name: "goal_id", type: "TEXT" },
   { table: "donations", name: "notified_at", type: "INTEGER" },
+  { table: "donations", name: "monthly", type: "INTEGER NOT NULL DEFAULT 0" },
+  { table: "donations", name: "subscription_id", type: "TEXT" },
+  { table: "donations", name: "supporter_notified_at", type: "INTEGER" },
+  { table: "hosted_pages", name: "monthly", type: "INTEGER NOT NULL DEFAULT 1" },
+  { table: "stripe_connections", name: "portal_configuration", type: "TEXT" },
   { table: "sites", name: "site_urls", type: "TEXT" },
 ] as const;
 

@@ -20,6 +20,9 @@ export interface Donation {
   net: number | null;
   /** Goal the donation counts toward, or null when the widget named none. */
   goalId: string | null;
+  /** One payment of a monthly donation, the first or a later one. */
+  monthly: boolean;
+  subscriptionId: string | null;
   createdAt: number;
 }
 
@@ -35,6 +38,8 @@ interface Row {
   email: string | null;
   net: number | null;
   goal_id: string | null;
+  monthly: number;
+  subscription_id: string | null;
   created_at: number;
 }
 
@@ -51,6 +56,8 @@ function toDonation(row: Row): Donation {
     email: row.email,
     net: row.net,
     goalId: row.goal_id,
+    monthly: row.monthly === 1,
+    subscriptionId: row.subscription_id,
     createdAt: row.created_at,
   };
 }
@@ -65,7 +72,8 @@ export async function getDonationBySessionId(sessionId: string): Promise<Donatio
 
 /**
  * Stripe redelivers webhooks, so the session id carries a unique constraint and
- * a repeat delivery is a no-op rather than a second donation.
+ * a repeat delivery is a no-op rather than a second donation. A later monthly
+ * payment has no checkout session of its own and is keyed by its invoice id.
  */
 export async function recordDonation(input: {
   siteId: string;
@@ -78,12 +86,18 @@ export async function recordDonation(input: {
   email: string | null;
   net: number | null;
   goalId: string | null;
+  monthly?: boolean;
+  subscriptionId?: string | null;
+  /** Leaves the creator unnotified when false, as for a later monthly payment. */
+  notifyCreator?: boolean;
 }): Promise<void> {
+  const now = Date.now();
   await libsqlClient.execute({
     sql: `INSERT INTO donations
             (id, site_id, account_id, session_id, payment_intent_id,
-             amount, currency, application_fee, email, net, goal_id, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             amount, currency, application_fee, email, net, goal_id,
+             monthly, subscription_id, notified_at, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT (session_id) DO NOTHING`,
     args: [
       randomUUID(),
@@ -97,7 +111,10 @@ export async function recordDonation(input: {
       input.email,
       input.net,
       input.goalId,
-      Date.now(),
+      input.monthly ? 1 : 0,
+      input.subscriptionId ?? null,
+      input.notifyCreator === false ? now : null,
+      now,
     ],
   });
 }
@@ -183,6 +200,7 @@ export interface PendingNotification {
   userId: string;
   amount: number;
   currency: string;
+  monthly: boolean;
   name: string | null;
   message: string | null;
 }
@@ -200,7 +218,7 @@ export async function listPendingNotifications(input: {
   limit: number;
 }): Promise<PendingNotification[]> {
   const result = await libsqlClient.execute({
-    sql: `SELECT d.session_id, s.user_id, d.amount, d.currency,
+    sql: `SELECT d.session_id, s.user_id, d.amount, d.currency, d.monthly,
                  det.name, det.message
           FROM donations d
           JOIN sites s ON s.id = d.site_id
@@ -216,6 +234,7 @@ export async function listPendingNotifications(input: {
       user_id: string;
       amount: number;
       currency: string;
+      monthly: number;
       name: string | null;
       message: string | null;
     };
@@ -224,6 +243,7 @@ export async function listPendingNotifications(input: {
       userId: row.user_id,
       amount: row.amount,
       currency: row.currency,
+      monthly: row.monthly === 1,
       name: row.name,
       message: row.message,
     };
@@ -244,10 +264,66 @@ export async function claimDonationNotice(sessionId: string, at: number): Promis
   return result.rowsAffected === 1;
 }
 
+/** A monthly payment whose supporter has not had their receipt yet. */
+export interface PendingReceipt {
+  sessionId: string;
+  siteId: string;
+  email: string;
+  amount: number;
+  currency: string;
+  manageToken: string;
+}
+
+/**
+ * Monthly payments still waiting for the supporter's receipt, oldest first.
+ * Only payments with an email and a known subscription qualify, since the
+ * receipt is mostly there to carry the link that cancels it.
+ */
+export async function listPendingReceipts(limit: number): Promise<PendingReceipt[]> {
+  const result = await libsqlClient.execute({
+    sql: `SELECT d.session_id, d.site_id, d.email, d.amount, d.currency, sub.manage_token
+          FROM donations d
+          JOIN subscriptions sub ON sub.id = d.subscription_id
+          WHERE d.monthly = 1 AND d.supporter_notified_at IS NULL AND d.email IS NOT NULL
+          ORDER BY d.created_at, d.id
+          LIMIT ?`,
+    args: [limit],
+  });
+  return result.rows.map((raw) => {
+    const row = raw as unknown as {
+      session_id: string;
+      site_id: string;
+      email: string;
+      amount: number;
+      currency: string;
+      manage_token: string;
+    };
+    return {
+      sessionId: row.session_id,
+      siteId: row.site_id,
+      email: row.email,
+      amount: row.amount,
+      currency: row.currency,
+      manageToken: row.manage_token,
+    };
+  });
+}
+
+/** Same single-winner claim as `claimDonationNotice`, for the supporter's receipt. */
+export async function claimReceipt(sessionId: string, at: number): Promise<boolean> {
+  const result = await libsqlClient.execute({
+    sql: `UPDATE donations SET supporter_notified_at = ?
+          WHERE session_id = ? AND supporter_notified_at IS NULL`,
+    args: [at, sessionId],
+  });
+  return result.rowsAffected === 1;
+}
+
 /** One row of the dashboard's recent list, with the supporter's details. */
 export interface RecentDonation {
   amount: number;
   currency: string;
+  monthly: boolean;
   createdAt: number;
   email: string | null;
   name: string | null;
@@ -265,7 +341,7 @@ export async function listDonations(input: {
   offset: number;
 }): Promise<RecentDonation[]> {
   const result = await libsqlClient.execute({
-    sql: `SELECT d.amount, d.currency, d.created_at, d.email,
+    sql: `SELECT d.amount, d.currency, d.monthly, d.created_at, d.email,
                  det.name, det.message
           FROM donations d
           LEFT JOIN donation_details det ON det.session_id = d.session_id
@@ -278,6 +354,7 @@ export async function listDonations(input: {
     const row = raw as unknown as {
       amount: number;
       currency: string;
+      monthly: number;
       created_at: number;
       email: string | null;
       name: string | null;
@@ -286,6 +363,7 @@ export async function listDonations(input: {
     return {
       amount: row.amount,
       currency: row.currency,
+      monthly: row.monthly === 1,
       createdAt: row.created_at,
       email: row.email,
       name: row.name,

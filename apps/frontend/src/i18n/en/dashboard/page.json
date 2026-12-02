@@ -36,6 +36,8 @@
     "goalNone": "No goal",
     "goalEmpty": "You have no goals yet.",
     "goalEmptyLink": "Add one",
+    "monthly": "Offer monthly giving",
+    "monthlyHint": "Supporters can tick a box to give the same amount every month until they cancel.",
     "imagesTitle": "Images",
     "avatar": "Avatar",
     "avatarHint": "Square works best. PNG, JPEG or WebP. Large images are scaled down for you.",

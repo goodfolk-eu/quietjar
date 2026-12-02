@@ -102,6 +102,9 @@ export const stripeState = {
   /** The connected account's balance, in minor units. */
   balance: { available: 0, pending: 0, currency: "eur" },
   throwOnPayout: null as Error | null,
+  /** The payment intent a paid invoice resolves to. */
+  invoicePaymentIntent: "pi_invoice" as string | null,
+  portalUrl: "https://billing.stripe.test/session",
 };
 
 function account() {
@@ -183,6 +186,18 @@ mock.module("../src/stripe/client", () => ({
     record("createPayout", { accountId, amount, currency });
     if (stripeState.throwOnPayout) throw stripeState.throwOnPayout;
   },
+  invoicePaymentIntent: async (_config: unknown, accountId: string, invoiceId: string) => {
+    record("invoicePaymentIntent", { accountId, invoiceId });
+    return stripeState.invoicePaymentIntent;
+  },
+  createPortalConfiguration: async (_config: unknown, accountId: string) => {
+    record("createPortalConfiguration", { accountId });
+    return `bpc_${accountId}`;
+  },
+  createPortalSession: async (_config: unknown, input: unknown) => {
+    record("createPortalSession", input);
+    return stripeState.portalUrl;
+  },
   retrieveDonationSession: async (_config: unknown, accountId: string, sessionId: string) => {
     record("retrieveDonationSession", { accountId, sessionId });
     return stripeState.donationSession;
@@ -202,6 +217,8 @@ export function resetStripe(): void {
   stripeState.donationSession = null;
   stripeState.balance = { available: 0, pending: 0, currency: "eur" };
   stripeState.throwOnPayout = null;
+  stripeState.invoicePaymentIntent = "pi_invoice";
+  stripeState.portalUrl = "https://billing.stripe.test/session";
 }
 
 export function calledWith(name: string): unknown | undefined {

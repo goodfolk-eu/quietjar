@@ -382,6 +382,20 @@ export function widgetStyles(color: string, labelFontFamily: string): string {
       font-family: inherit;
       font-size: 15px;
     }
+    .quietjar-panel__monthly {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .quietjar-panel__monthly input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: ${color};
+    }
     .quietjar-panel__field {
       width: 100%;
       box-sizing: border-box;

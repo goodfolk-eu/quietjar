@@ -168,8 +168,8 @@ export function mountPanel(config: ResolvedConfig, target: HTMLElement): HTMLEle
       site: config.site,
       sessionId,
       donationHideDays: null,
-    }).then((paid) => {
-      if (paid) container.showThanks(sessionId);
+    }).then((donation) => {
+      if (donation) container.showThanks(sessionId, donation.monthly);
     });
   }
   return host;

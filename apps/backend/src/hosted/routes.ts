@@ -65,6 +65,7 @@ function view(page: HostedPage) {
     coverUrl: imagePath(page.coverKey),
     color: page.color,
     goalId: page.goalId,
+    monthly: page.monthly,
   };
 }
 
@@ -152,6 +153,7 @@ export const hostedRoutes = new Elysia({ prefix: "/api/hosted" })
         description: optionalText(body.description),
         color: body.color?.toLowerCase() ?? null,
         goalId: body.goalId,
+        monthly: body.monthly ?? page.monthly,
       };
       if (!(await updateHostedPage(site.id, input))) {
         set.status = 409;
@@ -178,6 +180,7 @@ export const hostedRoutes = new Elysia({ prefix: "/api/hosted" })
         description: t.Nullable(t.String({ maxLength: MAX_DESCRIPTION_LENGTH })),
         color: t.Nullable(t.String({ maxLength: 7 })),
         goalId: t.Nullable(t.String({ maxLength: 64 })),
+        monthly: t.Optional(t.Boolean()),
       }),
     },
   )
@@ -275,6 +278,7 @@ export const publicHostedRoutes = new Elysia({ prefix: "/api/hosted" })
           site: site.publicKey,
           currency: site.currency,
           goalId: goal?.id ?? null,
+          monthly: page.monthly,
           acceptingPayments: connection?.onboarding?.identity === "done",
         },
       };

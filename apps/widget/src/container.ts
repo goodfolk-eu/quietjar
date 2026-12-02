@@ -14,6 +14,10 @@ const PAYMENT_SLOT = "quietjar-payment";
 const FOOTER_URL = "https://quietjar.com";
 const FOOTER_LABEL = "Powered by QuietJar";
 const LOADING_MESSAGE = "Loading the payment form...";
+const MONTHLY_LABEL = "Make this a monthly donation";
+const MONTHLY_SUFFIX = " / month";
+const MONTHLY_THANKS =
+  "Your donation repeats every month. We emailed you a link to manage or cancel it.";
 
 const MESSAGES: Record<string, string> = {
   blocked: "This site's security policy blocks the payment form.",
@@ -60,7 +64,7 @@ export interface PaymentContainer {
   /** With `modal` the panel centers over a backdrop instead of anchoring to the widget. */
   open(options?: { modal?: boolean }): void;
   close(): void;
-  showThanks(sessionId?: string): void;
+  showThanks(sessionId?: string, monthly?: boolean): void;
   isOpen(): boolean;
 }
 
@@ -115,6 +119,9 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
   // The middle preset is the default: the first reads as the cheap-out option,
   // and anchoring one step up nudges the typical tip without forcing it.
   let amount = config.amounts[1] ?? config.amounts[0];
+  // Kept across the back button, so returning to change the amount does not
+  // quietly turn a monthly donation back into a one-off.
+  let monthly = false;
   const mountedElements: StripeElement[] = [];
   const lightMounts: HTMLElement[] = [];
 
@@ -300,7 +307,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
       const valid = amount >= scale.min && amount <= scale.max;
       submit.disabled = !valid;
       submit.textContent = valid
-        ? `${config.actionLabel} ${formatAmount(amount, config.currency)}`
+        ? `${config.actionLabel} ${priceLabel(formatAmount(amount, config.currency))}`
         : config.actionLabel;
     }
 
@@ -352,8 +359,29 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     });
 
     syncSubmit();
-    body.append(choices, custom, submit);
+    body.append(choices, custom);
+    if (config.monthly) body.append(monthlyToggle(syncSubmit));
+    body.append(submit);
     reposition();
+  }
+
+  /** Only a ticked box makes the donation monthly; it never starts ticked. */
+  function monthlyToggle(onChange: () => void): HTMLLabelElement {
+    const label = document.createElement("label");
+    label.className = "quietjar-panel__monthly";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = monthly;
+    box.addEventListener("change", () => {
+      monthly = box.checked;
+      onChange();
+    });
+    label.append(box, MONTHLY_LABEL);
+    return label;
+  }
+
+  function priceLabel(price: string): string {
+    return monthly ? `${price}${MONTHLY_SUFFIX}` : price;
   }
 
   function renderMessage(className: string, text: string): HTMLParagraphElement {
@@ -376,23 +404,29 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     reposition();
   }
 
-  function showThanks(sessionId?: string): void {
+  function showThanks(sessionId?: string, monthlyDonation = false): void {
     donated = true;
     teardownPaymentElement();
     if (sessionId === undefined || sessionId === "") {
-      body.replaceChildren(renderMessage("quietjar-panel__thanks", config.thanksLabel));
+      body.replaceChildren(...thanksMessages(monthlyDonation));
       reposition();
       return;
     }
-    renderDetailsStep(sessionId);
+    renderDetailsStep(sessionId, monthlyDonation);
+  }
+
+  function thanksMessages(monthlyDonation: boolean): HTMLParagraphElement[] {
+    const thanks = renderMessage("quietjar-panel__thanks", config.thanksLabel);
+    if (!monthlyDonation) return [thanks];
+    return [thanks, renderMessage("quietjar-panel__thanks", MONTHLY_THANKS)];
   }
 
   /**
    * The donation is already done; these fields are a note the supporter can
    * skip by closing the panel. The limits mirror the server's.
    */
-  function renderDetailsStep(sessionId: string): void {
-    body.replaceChildren(renderMessage("quietjar-panel__thanks", config.thanksLabel));
+  function renderDetailsStep(sessionId: string, monthlyDonation: boolean): void {
+    body.replaceChildren(...thanksMessages(monthlyDonation));
 
     const name = document.createElement("input");
     name.className = "quietjar-panel__field";
@@ -476,6 +510,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     body.replaceChildren(renderMessage("quietjar-panel__loading", LOADING_MESSAGE));
     reposition();
 
+    const chosenMonthly = monthly;
     try {
       const stripeConstructor = await loadStripe();
       const session = await createSession({
@@ -484,6 +519,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
         amount: chosen,
         returnUrl: returnUrl(),
         goal: config.goal,
+        monthly: chosenMonthly,
       });
 
       const stripe = stripeConstructor(session.publishableKey, { stripeAccount: session.account });
@@ -505,7 +541,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
       pay.type = "button";
       pay.className = "quietjar-panel__submit";
       pay.disabled = true;
-      pay.textContent = `${config.actionLabel} ${formatAmount(chosen, config.currency)}`;
+      pay.textContent = `${config.actionLabel} ${priceLabel(formatAmount(chosen, config.currency))}`;
       const error = renderMessage("quietjar-panel__error", "");
       error.hidden = true;
       body.append(pay, error);
@@ -513,7 +549,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
       // Stripe owns the total once the session exists, so the button label
       // follows the session rather than the amount we asked for.
       checkout.on("change", (state) => {
-        pay.textContent = `${config.actionLabel} ${state.total.total.amount}`;
+        pay.textContent = `${config.actionLabel} ${priceLabel(state.total.total.amount)}`;
       });
 
       // The session cannot confirm without an email, and the Contact Details
@@ -551,7 +587,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
         // left for the bank by the time confirm settles. An embedded panel is
         // not on the creator's site, so there is no widget there to step back.
         if (!embedded) persistDonation(config.site, new Date(), config.donationHideDays);
-        showThanks(session.sessionId);
+        showThanks(session.sessionId, chosenMonthly);
       });
     } catch (err) {
       renderError(messageFor(err));
@@ -565,7 +601,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     back.addEventListener("click", renderAmountStep);
     const label = document.createElement("span");
     label.className = "quietjar-panel__amount-label";
-    label.textContent = formatAmount(chosen, config.currency);
+    label.textContent = priceLabel(formatAmount(chosen, config.currency));
     row.append(back, label);
     return row;
   }

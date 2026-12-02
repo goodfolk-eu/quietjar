@@ -144,6 +144,14 @@ const images = [
           </p>
         </div>
 
+        <div class="mt-4">
+          <label for="qj-hosted-monthly" class="flex items-center gap-2.5 text-sm font-medium text-gray-700">
+            <input id="qj-hosted-monthly" type="checkbox" checked class="size-4 accent-gray-800" />
+            {hosted.monthly}
+          </label>
+          <p class={hintClass}>{hosted.monthlyHint}</p>
+        </div>
+
         <p id="qj-hosted-status" class="mt-4 text-xs text-gray-500" role="status" aria-live="polite"></p>
       </section>
 
@@ -244,6 +252,7 @@ const images = [
     coverUrl: string | null;
     color: string | null;
     goalId: string | null;
+    monthly: boolean;
   }
 
   type ImageKind = "avatar" | "cover";
@@ -267,6 +276,7 @@ const images = [
   const descriptionEl = document.getElementById("qj-hosted-description") as HTMLTextAreaElement | null;
   const goalEl = document.getElementById("qj-hosted-goal") as HTMLSelectElement | null;
   const goalEmptyEl = document.getElementById("qj-hosted-goal-empty");
+  const monthlyEl = document.getElementById("qj-hosted-monthly") as HTMLInputElement | null;
   const statusEl = document.getElementById("qj-hosted-status");
   const pickerEl = document.getElementById("qj-hosted-color-picker") as HTMLInputElement | null;
   const hexEl = document.getElementById("qj-hosted-color-hex") as HTMLInputElement | null;
@@ -286,6 +296,7 @@ const images = [
     descriptionEl &&
     goalEl &&
     goalEmptyEl &&
+    monthlyEl &&
     statusEl &&
     pickerEl &&
     hexEl
@@ -305,6 +316,7 @@ const images = [
     const descriptionInput = descriptionEl;
     const goalSelect = goalEl;
     const goalEmpty = goalEmptyEl;
+    const monthlyToggle = monthlyEl;
     const status = statusEl;
     const picker = pickerEl;
     const hexInput = hexEl;
@@ -375,6 +387,7 @@ const images = [
       titleInput.value = current.title ?? "";
       descriptionInput.value = current.description ?? "";
       goalSelect.value = current.goalId ?? "";
+      monthlyToggle.checked = current.monthly;
       const color = current.color ?? defaultColor;
       hexInput.value = color;
       syncColor(color);
@@ -431,6 +444,7 @@ const images = [
         description: descriptionInput.value,
         color: chosenColor(),
         goalId: goalSelect.value === "" ? null : goalSelect.value,
+        monthly: monthlyToggle.checked,
       });
       const saved = error ? undefined : data?.page;
       if (!saved) {
@@ -500,6 +514,7 @@ const images = [
       input.addEventListener("input", scheduleSave);
     }
     goalSelect.addEventListener("change", scheduleSave);
+    monthlyToggle.addEventListener("change", scheduleSave);
 
     function setColor(value: string, syncHex: boolean): void {
       if (syncHex) hexInput.value = value;

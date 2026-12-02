@@ -50,9 +50,10 @@ export function clearReturnParam(): void {
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * Resolves true when the supporter came back from a redirect payment that went
- * through. The marker is cleared either way: a failed or abandoned payment
- * should not keep asking on every navigation.
+ * Resolves with the donation when the supporter came back from a redirect
+ * payment that went through, and null otherwise. The marker is cleared either
+ * way: a failed or abandoned payment should not keep asking on every
+ * navigation.
  */
 export async function resolveReturn(options: {
   api: string;
@@ -60,15 +61,16 @@ export async function resolveReturn(options: {
   sessionId: string;
   /** Null skips remembering the donation, for a panel that is not on the creator's site. */
   donationHideDays: number | null;
-}): Promise<boolean> {
+}): Promise<{ monthly: boolean } | null> {
   for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
     try {
-      if ((await fetchStatus(options.api, options.sessionId, options.site)) === "paid") {
+      const status = await fetchStatus(options.api, options.sessionId, options.site);
+      if (status.paid) {
         if (options.donationHideDays !== null) {
           persistDonation(options.site, new Date(), options.donationHideDays);
         }
         clearReturnParam();
-        return true;
+        return { monthly: status.monthly };
       }
     } catch {
       // A transient failure is indistinguishable from a slow webhook here, so
@@ -77,5 +79,5 @@ export async function resolveReturn(options: {
     if (attempt < ATTEMPTS - 1) await wait(RETRY_DELAY_MS);
   }
   clearReturnParam();
-  return false;
+  return null;
 }

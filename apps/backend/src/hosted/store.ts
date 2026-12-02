@@ -12,6 +12,8 @@ export interface HostedPage {
   /** Null means the page uses the default accent colour. */
   color: string | null;
   goalId: string | null;
+  /** Whether supporters are offered to make their donation monthly. */
+  monthly: boolean;
 }
 
 interface Row {
@@ -24,6 +26,7 @@ interface Row {
   cover_key: string | null;
   color: string | null;
   goal_id: string | null;
+  monthly: number;
 }
 
 function toHostedPage(row: Row): HostedPage {
@@ -37,6 +40,7 @@ function toHostedPage(row: Row): HostedPage {
     coverKey: row.cover_key,
     color: row.color,
     goalId: row.goal_id,
+    monthly: row.monthly !== 0,
   };
 }
 
@@ -104,6 +108,7 @@ export async function ensureHostedPage(siteId: string, displayName: string): Pro
         coverKey: null,
         color: null,
         goalId: null,
+        monthly: true,
       };
     } catch (err) {
       if (!isUniqueViolation(err)) throw err;
@@ -122,6 +127,7 @@ export interface HostedPageUpdate {
   description: string | null;
   color: string | null;
   goalId: string | null;
+  monthly: boolean;
 }
 
 /** False when the handle was taken by someone else in the meantime. */
@@ -130,7 +136,7 @@ export async function updateHostedPage(siteId: string, input: HostedPageUpdate):
     await libsqlClient.execute({
       sql: `UPDATE hosted_pages
               SET handle = ?, display_name = ?, title = ?, description = ?, color = ?, goal_id = ?,
-                  updated_at = ?
+                  monthly = ?, updated_at = ?
             WHERE site_id = ?`,
       args: [
         input.handle,
@@ -139,6 +145,7 @@ export async function updateHostedPage(siteId: string, input: HostedPageUpdate):
         input.description,
         input.color,
         input.goalId,
+        input.monthly ? 1 : 0,
         Date.now(),
         siteId,
       ],

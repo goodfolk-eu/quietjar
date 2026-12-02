@@ -7,6 +7,7 @@ import { feedbackRoutes } from "./feedback/routes";
 import { goalRoutes, publicGoalRoutes } from "./goals/routes";
 import { hostedRoutes, publicHostedRoutes } from "./hosted/routes";
 import { sendPendingDonationEmails } from "./notify/donation";
+import { sendPendingReceipts } from "./notify/receipt";
 import { payRoutes } from "./pay/routes";
 import { settlePendingDonations } from "./pay/settle";
 import { ensureSchema } from "./schema";
@@ -116,6 +117,14 @@ export const app = new Elysia()
       pattern: Patterns.EVERY_5_MINUTES,
       protect: true,
       run: () => void sendPendingDonationEmails(),
+    }),
+  )
+  .use(
+    cron({
+      name: "supporterReceipts",
+      pattern: Patterns.EVERY_MINUTE,
+      protect: true,
+      run: () => void sendPendingReceipts(),
     }),
   )
   .use(

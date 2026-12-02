@@ -112,6 +112,10 @@ export const SUPPORTED_COUNTRIES = Object.keys(BY_COUNTRY) as Country[];
  * in your country" before the creator clicks. Stripe stays the authority: a
  * capability request that comes back `unsupported` is still handled.
  *
+ * SEPA Direct Debit is here for monthly donations: one started with iDEAL or
+ * Bancontact is charged through it after the first payment, so it shares
+ * iDEAL's countries.
+ *
  * Only iDEAL adds verification requirements beyond card payments. Methods that
  * charge the connected account a standing fee are deliberately absent, because
  * the creator is promised one deduction per donation and nothing else.
@@ -122,6 +126,48 @@ export const SUPPORTED_COUNTRIES = Object.keys(BY_COUNTRY) as Country[];
  */
 const CAPABILITY_COUNTRIES = {
   ideal_payments: new Set<string>([
+    "AT",
+    "AU",
+    "BE",
+    "BG",
+    "CA",
+    "CH",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GB",
+    "GI",
+    "GR",
+    "HK",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "JP",
+    "LI",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "MX",
+    "NL",
+    "NO",
+    "NZ",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SG",
+    "SI",
+    "SK",
+    "US",
+  ]),
+  sepa_debit_payments: new Set<string>([
     "AT",
     "AU",
     "BE",

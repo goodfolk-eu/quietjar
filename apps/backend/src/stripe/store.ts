@@ -72,3 +72,23 @@ export async function deleteConnection(userId: string): Promise<void> {
     args: [userId],
   });
 }
+
+/** The customer portal configuration made for this account, once one exists. */
+export async function getPortalConfiguration(accountId: string): Promise<string | null> {
+  const result = await libsqlClient.execute({
+    sql: "SELECT portal_configuration FROM stripe_connections WHERE account_id = ?",
+    args: [accountId],
+  });
+  const row = result.rows[0] as unknown as { portal_configuration: string | null } | undefined;
+  return row?.portal_configuration ?? null;
+}
+
+export async function savePortalConfiguration(
+  accountId: string,
+  configuration: string,
+): Promise<void> {
+  await libsqlClient.execute({
+    sql: "UPDATE stripe_connections SET portal_configuration = ? WHERE account_id = ?",
+    args: [configuration, accountId],
+  });
+}

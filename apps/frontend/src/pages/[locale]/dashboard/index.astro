@@ -25,6 +25,7 @@ const buttonClass =
       data-i18n={JSON.stringify({
         anonymous: home.anonymous,
         noMessage: home.noMessage,
+        monthly: home.monthly,
         empty: home.empty,
         error: home.error,
       })}
@@ -66,12 +67,14 @@ const buttonClass =
     anonymous: string;
     empty: string;
     error: string;
+    monthly: string;
     noMessage: string;
   }
 
   interface RecentDonation {
     amount: number;
     currency: string;
+    monthly: boolean;
     createdAt: number;
     email: string | null;
     name: string | null;
@@ -119,6 +122,13 @@ const buttonClass =
       const name = document.createElement("span");
       name.className = "text-sm font-medium text-gray-800";
       name.textContent = donation.name ?? copy.anonymous;
+      if (donation.monthly) {
+        const badge = document.createElement("span");
+        badge.className =
+          "ms-2 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 align-middle";
+        badge.textContent = copy.monthly;
+        name.append(badge);
+      }
       const amount = document.createElement("span");
       amount.className = "text-sm font-medium text-gray-800 tabular-nums";
       amount.textContent = formatMoney(donation.amount, donation.currency);

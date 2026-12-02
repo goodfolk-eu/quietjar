@@ -52,6 +52,8 @@
     },
     "actionLabel": "Button label",
     "actionLabelHint": "Text on the card's button. Only used when a body is set.",
+    "monthly": "Offer monthly giving",
+    "monthlyHint": "Supporters can tick a box to give the same amount every month until they cancel.",
     "closeEnabled": "Close button",
     "closeEnabledHint": "Show the control visitors can use to hide the widget.",
     "donationHideDays": "Hide after a donation",

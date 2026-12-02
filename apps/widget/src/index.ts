@@ -81,10 +81,10 @@ export async function mount(): Promise<void> {
     site: config.site,
     sessionId,
     donationHideDays: config.donationHideDays,
-  }).then((paid) => {
-    if (!paid) return;
+  }).then((donation) => {
+    if (!donation) return;
     container.open();
-    container.showThanks(sessionId);
+    container.showThanks(sessionId, donation.monthly);
   });
 }
 

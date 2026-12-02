@@ -67,3 +67,5 @@ export const sessionsPerSite = new RateLimiter(60, 60_000);
 export const detailsPerIp = new RateLimiter(10, 60_000);
 /** Status can hit the Stripe API when our own record has not landed yet. */
 export const statusPerIp = new RateLimiter(30, 60_000);
+/** Every manage link visit asks Stripe for a new portal session. */
+export const managePerIp = new RateLimiter(10, 60_000);

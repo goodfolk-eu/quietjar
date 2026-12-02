@@ -196,6 +196,7 @@ const copy = dictionary("en").hosted;
         site: string;
         currency: string;
         goalId: string | null;
+        monthly: boolean;
         acceptingPayments: boolean;
       }
 
@@ -302,6 +303,7 @@ const copy = dictionary("en").hosted;
                 currency: data.currency,
                 api: API_ORIGIN,
                 goal: data.goalId ?? undefined,
+                monthly: data.monthly,
                 labels: { headline: title, action: copy.payAction },
                 style: { color, font: "inherit" },
               }),

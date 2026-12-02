@@ -27,6 +27,8 @@ export interface QuietJarConfig {
   goalReached?: GoalReachedMode;
   /** Amounts offered in the payment container, in major units. */
   amounts?: number[];
+  /** Offers supporters to make their donation monthly. On unless set to false. */
+  monthly?: boolean;
   labels?: {
     headline?: string;
     icon?: string;
@@ -65,6 +67,8 @@ export interface ResolvedConfig {
   /** What the widget does once the goal is reached. */
   goalReached: GoalReachedMode;
   amounts: number[];
+  /** Whether the amount step offers to make the donation monthly. */
+  monthly: boolean;
   /** Shown in the container once a tip succeeds. */
   thanksLabel: string;
   /** Label for the free-entry amount option. */
@@ -206,6 +210,7 @@ export function resolveConfig(input: QuietJarConfig | undefined): ResolvedConfig
       ? (goalReached as GoalReachedMode)
       : DEFAULT_GOAL_REACHED,
     amounts: resolveAmounts(input?.amounts, currency),
+    monthly: input?.monthly !== false,
     thanksLabel: label(input?.labels?.thanks, DEFAULT_THANKS_LABEL),
     otherLabel: label(input?.labels?.other, DEFAULT_OTHER_LABEL),
     minimizeLabel: label(input?.labels?.minimize, DEFAULT_MINIMIZE_LABEL),

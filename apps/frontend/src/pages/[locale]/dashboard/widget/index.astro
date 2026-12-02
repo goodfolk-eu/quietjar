@@ -233,6 +233,14 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
           />
         </div>
 
+        <div class="mt-6">
+          <label for="qj-monthly" class="flex items-center gap-2.5 text-sm font-medium text-gray-700">
+            <input id="qj-monthly" type="checkbox" checked class="size-4 accent-gray-800" />
+            {widget.monthly}
+          </label>
+          <p class="mt-1 text-xs text-gray-500">{widget.monthlyHint}</p>
+        </div>
+
         <button
           type="button"
           data-hs-collapse="#qj-advanced"
@@ -689,6 +697,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
   const hexInput = document.getElementById("qj-color-hex") as HTMLInputElement | null;
   const fontSelect = document.getElementById("qj-font") as HTMLSelectElement | null;
   const closeToggle = document.getElementById("qj-close") as HTMLInputElement | null;
+  const monthlyToggle = document.getElementById("qj-monthly") as HTMLInputElement | null;
   const closeAfterSelect = document.getElementById("qj-close-after") as HTMLSelectElement | null;
   const closeDaysInput = document.getElementById("qj-close-days") as HTMLInputElement | null;
   const closeDaysWrap = document.getElementById("qj-close-days-wrap");
@@ -719,6 +728,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
     hexInput &&
     fontSelect &&
     closeToggle &&
+    monthlyToggle &&
     closeAfterSelect &&
     closeDaysInput &&
     closeDaysWrap &&
@@ -779,6 +789,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
       donationHideDays: "",
       goal: "",
       goalReached: DEFAULT_GOAL_REACHED as GoalReachedMode,
+      monthly: true,
     };
 
     const cornerButtons = root.querySelectorAll<HTMLButtonElement>("[data-corner]");
@@ -809,6 +820,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
         },
         donation: { hideDays: numeric(state.donationHideDays) },
         position: { corner: state.corner },
+        monthly: state.monthly,
         goal: state.goal,
         // The preview keeps the bar whatever the setting says: a goal that is
         // already met would otherwise empty the frame the owner is styling in.
@@ -836,6 +848,8 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
         },
         donation: { hideDays: config.donationHideDays },
         position: { corner: config.corner },
+        // Monthly giving is on unless the snippet says otherwise.
+        ...(config.monthly ? {} : { monthly: false }),
         // Read off the state rather than the resolved config, which the
         // preview pins to "show-with-bar".
         ...(config.goal === "" ? {} : { goal: config.goal, goalReached: state.goalReached }),
@@ -1011,6 +1025,11 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
 
     fontSelect.addEventListener("change", () => {
       state.font = fontSelect.value as FontChoice;
+      render();
+    });
+
+    monthlyToggle.addEventListener("change", () => {
+      state.monthly = monthlyToggle.checked;
       render();
     });
 

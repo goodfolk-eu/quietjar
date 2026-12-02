@@ -2,7 +2,7 @@ import { Elysia, t } from "elysia";
 import { auth } from "../auth";
 import { defaultDisplayName, ensureHostedPage } from "../hosted/store";
 import { businessUrlFor } from "../hosted/url";
-import { recordCompletedDonation } from "../pay/record";
+import { recordCompletedDonation, recordMonthlyPayment } from "../pay/record";
 import { localMethodCapabilities, payoutMinimum } from "../sites/currency";
 import { getSiteByUserId } from "../sites/store";
 import {
@@ -425,6 +425,9 @@ export const stripeRoutes = new Elysia({ prefix: "/api/stripe" })
         event.type === "checkout.session.async_payment_succeeded"
       ) {
         await recordCompletedDonation(event.data.object, event.account);
+      }
+      if (event.type === "invoice.paid") {
+        await recordMonthlyPayment(event.data.object, event.account);
       }
 
       return { received: true };

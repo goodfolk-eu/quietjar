@@ -1,15 +1,57 @@
 import type Stripe from "stripe";
-import { goalForSite } from "../goals/store";
+import { activeGoalForSite, goalForSite } from "../goals/store";
 import { getSiteByPublicKey } from "../sites/store";
-import { chargeAmounts, stripeConfigFromEnv } from "../stripe/client";
+import {
+  type ChargeAmounts,
+  chargeAmounts,
+  invoicePaymentIntent,
+  type StripeConfig,
+  stripeConfigFromEnv,
+} from "../stripe/client";
 import { recordDonation } from "./store";
+import { getSubscription, saveSubscription } from "./subscriptions";
+
+function idOf(value: string | { id: string } | null | undefined): string | null {
+  if (!value) return null;
+  return typeof value === "string" ? value : value.id;
+}
+
+/**
+ * The settled figures are read back rather than computed: the platform pricing
+ * scheme is the only place the fee rule lives, and restating it here would be a
+ * second copy free to drift from it. A donation Stripe cannot tell us about
+ * still records, with both figures left unknown rather than guessed; the settle
+ * sweep and `backfill-donation.ts` fill them in later.
+ */
+async function settledAmounts(
+  config: StripeConfig | undefined,
+  accountId: string,
+  paymentIntentId: string | null,
+): Promise<ChargeAmounts | null> {
+  if (!config || paymentIntentId === null) return null;
+  return chargeAmounts(config, accountId, paymentIntentId).catch(() => null);
+}
+
+/** A monthly session is paid through its first invoice, which holds the payment intent. */
+async function sessionPaymentIntent(
+  config: StripeConfig | undefined,
+  session: Stripe.Checkout.Session,
+  accountId: string,
+): Promise<string | null> {
+  if (session.mode !== "subscription") return idOf(session.payment_intent);
+  const invoiceId = idOf(session.invoice);
+  if (!config || invoiceId === null) return null;
+  return invoicePaymentIntent(config, accountId, invoiceId).catch(() => null);
+}
 
 /**
  * The site key rides on the session metadata because the connected account on
  * its own does not say which of the creator's sites the donation came from.
  *
  * Shared by the webhook and the backfill command, so a donation recovered by
- * hand is stored exactly like one that arrived on its own.
+ * hand is stored exactly like one that arrived on its own. The first payment
+ * of a monthly donation comes through here too: it is keyed by the session,
+ * so the name and message from the thank-you step still find it.
  */
 export async function recordCompletedDonation(
   session: Stripe.Checkout.Session,
@@ -28,27 +70,100 @@ export async function recordCompletedDonation(
   const goalId = session.metadata?.quietjar_goal;
   const goal = goalId ? await goalForSite(goalId, site.id) : null;
 
-  // The settled figures are read back rather than computed: the platform
-  // pricing scheme is the only place the fee rule lives, and restating it here
-  // would be a second copy free to drift from it. A donation Stripe cannot tell
-  // us about still records, with both figures left unknown rather than guessed;
-  // `backfill-donation.ts` re-runs this to fill them in.
+  const subscriptionId = session.mode === "subscription" ? idOf(session.subscription) : null;
+  const customerId = idOf(session.customer);
+  if (subscriptionId !== null && customerId !== null) {
+    await saveSubscription({
+      id: subscriptionId,
+      siteId: site.id,
+      accountId,
+      customerId,
+      goalId: goal?.id ?? null,
+    });
+  }
+
   const config = stripeConfigFromEnv();
-  const settled =
-    config && typeof session.payment_intent === "string"
-      ? await chargeAmounts(config, accountId, session.payment_intent).catch(() => null)
-      : null;
+  const paymentIntentId = await sessionPaymentIntent(config, session, accountId);
+  const settled = await settledAmounts(config, accountId, paymentIntentId);
 
   await recordDonation({
     siteId: site.id,
     accountId,
     sessionId: session.id,
-    paymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : null,
+    paymentIntentId,
     amount: session.amount_total,
     currency: session.currency,
     applicationFee: settled?.applicationFee ?? null,
     email: session.customer_details?.email ?? null,
     net: settled?.net ?? null,
     goalId: goal?.id ?? null,
+    monthly: subscriptionId !== null,
+    subscriptionId,
+  });
+}
+
+/**
+ * A later payment of a monthly donation. The first one is recorded from its
+ * checkout session instead, so only the renewals are taken here.
+ *
+ * It counts toward the goal the supporter signed up under for as long as that
+ * goal is live; once it is archived the money still arrives, toward no goal.
+ * The creator heard about the donation when it started, so a renewal is not
+ * announced again.
+ */
+export async function recordMonthlyPayment(
+  invoice: Stripe.Invoice,
+  accountId: string | undefined,
+): Promise<void> {
+  if (invoice.billing_reason !== "subscription_cycle" || !accountId) return;
+  const details = invoice.parent?.subscription_details;
+  const siteKey = details?.metadata?.quietjar_site;
+  const subscriptionId = details ? idOf(details.subscription) : null;
+  const invoiceId = invoice.id;
+  if (!siteKey || subscriptionId === null || !invoiceId || invoice.amount_paid <= 0) return;
+
+  const site = await getSiteByPublicKey(siteKey);
+  if (!site) return;
+
+  // The row is written with the first payment. Should that webhook have been
+  // lost, the invoice carries enough to rebuild it, so the supporter still
+  // gets a working link to cancel.
+  let subscription = await getSubscription(subscriptionId);
+  const customerId = idOf(invoice.customer);
+  if (!subscription && customerId !== null) {
+    const goalId = details?.metadata?.quietjar_goal;
+    const goal = goalId ? await goalForSite(goalId, site.id) : null;
+    await saveSubscription({
+      id: subscriptionId,
+      siteId: site.id,
+      accountId,
+      customerId,
+      goalId: goal?.id ?? null,
+    });
+    subscription = await getSubscription(subscriptionId);
+  }
+
+  const goal = subscription?.goalId ? await activeGoalForSite(subscription.goalId, site.id) : null;
+
+  const config = stripeConfigFromEnv();
+  const paymentIntentId = config
+    ? await invoicePaymentIntent(config, accountId, invoiceId).catch(() => null)
+    : null;
+  const settled = await settledAmounts(config, accountId, paymentIntentId);
+
+  await recordDonation({
+    siteId: site.id,
+    accountId,
+    sessionId: invoiceId,
+    paymentIntentId,
+    amount: invoice.amount_paid,
+    currency: invoice.currency,
+    applicationFee: settled?.applicationFee ?? null,
+    email: invoice.customer_email,
+    net: settled?.net ?? null,
+    goalId: goal?.id ?? null,
+    monthly: true,
+    subscriptionId,
+    notifyCreator: false,
   });
 }
