@@ -51,6 +51,20 @@
         "caption": "Apple Pay and Google Pay appear on devices that support them."
       }
     },
+    "monthly": {
+      "eyebrow": "Monthly giving",
+      "title": "Let your regulars give every month.",
+      "description": "Supporters tick one box to make their donation monthly. The same amount comes in every month until they cancel, so a monthly goal starts filling the moment it resets.",
+      "bullets": [
+        "Each monthly payment counts toward your goal",
+        "Supporters cancel any time from the link in their receipt, with no account needed",
+        "Prefer one-off donations only? Switch it off in your dashboard"
+      ],
+      "mock": {
+        "alt": "The QuietJar checkout on a docs site for a €5 monthly donation, with the button reading Donate €5.00 / month",
+        "caption": "One tick turns a one-off donation into a monthly one."
+      }
+    },
     "goals": {
       "eyebrow": "Goals",
       "title": "Goals that end, so your ask never turns into wallpaper.",

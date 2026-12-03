@@ -1,6 +1,7 @@
 ---
 import Cta from "@/components/cta.astro";
 import MockGoal from "@/components/featurespage/mock-goal.astro";
+import MockMonthly from "@/components/featurespage/mock-monthly.astro";
 import MockPayments from "@/components/featurespage/mock-payments.astro";
 import MockReadme from "@/components/featurespage/mock-readme.astro";
 import MockSettings from "@/components/featurespage/mock-settings.astro";
@@ -61,6 +62,15 @@ const pricingHref = localizedPath(fp.cta.secondaryHref, locale);
 
   <Section eyebrow={fp.payments.eyebrow} title={fp.payments.title} description={fp.payments.description}>
     <MockPayments slot="visual" />
+  </Section>
+
+  <Section
+    eyebrow={fp.monthly.eyebrow}
+    title={fp.monthly.title}
+    description={fp.monthly.description}
+    bullets={fp.monthly.bullets}
+    reverse>
+    <MockMonthly slot="visual" />
   </Section>
 
   <section>

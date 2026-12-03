@@ -228,6 +228,14 @@
       },
       {
         "@type": "Question",
+        "name": "Can my supporters give monthly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, if you offer it. Supporters tick a box at checkout to give the same amount every month. Each monthly payment counts toward your goal, and they can cancel any time from the link in their receipt."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Will my visitors trust paying on my site?",
         "acceptedAnswer": {
           "@type": "Answer",
