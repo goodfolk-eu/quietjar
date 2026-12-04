@@ -1,13 +1,15 @@
 ---
 title: "Terms of service"
 description: "The terms governing use of the QuietJar widget, dashboard, and website: accounts, acceptable use, fees, data protection, and liability."
-lastUpdated: 2026-09-23
+lastUpdated: 2026-12-04
 order: 3
+interimNotice: true
 ---
 
 These terms govern the use of the QuietJar widget, the QuietJar dashboard, and the
-QuietJar website. QuietJar is a product of GoodFolk B.V. i.o.; references to
-QuietJar, we, and us mean GoodFolk B.V. i.o.
+QuietJar website. QuietJar is a product of the Goodfolk foundation, a foundation
+established under Dutch law; references to QuietJar, we, and us mean the
+Goodfolk foundation.
 
 ## Acceptance of these terms
 
@@ -21,7 +23,9 @@ organization, you confirm that you are authorized to bind it.
 QuietJar provides an embeddable donation widget and a dashboard. You install the
 widget on your own website by pasting a small piece of code. Visitors of your site
 can then donate without leaving your page: they choose an amount and pay right
-there. An optional hosted page can receive donations for people who prefer one.
+there. If you switch it on, supporters can make their donation monthly: the same
+amount is charged every month until they cancel. After each monthly payment we
+email the supporter a receipt with a link to manage or cancel the donation. An optional hosted page can receive donations for people who prefer one.
 The dashboard is where you style the widget, register the site it runs on, and
 open your payment account.
 
@@ -39,8 +43,8 @@ To receive donations, you open a connected account with Stripe through the
 dashboard, where you provide your details and complete any identity checks Stripe
 requires. Opening that account means you also accept the Stripe Connected Account
 Agreement, and you follow Stripe's restricted business list and the sanctions and
-fundraising rules that apply to you. You register the site address the widget runs
-on; donations are only accepted from that site.
+fundraising rules that apply to you. You register the site addresses the widget
+runs on; donations are only accepted from those sites and from your hosted page.
 
 You keep access to your account secure. You are responsible for all activity under
 your account unless we caused it. Notify us immediately if you lose access or
@@ -71,13 +75,14 @@ ask for donations, and for the way you use what you receive.
 QuietJar costs nothing up front. There is no monthly fee and no plan. Our fee is
 5% of each donation with a minimum of EUR 0.50 per donation, VAT included. There
 is no upper limit, and we pay the payment processing costs ourselves, so no other
-deduction is made from what you receive.
+deduction is made from what you receive. The same fee applies to each payment of
+a monthly donation.
 
 Stripe collects each donation into your connected account. Our fee is transferred
 to us through Stripe as an application fee; we never hold your donations. What
-remains of each donation, minus Stripe's costs, becomes your balance. Payment
-methods cost Stripe different amounts; those costs are borne by you and are never
-added to the supporter's payment.
+remains of each donation after our fee becomes your balance. Payment methods cost
+different amounts to process; we absorb that difference, and nothing is added to
+the supporter's payment.
 
 Donations must be within the minimum and maximum amounts shown in the dashboard;
 for euros, between €1 and €500 per donation.
@@ -91,7 +96,7 @@ income: taxes on them are your responsibility.
 ## Right of withdrawal
 
 You can withdraw from this contract within 14 days of creating your account,
-without giving a reason. Write to info@quietjar.com before the 14 days end. The
+without giving a reason. Write to hello@quietjar.com before the 14 days end. The
 model withdrawal form at the bottom of this page helps, but you do not have to use
 it.
 
@@ -193,9 +198,9 @@ the addresses in the imprint.
 
 ## Appendix: model withdrawal form
 
-Fill this in and send it to info@quietjar.com only if you want to withdraw.
+Fill this in and send it to hello@quietjar.com only if you want to withdraw.
 
-To GoodFolk B.V. i.o., Panamalaan 8-D, 1019 AZ Amsterdam, The Netherlands:
+To the Goodfolk foundation, Panamalaan 8-D, 1019 AZ Amsterdam, the Netherlands:
 
 I withdraw from the contract for the use of QuietJar, concluded on ____________.
 

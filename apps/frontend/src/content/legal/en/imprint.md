@@ -1,47 +1,48 @@
 ---
 title: "Imprint"
-description: "The imprint for the QuietJar website: provider, register, VAT, and contact details for QuietJar, a product of GoodFolk B.V. i.o."
-lastUpdated: 2026-09-06
+description: "The imprint for the QuietJar website: provider, register, VAT, and contact details for QuietJar, a product of the Goodfolk foundation."
+lastUpdated: 2026-12-04
 order: 6
+interimNotice: true
 ---
 
 This is the imprint for the QuietJar website. QuietJar is a product of
-[GoodFolk B.V. i.o.](https://goodfolk.eu/).
+[the Goodfolk foundation](https://goodfolk.eu/), a foundation established under
+Dutch law.
 
 ## Provider
 
-GoodFolk B.V. i.o. operates the QuietJar website, the widget, and the API.
+The Goodfolk foundation operates the QuietJar website, the widget, and the API.
 
-## Registered office
+## Address
 
-GoodFolk B.V. i.o., Panamalaan 8-D, 1019 AZ Amsterdam, the Netherlands.
+The Goodfolk foundation, Panamalaan 8-D, 1019 AZ Amsterdam, the Netherlands.
 
 ## Commercial register
 
-GoodFolk B.V. i.o. is being registered with the Kamer van Koophandel (Dutch
-Chamber of Commerce). The registration number will be published here once it is
-issued.
+The Chamber of Commerce number of the Goodfolk foundation follows when the
+registration is complete.
 
 ## Represented by
 
-GoodFolk B.V. i.o. is represented by its managing directors, Marcel Panse and
+The Goodfolk foundation is represented by its board, Marcel Panse and
 Sander Nagtegaal.
 
 ## Contact
 
-General: info@quietjar.com
+General: hello@quietjar.com
 
-Data protection: support@quietjar.com
+Data protection: privacy@quietjar.com
 
 By post:\
-GoodFolk B.V. i.o.\
+The Goodfolk foundation\
 Panamalaan 8-D\
 1019 AZ Amsterdam\
 The Netherlands
 
 ## VAT identification number
 
-The Dutch VAT identification number will be published here once it is issued.
+The VAT identification number follows when the registration is complete.
 
 ## Dispute resolution
 

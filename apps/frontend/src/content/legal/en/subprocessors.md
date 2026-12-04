@@ -1,7 +1,7 @@
 ---
 title: "Subprocessors"
 description: "The current subprocessors that process data on behalf of QuietJar: roles, locations, and the 30-day notification process."
-lastUpdated: 2026-09-06
+lastUpdated: 2026-12-04
 order: 5
 ---
 
@@ -66,4 +66,4 @@ services; donations already collected remain payable to you.
 
 ## Contact us
 
-Our company details and contact addresses are in the [imprint](/legal/imprint/).
+Our details and contact addresses are in the [imprint](/legal/imprint/).

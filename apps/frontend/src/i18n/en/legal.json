@@ -3,6 +3,10 @@
     "kicker": "Legal documentation",
     "navLabel": "Legal",
     "lastUpdated": "Last updated {date}",
-    "pager": "Legal documents"
+    "pager": "Legal documents",
+    "interimNotice": {
+      "label": "For the time being",
+      "text": "The Goodfolk foundation is being established. Until it is, Centrical B.V. (Chamber of Commerce number 34366839) and Foobar B.V. (Chamber of Commerce number 56564821) operate QuietJar on its behalf. Wherever this document names the Goodfolk foundation, it means these two companies for now. When the foundation is established, it takes over all their rights and obligations, and you agree to that transfer in advance."
+    }
   }
 }

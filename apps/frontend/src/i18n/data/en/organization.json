@@ -19,7 +19,7 @@
   "parentOrganization": {
     "@type": "Organization",
     "name": "Goodfolk",
-    "legalName": "Goodfolk B.V.",
+    "legalName": "Goodfolk",
     "url": "https://goodfolk.eu",
     "sameAs": ["https://www.linkedin.com/company/goodfolk-eu"]
   },

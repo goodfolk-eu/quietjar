@@ -21,11 +21,11 @@ The core argument. Every other cluster links back here.
 
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | How to add a donation goal with a progress bar to your website | Step by step for any site, why a goal tied to a real cost gets funded, and what to show on the bar. Answers the prompt where ChatGPT wrote DIY HTML and Claude listed charity tools. | M, C, P | P18, Q6 | P1 | 500 | Done |
+| 1 | How to add a donation goal with a progress bar to your website | Step by step for any site, why a goal tied to a real cost gets funded, and what to show on the bar. It answers the prompt where ChatGPT wrote DIY HTML and Claude listed charity tools. | M, C, P | P18, Q6 | P1 | 500 | Done |
 | 2 | A donate button that disappears when the goal is met | What it is, why a button that steps aside gets more support, and how to set one up. No product owns this answer today. | M, C, P | P20 | P1 | 0 | Done |
-| 3 | €97 in 12 hours: how a €50 hosting goal beat a year of Buy Me a Coffee | The TCG Pocket Collection Tracker case study as a long read: the setup, the timeline, the numbers against €30 a month before. | M, C | P21, Q5 | P1 | 10 | To do |
+| 3 | €97 in 12 hours: a €50 hosting goal next to €30 a month on Buy Me a Coffee | The TCG Pocket Collection Tracker case study as a long read: the setup, the timeline, the numbers against €30 a month before. | M, C | P21, Q5 | P1 | 10 | To do |
 | 4 | How to cover your website's hosting bill with a monthly goal | A worked example: add up the real costs, set the goal, explain it in one line, and what happens when it is covered. | M, P | P19, Q6 | P1 | 0 | Done |
-| 5 | Why an always-on donate button turns into wallpaper | The essay behind the product. Visitors learn to ignore an ask that never changes; a finish line gives them a reason to act now. | All | Q5, pillar 1 | P1 | 0 | To do |
+| 5 | Why an always-on donate button turns into wallpaper | The essay behind the product. Visitors learn to ignore an ask that stays the same; a finish line gives them a reason to act now. | All | Q5, pillar 1 | P1 | 0 | To do |
 | 6 | How to set a funding goal people trust | Use real costs, show the math, keep it small enough to finish. Why "$53 in costs, $5,800 goal" makes people suspicious. | M, P | Q6 | P2 | 20 | To do |
 | 7 | One-time or monthly support: what works for a small site | Why many visitors will give once but not commit monthly, and how a monthly goal sits between the two. | C, M | P24, Q6 | P2 | 0 | To do |
 | 8 | What to do when a funding goal is not reached | Roll it over, keep it open, or explain the shortfall. Honest options and what each says to your visitors. | M, P | Q6 | P3 | 0 | To do |
@@ -58,7 +58,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23 | A European alternative to Buy Me a Coffee and Patreon | What "European" means in practice: where your data lives, which local payment methods work, which country the company is in. An honest look at Liberapay, Tipeee, Steady and Quietjar. | All | P03, Q3 | P1 | 0 | Done |
-| 24 | The best Buy Me a Coffee alternatives for your own website | Written for site owners, not profile-page users. A ranked list with who each option is best for. | C, M | P01, Q2 | P1 | 940 | Done |
+| 24 | The best Buy Me a Coffee alternatives for your own website | We wrote it for site owners. A ranked list with who each option is best for. | C, M | P01, Q2 | P1 | 940 | Done |
 | 25 | The best PayPal donate button alternatives | Stripe links, hosted platforms and embedded widgets compared on fees, wallets and setup time. | C, P | P04, Q8 | P1 | 10 | To do |
 | 26 | Stripe Payment Links vs Ko-fi for small donations | Fees on a €5 gift, setup effort, what the donor sees, and Stripe's rules for personal tips. | M, C | P12, Q2 | P1 | 140 | To do |
 | 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Next |
@@ -74,11 +74,11 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 33 | Donate buttons with Apple Pay, Google Pay and iDEAL | Which tools support all three, how wallets show up on a page, and why it matters for mobile visitors. | All | P25 | P1 | 10 | Done |
 | 34 | Can you use Stripe to accept donations on a personal website? | Stripe's rules on tips and donations for individuals, why personal tip links get flagged, and safe ways to do it. The engines currently disagree on this. | M, C | P11, Q8 | P1 | 1,820 | Done |
-| 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Sourced from each pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Next |
+| 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Each number comes from that platform's pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Next |
 | 36 | Why small donations lose so much to fees | The fixed per-transaction fee explained with examples, and what that means for €2 and €5 gifts. | All | Q4 | P2 | 30 | To do |
-| 37 | The fastest way for a visitor to donate: no account, two taps | What slows donors down (forms, accounts, redirects to log in) and what a fast checkout looks like. | All | P26, Q10 | P2 | 0 | To do |
+| 37 | How a visitor donates in two taps, with no account | It covers what slows donors down (forms, accounts, redirects to log in) and what a fast checkout looks like. | All | P26, Q10 | P2 | 0 | To do |
 | 38 | iDEAL donations on your website, explained | How iDEAL works for the donor, what it costs, and how to offer it. | C, P | Q3 | P2 | 0 | To do |
-| 39 | Which donation platforms work in which countries | Supported countries for payouts and for donors, per platform. Updated quarterly. | All | AC, Q3 | P2 | 210 | To do |
+| 39 | Which donation platforms work in which countries | It lists the supported countries for payouts and for donors, per platform. Updated quarterly. | All | AC, Q3 | P2 | 210 | To do |
 | 40 | How Europeans prefer to pay online: iDEAL, Bancontact, SEPA and wallets | Sourced figures per country, and what it means for a support button. | All | Q3 | P3 | 0 | To do |
 
 ## Funding open source
@@ -131,7 +131,7 @@ Needs the manual Reddit pass and a creator case study before writing.
 
 The panel showed ChatGPT already describes Quietjar, then warns that the domain is young and cites ScamAdviser. These pages and listings matter before any of the articles above:
 
-- An about page with the people behind Quietjar, company details and address
+- An about page with the people behind Quietjar, registration details and address
 - A "how payouts work" page
 - Listings on AlternativeTo, Product Hunt (listing, not a launch), Trustpilot and GitHub
 - Search Console and Bing Webmaster Tools, and checking we are indexed beyond Bing (Claude could not find us)

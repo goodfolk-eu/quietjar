@@ -34,7 +34,12 @@
     "copyright": "Copyright © {year} QuietJar · A quiet way to accept support.",
     "poweredBy": "Powered by",
     "sourceCode": "QuietJar source code",
-    "sourceCodeUrl": "https://codefloe.com/Goodfolk.eu/quietjar"
+    "sourceCodeUrl": "https://codefloe.com/Goodfolk.eu/quietjar",
+    "address": ["Panamalaan 8-D", "1019 AZ Amsterdam", "The Netherlands"],
+    "linkedin": "LinkedIn",
+    "linkedinLabel": "QuietJar on LinkedIn",
+    "linkedinUrl": "https://www.linkedin.com/company/quietjar",
+    "email": "hello@quietjar.com"
   },
   "auth": {
     "title": "Sign in to QuietJar",
@@ -42,7 +47,7 @@
     "subtitle": "Enter your email and we will send you a one-time code. New emails are auto-registered.",
     "email": "Email",
     "emailPlaceholder": "you@example.com",
-    "subscribeToUpdates": "Subscribe to GoodFolk product updates",
+    "subscribeToUpdates": "Subscribe to Goodfolk product updates",
     "code": "One-time code",
     "codePlaceholder": "6-digit code",
     "sendCode": "Send code",

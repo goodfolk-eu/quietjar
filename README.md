@@ -50,7 +50,7 @@ Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIB
 
 ## License
 
-Copyright © Goodfolk B.V.
+Copyright © the Goodfolk foundation
 
 QuietJar is free software: you can redistribute it and modify it under the terms of the GNU Affero General Public License, version 3. If you run a modified version as a network service, you must offer its source code to the people who use it. See [LICENSE](LICENSE) for the full text.
 

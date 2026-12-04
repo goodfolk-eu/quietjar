@@ -1,16 +1,17 @@
 ---
 title: "Cookie policy"
-description: "The cookies and similar technologies used on the QuietJar website and in the donation checkout: strictly necessary only, no analytics, no advertising."
-lastUpdated: 2026-09-23
+description: "The cookies and similar technologies used on the QuietJar website and in the donation checkout: strictly necessary cookies only, cookieless analytics, no advertising."
+lastUpdated: 2026-12-04
 order: 2
 ---
 
 This policy covers every place QuietJar touches your browser, divided into
 three parts: the website, the dashboard, and the widget. The website sets
-nothing. The dashboard sets two cookies, both for authentication. The widget
+no cookies. The dashboard sets two cookies, both for authentication. The widget
 itself sets nothing; the only network calls it makes are a goal's progress
-and the checkout itself. No analytics, no advertising, no tracking, so there
-is no consent banner.
+and the checkout itself. The website and the dashboard count visits with
+analytics that use no cookies. There is no advertising and no tracking across
+sites, so there is no consent banner.
 
 ## What cookies are
 
@@ -20,8 +21,16 @@ navigate or return.
 
 ## The website
 
-The QuietJar website sets no cookies, stores nothing in your browser, and
-runs no tracking. There is nothing to consent to.
+The QuietJar website sets no cookies and stores nothing in your browser. There
+is nothing to consent to.
+
+### Analytics
+
+The website and the dashboard load a small script from `umami.quietjar.com`. It
+is a copy of Umami, an open source analytics tool, that we host ourselves. It
+counts page views and the page a visitor came from. It sets no cookies, builds
+no profile of you, and does not follow you to other sites. The widget on a
+creator's site does not load it.
 
 ## The dashboard
 
@@ -85,4 +94,4 @@ were ever strictly necessary, we would list it here before it is set.
 
 ## Contact us
 
-Our company details and contact addresses are in the [imprint](/legal/imprint/).
+Our details and contact addresses are in the [imprint](/legal/imprint/).
