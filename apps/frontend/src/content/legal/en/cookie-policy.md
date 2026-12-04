@@ -9,9 +9,9 @@ This policy covers every place QuietJar touches your browser, divided into
 three parts: the website, the dashboard, and the widget. The website sets
 no cookies. The dashboard sets two cookies, both for authentication. The widget
 itself sets nothing; the only network calls it makes are a goal's progress
-and the checkout itself. The website and the dashboard count visits with
-analytics that use no cookies. There is no advertising and no tracking across
-sites, so there is no consent banner.
+and the checkout itself. The website, the dashboard and the hosted page count
+visits with analytics that use no cookies. There is no advertising and no
+tracking across sites, so there is no consent banner.
 
 ## What cookies are
 
@@ -26,11 +26,11 @@ is nothing to consent to.
 
 ### Analytics
 
-The website and the dashboard load a small script from `umami.quietjar.com`. It
-is a copy of Umami, an open source analytics tool, that we host ourselves. It
-counts page views and the page a visitor came from. It sets no cookies, builds
-no profile of you, and does not follow you to other sites. The widget on a
-creator's site does not load it.
+The website, the dashboard and the hosted page load a small script from
+`umami.quietjar.com`. It is a copy of Umami, an open source analytics tool, that
+we host ourselves. It counts page views and the page a visitor came from. It
+sets no cookies, builds no profile of you, and does not follow you to other
+sites. The widget on a creator's site does not load it.
 
 ## The dashboard
 
@@ -79,7 +79,8 @@ If storage is unavailable, the widget simply does not know and may ask again.
 ## The hosted page
 
 The optional hosted page uses the same checkout as the widget, so Stripe sets the
-same cookies there.
+same cookies there. It also loads the analytics script described under the
+website, which sets no cookies.
 
 ## How to manage cookies
 

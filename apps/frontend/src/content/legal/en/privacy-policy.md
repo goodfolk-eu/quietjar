@@ -57,9 +57,9 @@ instead of asking again.
 address to our product updates list. The list runs on mailing software that we
 host ourselves.
 
-**Analytics data.** Page views on the website and the dashboard, and the page a
-visitor came from, counted without cookies by analytics software that we host
-ourselves.
+**Analytics data.** Page views on the website, the dashboard and the hosted
+page, and the page a visitor came from, counted without cookies by analytics
+software that we host ourselves.
 
 **Support data.** Anything you send us by email or in writing.
 
@@ -81,8 +81,9 @@ securely.
   donation, on behalf of the creator.
 - To send product updates to account holders who asked for them. Legal basis:
   consent, Article 6(1)(a) GDPR. Every email has an unsubscribe link.
-- To count visits to the website and the dashboard. Legal basis: our legitimate
-  interest in knowing how the site is used, Article 6(1)(f) GDPR.
+- To count visits to the website, the dashboard and the hosted page. Legal
+  basis: our legitimate interest in knowing how the site is used, Article
+  6(1)(f) GDPR.
 - To answer your questions. Legal basis: performance of contract, or legitimate
   interest before a contract is formed.
 - To comply with the law and assert or defend legal claims. Legal basis: legal
@@ -100,7 +101,15 @@ closure.
 **Suppression records.** Stored in your browser, never on our side. Your browser
 deletes them when the step-back ends or when it clears site data.
 
+**Supporter details.** The email address, name and message that come with a
+donation, and the reference and private link of a monthly donation, are kept for
+as long as the creator's account exists. We delete them within 30 days of its
+closure, except what the payment and fee records need.
+
 **Newsletter data.** Until you unsubscribe.
+
+**Analytics data.** The counts hold nothing that identifies a visitor. We keep
+them as statistics.
 
 **Technical and security logs.** For brief, fixed periods, no longer than 30 days.
 
