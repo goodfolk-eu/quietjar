@@ -25,8 +25,9 @@ widget on your own website by pasting a small piece of code. Visitors of your si
 can then donate without leaving your page: they choose an amount and pay right
 there. If you switch it on, supporters can make their donation monthly: the same
 amount is charged every month until they cancel. After each monthly payment we
-email the supporter a receipt with a link to manage or cancel the donation. An optional hosted page can receive donations for people who prefer one.
-The dashboard is where you style the widget, register the site it runs on, and
+email the supporter a receipt with a link to manage or cancel the donation. An
+optional hosted page can receive donations for people who prefer one. The
+dashboard is where you style the widget, register the site it runs on, and
 open your payment account.
 
 A donation is a payment to you. Stripe collects each donation into your connected

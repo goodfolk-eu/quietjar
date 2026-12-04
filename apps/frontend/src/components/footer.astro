@@ -2,11 +2,18 @@
 import { getCollection } from "astro:content";
 import Container from "@/components/container.astro";
 import Logo from "@/components/logo.astro";
+import organization from "@/i18n/data/en/organization.json";
 import { dictionary } from "@/i18n/t";
 import { localizedPath } from "@/lib/links";
 
 const locale = Astro.currentLocale ?? "en";
 const copy = dictionary(locale);
+const { streetAddress, postalCode, addressLocality, addressCountry } = organization.address;
+const addressLines = [
+  streetAddress,
+  `${postalCode} ${addressLocality}`,
+  new Intl.DisplayNames([locale], { type: "region" }).of(addressCountry),
+];
 const siteLinks = copy.footer.siteLinks.map((link) => ({
   ...link,
   path: localizedPath(link.path, locale),
@@ -33,7 +40,7 @@ const legalDocs = (await getCollection("legal", ({ id }) => id.startsWith(`${loc
           <Logo class="h-11 w-auto" mark="#ffffff" quiet="#86C4A3" jar="#ffffff" />
         </a>
         <p class="mt-8 text-[14px] leading-[1.75] text-white/70">
-          {copy.footer.address.map((line, index) => [index > 0 && <br />, line])}
+          {addressLines.map((line, index) => [index > 0 && <br />, line])}
         </p>
         <div class="mt-6 flex flex-col items-start gap-2.5 text-[14px]">
           <a

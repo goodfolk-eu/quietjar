@@ -39,9 +39,9 @@ timestamps, payment identifiers, and our fee, received from Stripe. Stripe also
 passes us the email address a supporter enters at checkout. A supporter may leave
 a name and a message after donating. We store these with the donation and show
 them to the creator. Card and bank details entered by a supporter go directly to
-Stripe and never reach us. Where you
-open a payment account, Stripe collects your details and identity data as a
-controller under its own privacy policy; we receive only the status of that setup.
+Stripe and never reach us. Where you open a payment account, Stripe collects
+your details and identity data as a controller under its own privacy policy; we
+receive only the status of that setup.
 
 **Monthly donations.** For a donation that repeats every month, we also keep a
 reference to the Stripe subscription and a private link that lets the supporter
@@ -59,7 +59,9 @@ host ourselves.
 
 **Analytics data.** Page views on the website, the dashboard and the hosted
 page, and the page a visitor came from, counted without cookies by analytics
-software that we host ourselves.
+software that we host ourselves. For each visit it also notes the browser, the
+operating system, the device type, the language, the screen size and the
+country.
 
 **Support data.** Anything you send us by email or in writing.
 
@@ -117,8 +119,9 @@ them as statistics.
 
 Only with processors engaged to run the service, each bound by a data processing
 agreement: our payment provider, our hosting and database provider, our
-transactional email provider, and our support mailbox provider. The current list, with roles and locations, is on
-the [subprocessors](/legal/subprocessors/) page.
+transactional email provider, and our support mailbox provider. The current
+list, with roles and locations, is on the
+[subprocessors](/legal/subprocessors/) page.
 
 If you are a creator, your payment account is a contract between you and Stripe.
 Identity checks for that account are processed by Stripe as a controller under its

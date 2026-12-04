@@ -44,8 +44,9 @@ contract between the parties.
 Processing is automated: we serve the widget, create the payment session for a
 donation, hand the payment to Stripe, record the result, and show the supporter a
 thank-you. For a monthly donation, we email the supporter a receipt after each
-payment, with a link to manage or cancel it. The widget suppresses repeat prompts for a while in the visitor's
-browser, so supporters are thanked instead of nagged. Stripe collects the
+payment, with a link to manage or cancel it. The widget suppresses repeat
+prompts for a while in the visitor's browser, so supporters are thanked instead
+of nagged. Stripe collects the
 donation into the creator's connected account, and our fee travels with it as an
 application fee through Stripe. We never hold donations. We also process as
 controller for fee accounting, platform security, and statutory bookkeeping.
@@ -58,8 +59,8 @@ the widget script loads, the visitor's IP address and user agent. The email
 address the supporter enters at checkout, which Stripe passes to us, and the name
 and message a supporter may leave after donating. For a monthly donation, the
 subscription reference and the supporter's private link to manage or cancel it.
-No card or bank credentials reach us. Data subjects are
-visitors of the creator's website who donate.
+No card or bank credentials reach us. Data subjects are visitors of the
+creator's website who donate.
 
 ## Obligations of the processor
 

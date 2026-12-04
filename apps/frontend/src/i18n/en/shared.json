@@ -17,7 +17,7 @@
     "menuClose": "Close menu"
   },
   "footer": {
-    "navHeading": "Company",
+    "navHeading": "Product",
     "legalHeading": "Legal",
     "siteLinks": [
       { "title": "Home", "path": "/" },
@@ -35,7 +35,6 @@
     "poweredBy": "Powered by",
     "sourceCode": "QuietJar source code",
     "sourceCodeUrl": "https://codefloe.com/Goodfolk.eu/quietjar",
-    "address": ["Panamalaan 8-D", "1019 AZ Amsterdam", "The Netherlands"],
     "linkedin": "LinkedIn",
     "linkedinLabel": "QuietJar on LinkedIn",
     "linkedinUrl": "https://www.linkedin.com/company/quietjar",

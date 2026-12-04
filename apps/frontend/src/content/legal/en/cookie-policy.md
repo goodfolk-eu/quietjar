@@ -28,9 +28,11 @@ is nothing to consent to.
 
 The website, the dashboard and the hosted page load a small script from
 `umami.quietjar.com`. It is a copy of Umami, an open source analytics tool, that
-we host ourselves. It counts page views and the page a visitor came from. It
-sets no cookies, builds no profile of you, and does not follow you to other
-sites. The widget on a creator's site does not load it.
+we host ourselves. It counts page views and the page a visitor came from. For
+each visit it also notes the browser, the operating system, the device type, the
+language, the screen size and the country. It sets no cookies, builds no profile
+of you, and does not follow you to other sites. The widget on a creator's site
+does not load it.
 
 ## The dashboard
 

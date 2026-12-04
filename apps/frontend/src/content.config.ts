@@ -14,7 +14,7 @@ const legal = defineCollection({
     // Shorter label for tight nav slots (rail, footer); the page keeps the full title.
     navTitle: z.string().optional(),
     // Shows the shared notice about who operates QuietJar until the Goodfolk
-    // foundation exists. Removing the flag from each doc is the whole clean-up.
+    // foundation exists.
     interimNotice: z.boolean().default(false),
   }),
 });

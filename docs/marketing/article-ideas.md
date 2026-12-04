@@ -58,7 +58,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 23 | A European alternative to Buy Me a Coffee and Patreon | What "European" means in practice: where your data lives, which local payment methods work, which country the company is in. An honest look at Liberapay, Tipeee, Steady and Quietjar. | All | P03, Q3 | P1 | 0 | Done |
-| 24 | The best Buy Me a Coffee alternatives for your own website | We wrote it for site owners. A ranked list with who each option is best for. | C, M | P01, Q2 | P1 | 940 | Done |
+| 24 | The best Buy Me a Coffee alternatives for your own website | A ranked list for people who own a site, with who each option is best for. | C, M | P01, Q2 | P1 | 940 | Done |
 | 25 | The best PayPal donate button alternatives | Stripe links, hosted platforms and embedded widgets compared on fees, wallets and setup time. | C, P | P04, Q8 | P1 | 10 | To do |
 | 26 | Stripe Payment Links vs Ko-fi for small donations | Fees on a €5 gift, setup effort, what the donor sees, and Stripe's rules for personal tips. | M, C | P12, Q2 | P1 | 140 | To do |
 | 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Next |
