@@ -1,20 +1,22 @@
 ---
 title: "Privacy policy"
 description: "How QuietJar collects, processes, and protects personal data: what we collect, why, retention, your rights, and who to contact."
-lastUpdated: 2026-09-06
+lastUpdated: 2026-12-04
 order: 1
+interimNotice: true
 ---
 
 QuietJar operates the QuietJar website, the embedded widget, and the API behind
 them. This policy explains what personal data we process, why, and what rights you
-have. Supporters can find this policy through the link in the widget. Our company
+have. Supporters can find this policy through the link in the widget. Our
 details and contact addresses are in the [imprint](/legal/imprint/).
 
 ## Who we are
 
-QuietJar is a product of GoodFolk B.V. i.o., which operates the QuietJar website,
-the widget, and the API. GoodFolk B.V. i.o. is the controller for the personal data
-described in this policy.
+QuietJar is a product of the Goodfolk foundation, a foundation established under
+Dutch law, which operates the QuietJar website, the widget, and the API. The
+Goodfolk foundation is the controller for the personal data described in this
+policy.
 
 Where we process donation data on behalf of a creator, that creator is the
 controller and QuietJar is the processor. That processing is governed by the
@@ -33,15 +35,33 @@ you configure, the country and currency you choose, and whether you receive
 donations as an individual or a business.
 
 **Payment data.** For each donation, the amount, currency, payment status,
-timestamps, payment identifiers, and our fee, received from Stripe. Card and bank
-details entered by a supporter go directly to Stripe and never reach us. Where you
-open a payment account, Stripe collects your details and identity data as a
-controller under its own privacy policy; we receive only the status of that setup.
+timestamps, payment identifiers, and our fee, received from Stripe. Stripe also
+passes us the email address a supporter enters at checkout. A supporter may leave
+a name and a message after donating. We store these with the donation and show
+them to the creator. Card and bank details entered by a supporter go directly to
+Stripe and never reach us. Where you open a payment account, Stripe collects
+your details and identity data as a controller under its own privacy policy; we
+receive only the status of that setup.
 
-**Suppression records.** The site, the date, and a pseudonymous identifier
-(a random value containing no name, email, or card details), kept on the
-supporter's device and on ours, so the widget steps back for a while after a
-donation instead of asking again.
+**Monthly donations.** For a donation that repeats every month, we also keep a
+reference to the Stripe subscription and a private link that lets the supporter
+manage or cancel it. After each monthly payment we email the supporter a receipt
+with that link.
+
+**Suppression records.** The date of the last donation on a site, that site's
+public key, and how long the widget stays hidden. They are kept in the
+supporter's browser only, so the widget steps back for a while after a donation
+instead of asking again.
+
+**Newsletter data.** If you tick the box when you sign up, we add your email
+address to our product updates list. The list runs on mailing software that we
+host ourselves.
+
+**Analytics data.** Page views on the website, the dashboard and the hosted
+page, and the page a visitor came from, counted without cookies by analytics
+software that we host ourselves. For each visit it also notes the browser, the
+operating system, the device type, the language, the screen size and the
+country.
 
 **Support data.** Anything you send us by email or in writing.
 
@@ -58,6 +78,14 @@ securely.
 - To protect the service against fraud and abuse, enforce rate limits, and keep it
   secure and available. Legal basis: our legitimate interest in a secure and
   reliable service, Article 6(1)(f) GDPR.
+- To send a supporter a receipt for each monthly payment, with a link to manage
+  or cancel the donation. Legal basis: performance of the supporter's monthly
+  donation, on behalf of the creator.
+- To send product updates to account holders who asked for them. Legal basis:
+  consent, Article 6(1)(a) GDPR. Every email has an unsubscribe link.
+- To count visits to the website, the dashboard and the hosted page. Legal
+  basis: our legitimate interest in knowing how the site is used, Article
+  6(1)(f) GDPR.
 - To answer your questions. Legal basis: performance of contract, or legitimate
   interest before a contract is formed.
 - To comply with the law and assert or defend legal claims. Legal basis: legal
@@ -75,14 +103,25 @@ closure.
 **Suppression records.** Stored in your browser, never on our side. Your browser
 deletes them when the step-back ends or when it clears site data.
 
+**Supporter details.** The email address, name and message that come with a
+donation, and the reference and private link of a monthly donation, are kept for
+as long as the creator's account exists. We delete them within 30 days of its
+closure, except what the payment and fee records need.
+
+**Newsletter data.** Until you unsubscribe.
+
+**Analytics data.** The counts hold nothing that identifies a visitor. We keep
+them as statistics.
+
 **Technical and security logs.** For brief, fixed periods, no longer than 30 days.
 
 ## Who we share your data with
 
 Only with processors engaged to run the service, each bound by a data processing
-agreement: our payment provider, our hosting and database provider, and our
-transactional email provider. The current list, with roles and locations, is on
-the [subprocessors](/legal/subprocessors/) page.
+agreement: our payment provider, our hosting and database provider, our
+transactional email provider, and our support mailbox provider. The current
+list, with roles and locations, is on the
+[subprocessors](/legal/subprocessors/) page.
 
 If you are a creator, your payment account is a contract between you and Stripe.
 Identity checks for that account are processed by Stripe as a controller under its
@@ -125,7 +164,8 @@ supervisory authority of your country of residence.
 
 ## Cookies and tracking
 
-QuietJar sets no analytics or advertising cookies. The dashboard sets strictly
+QuietJar sets no analytics or advertising cookies. We count visits with analytics
+that use no cookies, described in the cookie policy. The dashboard sets strictly
 necessary session cookies, described in the
 [cookie policy](/legal/cookie-policy/). The widget itself sets no cookies.
 
@@ -144,4 +184,4 @@ email beforehand.
 
 ## Contact us
 
-Write to privacy@quietjar.com. Postal and company details are in the imprint.
+Write to privacy@quietjar.com. Postal and registration details are in the imprint.

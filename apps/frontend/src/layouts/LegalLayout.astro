@@ -10,11 +10,13 @@ interface Props {
   description: string;
   lastUpdated: Date;
   currentSlug: string;
+  interimNotice?: boolean;
   faq?: { "@type": string; name: string; acceptedAnswer: { "@type": string; text: string } }[];
   additionalSchema?: Record<string, unknown>[];
 }
 
-const { title, description, lastUpdated, currentSlug, faq, additionalSchema } = Astro.props;
+const { title, description, lastUpdated, currentSlug, interimNotice, faq, additionalSchema } =
+  Astro.props;
 
 const locale = Astro.currentLocale ?? "en";
 const copy = dictionary(locale);
@@ -85,6 +87,17 @@ const formattedDate = lastUpdated.toLocaleDateString("en-CA", {
           <p class="mt-10 border-b border-qj-line pb-10 text-sm text-qj-ink-3">
             {copy.legal.lastUpdated.replace("{date}", formattedDate)}
           </p>
+
+          {
+            interimNotice && (
+              <aside class="mt-10 border-l-[3px] border-qj-green bg-qj-surface px-5 py-4">
+                <p class="font-mono text-[11.5px] uppercase tracking-[0.08em] text-qj-ink-3">
+                  {copy.legal.interimNotice.label}
+                </p>
+                <p class="mt-2 text-[15.5px] leading-[1.6] text-qj-ink-2">{copy.legal.interimNotice.text}</p>
+              </aside>
+            )
+          }
 
           <div
             class="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-a:text-qj-blue hover:prose-a:text-qj-green"

@@ -1,7 +1,7 @@
 ---
 title: "Subprocessors"
 description: "The current subprocessors that process data on behalf of QuietJar: roles, locations, and the 30-day notification process."
-lastUpdated: 2026-09-06
+lastUpdated: 2026-12-04
 order: 5
 ---
 
@@ -16,7 +16,7 @@ Framework and standard contractual clauses.
 | --- | --- | --- | --- |
 | Stripe Payments Europe, Ltd. | Payments: donation checkout, payouts, identity checks, and fraud prevention for creators' payment accounts | Ireland, EEA | September 2026 |
 | Bunny.net (Bunny Way d.o.o.) | Infrastructure: hosting, CDN, and managed database for the widget, dashboard, API, and website | European Union | September 2026 |
-| Scaleway (Scaleway SAS) | Transactional email: sign-in codes and account email | France | September 2026 |
+| Scaleway (Scaleway SAS) | Transactional email: sign-in codes, account email, donation notices to creators, and receipts for monthly donations | France | September 2026 |
 | Soverin (Soverin B.V.) | Support email mailbox | Netherlands | September 2026 |
 
 Each subprocessor uses its own sub-processors; they are listed in each
@@ -66,4 +66,4 @@ services; donations already collected remain payable to you.
 
 ## Contact us
 
-Our company details and contact addresses are in the [imprint](/legal/imprint/).
+Our details and contact addresses are in the [imprint](/legal/imprint/).

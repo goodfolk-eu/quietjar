@@ -2,6 +2,7 @@
 title: A European alternative to Buy Me a Coffee and Patreon
 description: Yes, there are European options. Liberapay, Tipeee, Steady, Petje.af and QuietJar compared on fees, payment methods and who can get paid.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-04
 pillar: audience
 draft: false
 faq:
@@ -74,7 +75,7 @@ It offers subscriptions, one-off donations, rewards and exclusive podcasts. With
 
 ### QuietJar: a donation widget for your own website
 
-QuietJar is made by Goodfolk B.V. in Amsterdam, and its code is [open source under the AGPL-3.0](https://codefloe.com/Goodfolk.eu/quietjar). It is not a profile page with a button attached. It is a small widget that sits on your own website, where supporters pay in a couple of taps without leaving the page.
+QuietJar is made by Goodfolk, a non-profit foundation in Amsterdam, and its code is [open source under the AGPL-3.0](https://codefloe.com/Goodfolk.eu/quietjar). It is not a profile page with a button attached. It is a small widget that sits on your own website, where supporters pay in a couple of taps without leaving the page.
 
 Supporters can pay with Apple Pay, Google Pay, cards, Link and iDEAL, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. Payments and data stay on European infrastructure, and the widget sets no cookies, so you need no cookie banner for it. Creators in 49 countries can receive payouts, including most of the EU, the UK, Switzerland and Norway.
 

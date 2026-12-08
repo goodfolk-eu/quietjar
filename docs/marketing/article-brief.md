@@ -40,9 +40,9 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 
 **Payments infrastructure.** Built on Stripe. QuietJar opens the payment account for you during setup; you do not need your own Stripe integration.
 
-**Performance.** Script 38.6 kB (11.7 kB gzipped). Around 40 ms to load on a cold cache. Floats in a fixed corner layer, so zero layout shift. Stripe's payment code only loads when someone opens the checkout. No tracking, no cookies, no cookie banner needed.
+**Performance.** The script is 38.6 kB (11.7 kB gzipped) and takes around 40 ms to load on a cold cache. It floats in a fixed corner layer, so it causes no layout shift. Stripe's payment code only loads when someone opens the checkout. The widget does no tracking and sets no cookies, so it needs no cookie banner.
 
-**Customization.** Position (six corners: bottom or top, left, center or right), accent color, font (system, serif, rounded, mono), icon, headline, body, button label, preset amounts (up to 4), currency, custom CSS. `mount.target` places the widget inline inside an element instead of floating. `window.QuietJar.open()` opens the checkout from your own button or link.
+**Customization.** A creator can set the position (six corners: bottom or top, left, center or right), accent color, font (system, serif, rounded, mono), icon, headline, body, button label, preset amounts (up to 4), currency and custom CSS. The `mount.target` setting places the widget inline inside an element instead of floating. The function `window.QuietJar.open()` opens the checkout from your own button or link.
 
 **For READMEs and newsletters.** A dynamic image that shows the widget with live goal progress and links into the donation panel, for places where scripts cannot run.
 
@@ -52,11 +52,11 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 
 **Payouts.** You pay out from the dashboard once your balance reaches €50 (or the local equivalent).
 
-**Company.** QuietJar is made by Goodfolk B.V. in Amsterdam. EU-based.
+**Who makes it.** QuietJar is made by Goodfolk, a non-profit foundation in Amsterdam. EU-based.
 
 **Open source.** The widget, dashboard and API are public under the AGPL-3.0 at https://codefloe.com/Goodfolk.eu/quietjar. Use it as proof of trust and craft ("read every line that runs on your page"), strongest with developers and maintainers. One line where it fits, never the lead, and never imply the hosted service is free. If self-hosting comes up: you can run it yourself under the AGPL-3.0, but then you also run the payments account, payouts, fraud checks, tax and upkeep; the 5% covers all of that.
 
-**Case study (the only numbers we have).** TCG Pocket Collection Tracker (tcgpocketcollectiontracker.com) set a €50 goal for its September 2026 hosting. It raised €97 in 12 hours, then the button disappeared until October. The same site's Buy Me a Coffee button averaged about €30 a month. Do not add details beyond this.
+**Case study (the only numbers we have).** TCG Pocket Collection Tracker (tcgpocketcollectiontracker.com) set a €50 goal for its September 2026 hosting. It raised €97 in 12 hours, and then the button disappeared until October. The same site's Buy Me a Coffee button averaged about €30 a month. Do not add details beyond this.
 
 ## Claims you must not make
 
@@ -83,7 +83,7 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 - Sentence case for every heading. No em-dashes anywhere, not even in tables. No exclamation marks.
 - Paragraphs of two or three sentences. Active voice. Plain words for a European reader whose first language is not English.
 - Euros for our figures; competitor prices in their own published currency.
-- Banned: delve, tapestry, testament, moreover, leverage, seamless, robust, game-changer, unlock, elevate, "in today's", "it's worth noting".
+- Banned: `delve`, `tapestry`, `testament`, `moreover`, `leverage`, `seamless`, `robust`, `game-changer`, `unlock`, `elevate`, `in today's`, `it's worth noting`.
 - Write "QuietJar" (capital J) in article text.
 
 ## Front matter
