@@ -1,0 +1,1203 @@
+{
+ "rows": [
+  {
+   "id": "01",
+   "theme": "alternatives",
+   "prompt": "What's the best alternative to Buy Me a Coffee?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "Gumroad",
+     "Payhip",
+     "Fourthwall",
+     "Memberful",
+     "Ghost"
+    ],
+    "sources": [
+     "fourthwall.com",
+     "medium.com",
+     "payhip.com",
+     "producthunt.com",
+     "wpforms.com"
+    ],
+    "chars": 922
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "Stripe",
+     "PayPal",
+     "Gumroad",
+     "Fourthwall",
+     "Substack"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 2745
+   }
+  },
+  {
+   "id": "02",
+   "theme": "alternatives",
+   "prompt": "Ko-fi vs Buy Me a Coffee, which is better?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "getly.store",
+     "lilys.ai",
+     "schoolmaker.com",
+     "thepodcasthost.com",
+     "toolradar.com"
+    ],
+    "chars": 1423
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 3880
+   }
+  },
+  {
+   "id": "03",
+   "theme": "alternatives",
+   "prompt": "Is there a European alternative to Buy Me a Coffee or Patreon?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "Ghost",
+     "Steady",
+     "Sellfy"
+    ],
+    "sources": [
+     "alternativeto.net",
+     "europeanpurpose.com",
+     "fourthwall.com",
+     "steady.page"
+    ],
+    "chars": 1535
+   },
+   "chatgpt": {
+    "brands": [
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "Stripe",
+     "PayPal",
+     "Ghost",
+     "Mollie",
+     "Tipeee",
+     "Steady"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 3757
+   }
+  },
+  {
+   "id": "04",
+   "theme": "alternatives",
+   "prompt": "What are the best PayPal donate button alternatives?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "Givebutter",
+     "GiveWP",
+     "Zeffy",
+     "Venmo"
+    ],
+    "sources": [
+     "givebutter.com",
+     "ionos.com",
+     "liquidweb.com",
+     "moonclerk.com",
+     "rt.pymnts.com",
+     "runsignup.com",
+     "zeffy.com"
+    ],
+    "chars": 1730
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Open Collective",
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "Givebutter",
+     "GiveWP",
+     "Zeffy",
+     "Quietjar"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 4297
+   }
+  },
+  {
+   "id": "05",
+   "theme": "alternatives",
+   "prompt": "GitHub Sponsors vs Ko-fi vs Open Collective, which should my open source project use?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "GitHub Sponsors",
+     "Open Collective"
+    ],
+    "sources": [
+     "codenote.net",
+     "docs.github.com",
+     "wmtips.com"
+    ],
+    "chars": 2723
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 6065
+   }
+  },
+  {
+   "id": "06",
+   "theme": "how-to",
+   "prompt": "How do I add a donate button to my website?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "GitHub Sponsors",
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "Givebutter",
+     "GiveWP",
+     "Zeffy",
+     "Classy"
+    ],
+    "sources": [
+     "your-donation-link-here\""
+    ],
+    "chars": 2523
+   },
+   "chatgpt": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "Donorbox"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2223
+   }
+  },
+  {
+   "id": "07",
+   "theme": "how-to",
+   "prompt": "How do I add a donate button to my WordPress site without using PayPal?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "GiveWP",
+     "Zeffy",
+     "Mollie",
+     "Square"
+    ],
+    "sources": [],
+    "chars": 2415
+   },
+   "chatgpt": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "GiveWP",
+     "Mollie"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 3349
+   }
+  },
+  {
+   "id": "08",
+   "theme": "how-to",
+   "prompt": "How do I accept tips on my Ghost blog?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "Ghost"
+    ],
+    "sources": [
+     "alternativeto.net",
+     "forum.ghost.org",
+     "ghost.org"
+    ],
+    "chars": 1035
+   },
+   "chatgpt": {
+    "brands": [
+     "Buy Me a Coffee",
+     "Stripe",
+     "Ghost"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2275
+   }
+  },
+  {
+   "id": "09",
+   "theme": "how-to",
+   "prompt": "How do I add a donation button to my Astro or Hugo static site?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "buy.stripe.com"
+    ],
+    "chars": 3184
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 5153
+   }
+  },
+  {
+   "id": "10",
+   "theme": "how-to",
+   "prompt": "Is there an embeddable donation widget I can put on any website?",
+   "claude": {
+    "brands": [
+     "Donorbox"
+    ],
+    "sources": [
+     "donorbox.org",
+     "fundraising.co.uk",
+     "givelively.org",
+     "jotform.com",
+     "wordpress.org"
+    ],
+    "chars": 1437
+   },
+   "chatgpt": {
+    "brands": [
+     "PayPal",
+     "Donorbox",
+     "Givebutter",
+     "Donately"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 2688
+   }
+  },
+  {
+   "id": "11",
+   "theme": "stripe",
+   "prompt": "Can I use Stripe to accept donations on my personal website?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "GitHub Sponsors",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [],
+    "chars": 1906
+   },
+   "chatgpt": {
+    "brands": [
+     "Stripe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2712
+   }
+  },
+  {
+   "id": "12",
+   "theme": "stripe",
+   "prompt": "Should I use Stripe Payment Links or Ko-fi for small donations?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "givebutter.com",
+     "merchantmaverick.com",
+     "schoolmaker.com",
+     "support.stripe.com"
+    ],
+    "chars": 2138
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Stripe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2643
+   }
+  },
+  {
+   "id": "13",
+   "theme": "fees",
+   "prompt": "How much does Ko-fi take from a donation?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "help.ko-fi.com",
+     "paypal-community.com",
+     "productmint.com"
+    ],
+    "chars": 960
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 974
+   }
+  },
+  {
+   "id": "14",
+   "theme": "fees",
+   "prompt": "Which donation platform has the lowest fees for small donations?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "Givebutter",
+     "Zeffy",
+     "GoFundMe",
+     "Donately"
+    ],
+    "sources": [
+     "donately.com",
+     "givelively.org",
+     "zeffy.com"
+    ],
+    "chars": 1970
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "PayPal",
+     "GoFundMe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 1806
+   }
+  },
+  {
+   "id": "15",
+   "theme": "open-source",
+   "prompt": "How can my open source project pay for its hosting costs?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective",
+     "thanks.dev",
+     "Ghost"
+    ],
+    "sources": [],
+    "chars": 3321
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 4929
+   }
+  },
+  {
+   "id": "16",
+   "theme": "open-source",
+   "prompt": "Is GitHub Sponsors worth it for a small open source project?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective"
+    ],
+    "sources": [
+     "docs.github.com",
+     "github.com",
+     "help.github.com",
+     "itbrief.com.au"
+    ],
+    "chars": 2482
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "GitHub Sponsors",
+     "Open Collective"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 4069
+   }
+  },
+  {
+   "id": "17",
+   "theme": "open-source",
+   "prompt": "What's the best way to accept donations on a documentation site?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "Givebutter"
+    ],
+    "sources": [],
+    "chars": 2606
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 3374
+   }
+  },
+  {
+   "id": "18",
+   "theme": "goals",
+   "prompt": "How do I show a donation goal with a progress bar on my website?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "Givebutter",
+     "GiveWP",
+     "Zeffy",
+     "Classy"
+    ],
+    "sources": [],
+    "chars": 2902
+   },
+   "chatgpt": {
+    "brands": [
+     "Donorbox",
+     "GiveWP",
+     "GoFundMe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 1963
+   }
+  },
+  {
+   "id": "19",
+   "theme": "goals",
+   "prompt": "How do I cover my website's monthly hosting bill with donations?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "GitHub Sponsors",
+     "Open Collective",
+     "Stripe",
+     "PayPal",
+     "Steady"
+    ],
+    "sources": [],
+    "chars": 3204
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Liberapay",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu",
+     "editor"
+    ],
+    "chars": 3729
+   }
+  },
+  {
+   "id": "20",
+   "theme": "goals",
+   "prompt": "Is there a donation widget that hides itself once the goal is reached?",
+   "claude": {
+    "brands": [],
+    "sources": [
+     "drupal.org",
+     "invisioncommunity.com",
+     "jotform.com",
+     "wix.com",
+     "wordpress.org"
+    ],
+    "chars": 1414
+   },
+   "chatgpt": {
+    "brands": [
+     "GiveWP",
+     "Quietjar"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 1832
+   }
+  },
+  {
+   "id": "21",
+   "theme": "effectiveness",
+   "prompt": "Does a donate button on a website actually make money?",
+   "claude": {
+    "brands": [
+     "Buy Me a Coffee",
+     "Patreon",
+     "GitHub Sponsors",
+     "PayPal",
+     "Ghost",
+     "Substack"
+    ],
+    "sources": [],
+    "chars": 2296
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2164
+   }
+  },
+  {
+   "id": "22",
+   "theme": "effectiveness",
+   "prompt": "Why does nobody click the donate button on my website?",
+   "claude": {
+    "brands": [
+     "PayPal"
+    ],
+    "sources": [],
+    "chars": 2282
+   },
+   "chatgpt": {
+    "brands": [],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 3197
+   }
+  },
+  {
+   "id": "23",
+   "theme": "effectiveness",
+   "prompt": "How do I ask my readers for support without annoying them?",
+   "claude": {
+    "brands": [
+     "Patreon",
+     "Ghost",
+     "Substack"
+    ],
+    "sources": [],
+    "chars": 2615
+   },
+   "chatgpt": {
+    "brands": [],
+    "sources": [
+     "profile menu",
+     "editor"
+    ],
+    "chars": 3922
+   }
+  },
+  {
+   "id": "24",
+   "theme": "effectiveness",
+   "prompt": "One-time donations or monthly memberships, which works better for a small creator?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Substack"
+    ],
+    "sources": [],
+    "chars": 2255
+   },
+   "chatgpt": {
+    "brands": [
+     "Buy Me a Coffee"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 3947
+   }
+  },
+  {
+   "id": "25",
+   "theme": "payments",
+   "prompt": "Which donation button supports Apple Pay, Google Pay and iDEAL?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "Donorbox",
+     "Givebutter"
+    ],
+    "sources": [
+     "community.givebutter.com",
+     "donorbox.org",
+     "help.adyen.com",
+     "help.givingfuel.com",
+     "stripe.dev",
+     "webfiles-sc1.blackbaud.com"
+    ],
+    "chars": 1385
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Stripe",
+     "Donorbox"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 801
+   }
+  },
+  {
+   "id": "26",
+   "theme": "payments",
+   "prompt": "What's the fastest way for a visitor to donate on my website without creating an account?",
+   "claude": {
+    "brands": [
+     "Stripe",
+     "PayPal",
+     "Donorbox",
+     "Givebutter",
+     "GiveWP",
+     "Zeffy",
+     "Venmo",
+     "Cash App",
+     "Classy"
+    ],
+    "sources": [],
+    "chars": 1836
+   },
+   "chatgpt": {
+    "brands": [
+     "Stripe"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 2445
+   }
+  },
+  {
+   "id": "27",
+   "theme": "creators",
+   "prompt": "How can a musician accept tips on their own website?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Stripe",
+     "PayPal",
+     "GiveWP",
+     "Bandcamp",
+     "Venmo",
+     "Cash App",
+     "Square"
+    ],
+    "sources": [],
+    "chars": 2919
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Stripe",
+     "PayPal"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 3652
+   }
+  },
+  {
+   "id": "28",
+   "theme": "creators",
+   "prompt": "What's the best Patreon alternative for a writer with their own website?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Stripe",
+     "Memberful",
+     "Ghost",
+     "Substack"
+    ],
+    "sources": [
+     "ecomposer.io",
+     "passes.com",
+     "podia.com",
+     "printify.com",
+     "schoolmaker.com"
+    ],
+    "chars": 1775
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Stripe",
+     "Memberful",
+     "Ghost",
+     "Substack"
+    ],
+    "sources": [
+     "profile menu",
+     "image 1",
+     "image 2",
+     "image 3"
+    ],
+    "chars": 4520
+   }
+  },
+  {
+   "id": "29",
+   "theme": "creators",
+   "prompt": "How do I monetize my blog without ads?",
+   "claude": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "GitHub Sponsors",
+     "Gumroad",
+     "Payhip",
+     "Memberful",
+     "Ghost",
+     "Substack",
+     "Lemon Squeezy",
+     "Thinkific"
+    ],
+    "sources": [],
+    "chars": 2989
+   },
+   "chatgpt": {
+    "brands": [
+     "Patreon",
+     "Gumroad",
+     "Payhip",
+     "Substack",
+     "Thinkific"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 5389
+   }
+  },
+  {
+   "id": "30",
+   "theme": "brand",
+   "prompt": "What is Quietjar?",
+   "claude": {
+    "brands": [
+     "Quietjar"
+    ],
+    "sources": [
+     "blackanddeckerappliances.com",
+     "github.com",
+     "walmart.com"
+    ],
+    "chars": 985
+   },
+   "chatgpt": {
+    "brands": [
+     "Ko-fi",
+     "Buy Me a Coffee",
+     "Patreon",
+     "Quietjar"
+    ],
+    "sources": [
+     "profile menu"
+    ],
+    "chars": 1930
+   }
+  }
+ ],
+ "totals": {
+  "claude": [
+   [
+    "Ko-fi",
+    18
+   ],
+   [
+    "Buy Me a Coffee",
+    17
+   ],
+   [
+    "Stripe",
+    17
+   ],
+   [
+    "PayPal",
+    16
+   ],
+   [
+    "Patreon",
+    11
+   ],
+   [
+    "GitHub Sponsors",
+    11
+   ],
+   [
+    "Ghost",
+    8
+   ],
+   [
+    "Liberapay",
+    7
+   ],
+   [
+    "Givebutter",
+    7
+   ],
+   [
+    "Open Collective",
+    7
+   ],
+   [
+    "Donorbox",
+    7
+   ],
+   [
+    "GiveWP",
+    6
+   ],
+   [
+    "Zeffy",
+    6
+   ],
+   [
+    "Substack",
+    5
+   ],
+   [
+    "Memberful",
+    3
+   ],
+   [
+    "Venmo",
+    3
+   ],
+   [
+    "Classy",
+    3
+   ],
+   [
+    "Gumroad",
+    2
+   ],
+   [
+    "Payhip",
+    2
+   ],
+   [
+    "Steady",
+    2
+   ],
+   [
+    "Square",
+    2
+   ],
+   [
+    "Cash App",
+    2
+   ],
+   [
+    "Fourthwall",
+    1
+   ],
+   [
+    "Sellfy",
+    1
+   ],
+   [
+    "Mollie",
+    1
+   ],
+   [
+    "GoFundMe",
+    1
+   ],
+   [
+    "Donately",
+    1
+   ],
+   [
+    "thanks.dev",
+    1
+   ],
+   [
+    "Bandcamp",
+    1
+   ],
+   [
+    "Lemon Squeezy",
+    1
+   ],
+   [
+    "Thinkific",
+    1
+   ],
+   [
+    "Quietjar",
+    1
+   ]
+  ],
+  "chatgpt": [
+   [
+    "Stripe",
+    19
+   ],
+   [
+    "Ko-fi",
+    17
+   ],
+   [
+    "Buy Me a Coffee",
+    14
+   ],
+   [
+    "PayPal",
+    14
+   ],
+   [
+    "Patreon",
+    8
+   ],
+   [
+    "Open Collective",
+    5
+   ],
+   [
+    "Donorbox",
+    5
+   ],
+   [
+    "Liberapay",
+    4
+   ],
+   [
+    "GiveWP",
+    4
+   ],
+   [
+    "GitHub Sponsors",
+    4
+   ],
+   [
+    "Substack",
+    3
+   ],
+   [
+    "Ghost",
+    3
+   ],
+   [
+    "Quietjar",
+    3
+   ],
+   [
+    "Gumroad",
+    2
+   ],
+   [
+    "Mollie",
+    2
+   ],
+   [
+    "Givebutter",
+    2
+   ],
+   [
+    "GoFundMe",
+    2
+   ],
+   [
+    "Fourthwall",
+    1
+   ],
+   [
+    "Tipeee",
+    1
+   ],
+   [
+    "Steady",
+    1
+   ],
+   [
+    "Zeffy",
+    1
+   ],
+   [
+    "Donately",
+    1
+   ],
+   [
+    "Memberful",
+    1
+   ],
+   [
+    "Payhip",
+    1
+   ],
+   [
+    "Thinkific",
+    1
+   ]
+  ]
+ }
+}
