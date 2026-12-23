@@ -33,7 +33,7 @@ Payouts are automatic. Creators get their own full Stripe Dashboard account, and
 
 ## Positioning vs. incumbents
 
-Buy Me a Coffee and Ko-fi are hosted profile pages with an on-page widget attached. Their widgets take payment on the page, but with no or limited wallets, no local EU methods, and a button that asks all the time. Both have goals, but a goal there is only a bar on the profile and does not decide when the button shows up. Fundraise Up and Givebutter build strong donation widgets, and they only serve US nonprofits. This product joins those two halves: **excellent embed engineering, available to anyone who owns a site.**
+Buy Me a Coffee and Ko-fi are hosted profile pages with an on-page widget attached. Their widgets take payment on the page, but iDEAL is missing on Buy Me a Coffee and needs a connected Stripe account on Ko-fi, and the button asks all the time. Both have goals, but a goal there is only a bar on the profile and does not decide when the button shows up. Fundraise Up and Givebutter build strong donation widgets, and they only serve US nonprofits. This product joins those two halves: **excellent embed engineering, available to anyone who owns a site.**
 
 ## EU dimension (secondary message)
 

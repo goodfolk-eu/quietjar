@@ -11,13 +11,13 @@
       "sections": [
         {
           "name": "What you keep",
-          "text": "Ko-fi charges 5% on tips by default, and only drops that to 0% on a paid Gold plan (checked September 2026). Processing comes on top, at your own Stripe or PayPal rate. On a €10 tip that is €0.50 in platform fees plus €0.40 in card fees, so you keep €9.10. On a €100 donation you keep €93.25.",
+          "text": "Ko-fi charges 5% on tips by default. You can switch that off in the payment settings, and one-time tips are then free of Ko-fi fees, without a paid plan. Memberships, shop sales and commissions cost 5% unless you pay for Gold at $12 a month (checked December 2026). Processing comes on top, at your own Stripe or PayPal rate. On a €10 tip with a European card on Stripe, you keep €9.10 by default and €9.60 with the 5% switched off.",
           "text2": "QuietJar charges no platform fee. Processing comes off at Stripe's rate, and you choose what share, if any, goes to QuietJar: 2% by default, 0% is fine. At 2%, you keep €9.40 of a €10 tip and €96.25 of €100. At 0%, €9.60 and €98.25. There is no plan to buy."
         },
         {
           "name": "Goals",
           "text": "Give the button a real cost to cover: this month's hosting, the next release, a new microphone. The bar fills as people chip in, right next to the payment. Once the goal is met, the button steps aside, and a monthly goal brings it back on the 1st. Your visitors only see the ask when it is real, so they never learn to scroll past it. TCG Pocket Collection Tracker tried this in September 2026: a €50 goal for its hosting raised €97 in 12 hours. Its Buy Me a Coffee button brought in about €30 a month.",
-          "text2": "Ko-fi has goals too: one at a time, on your profile and in a goal bar widget. But its button keeps asking once the goal is met, and you start the next goal by hand."
+          "text2": "Ko-fi has goals too, on your Ko-fi page and as an overlay for live streams. But its button keeps asking once the goal is met, and you start the next goal by hand."
         },
         {
           "name": "A dynamic image that keeps up",
@@ -25,7 +25,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Supporters pay in two taps on desktop or mobile, without leaving the page. Ko-fi's tip panel leans on PayPal and has no wallets or iDEAL."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Supporters pay in two taps, without leaving the page. Ko-fi offers these methods too, after you connect your own Stripe account. It also takes PayPal, and QuietJar does not."
         }
       ],
       "table": {
@@ -44,12 +44,12 @@
           ],
           [
             "Ko-fi",
-            "5% tips by default, 0% on Gold plan (Sep 2026)",
-            "Gold plan optional",
+            "5% on tips by default, 0% if you switch it off (Dec 2026)",
+            "None, Gold plan optional ($12)",
             "No",
             "No",
-            "No",
-            "No",
+            "Yes, with Stripe connected",
+            "Yes, with Stripe connected",
             "No",
             "Anyone",
             "No"
@@ -69,7 +69,7 @@
       "sections": [
         {
           "name": "What you keep",
-          "text": "Buy Me a Coffee takes a flat 5% platform fee with no cap (checked September 2026), and processing comes on top at your own Stripe rate. On a €10 tip that is €0.50 plus €0.40 in card fees, so you keep €9.10. On a €100 donation you keep €93.25.",
+          "text": "Buy Me a Coffee takes a flat 5% platform fee (checked December 2026). Its help center lists processing on top: 2.9% + $0.30, 1% extra outside the US, and 0.5% for payouts. On a $10 tip from outside the US that is $0.50 plus $0.69, so you keep about $8.81 before the payout fee. On a $100 donation you keep about $90.80.",
           "text2": "QuietJar charges no platform fee. Processing comes off at Stripe's rate, and you choose what share, if any, goes to QuietJar: 2% by default, 0% is fine. At 2%, you keep €9.40 of a €10 tip and €96.25 of €100. At 0%, €9.60 and €98.25. No plan to buy."
         },
         {
@@ -83,7 +83,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee's widget has limited wallet support and no local EU methods."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee lists Apple Pay and Google Pay too. We found no iDEAL or Bancontact on its pages."
         }
       ],
       "table": {
@@ -102,12 +102,12 @@
           ],
           [
             "Buy Me a Coffee",
-            "5%, no cap (Sep 2026)",
+            "5% (Dec 2026)",
             "None",
             "No",
             "No",
-            "Limited",
-            "No",
+            "Yes",
+            "Not that we found",
             "No",
             "Anyone",
             "No"
@@ -129,8 +129,8 @@
       "Open source"
     ],
     "notes": [
-      "Fees and features checked September 2026. Tell us if something changed.",
-      "Processing comes on top on both rows, at the creator's own Stripe (or PayPal) rate: 1.5% + €0.25 on EU cards, and it varies by method and country. QuietJar's contribution is optional and set by the creator."
+      "Fees and features checked December 2026. Tell us if something changed.",
+      "Processing comes on top for every tool. QuietJar and Ko-fi with Stripe follow Stripe's rate, 1.5% + €0.25 on standard European cards, and it varies by method and country. Buy Me a Coffee lists 2.9% + $0.30 plus extras. QuietJar's contribution is optional and set by the creator."
     ]
   }
 }

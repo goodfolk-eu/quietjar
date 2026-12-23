@@ -2,7 +2,7 @@
 title: The best donation widgets for your website (if you are not a charity)
 description: Most donation widgets only accept registered nonprofits. These are the ones an individual, creator or small project can use, compared on fees and checkout.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-14
+updatedDate: 2026-12-23
 pillar: audience
 draft: false
 faq:
@@ -127,13 +127,13 @@ Platform fees look similar until you add processing. Most tools charge a platfor
 
 QuietJar charges no platform fee. Stripe's processing comes off each donation, and you choose what share, if any, goes to QuietJar: 2% by default, and 0% is a fine choice. On a €10 donation paid with a standard European card, processing is €0.40. At 2% you receive €9.40, and at 0% you receive €9.60. There is no monthly fee. See [pricing](/pricing/) for details.
 
-Ko-fi with Standard mode off works much the same way for one-off tips, because you only pay processing there too. So the price is close, and the choice comes down to the checkout and the goal.
+Ko-fi with Standard mode off works much the same way for one-off tips, because you only pay processing there too. So the price is close, and the choice comes down to the checkout and the goal. We worked out the full sum per platform in [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
 
 ## So which one should you choose?
 
 Pick based on what you need the widget to do:
 
-- **Memberships, a shop or a hosted creator page:** Ko-fi or Buy Me a Coffee.
+- **Memberships, a shop or a hosted creator page:** Ko-fi or Buy Me a Coffee. See [how those two compare](/articles/ko-fi-vs-buy-me-a-coffee/).
 - **Donor management for a small organization:** Donorbox.
 - **A registered nonprofit in the US, Canada or the UK:** Zeffy or Givebutter.
 - **A few donations a month on a form you already have:** Jotform.

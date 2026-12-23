@@ -45,7 +45,7 @@ Google Keyword Planner, average monthly searches from November 2025 to October 2
 
 ### Next batch, ranked on volume times fit
 
-Planned, not started. Marked as "Next" in `../article-ideas.md`.
+Numbers 1 and 2 were written on 23 December 2026. The rest is planned and marked as "Next" in `../article-ideas.md`.
 
 1. #35 What each platform takes from a €5 donation (2,960: Patreon, Ko-fi and Buy Me a Coffee fees)
 2. #27 Ko-fi vs Buy Me a Coffee (1,030, growing)

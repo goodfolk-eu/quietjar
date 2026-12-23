@@ -61,7 +61,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | 24 | The best Buy Me a Coffee alternatives for your own website | A ranked list for people who own a site, with who each option is best for. | C, M | P01, Q2 | P1 | 940 | Done |
 | 25 | The best PayPal donate button alternatives | Stripe links, hosted platforms and embedded widgets compared on fees, wallets and setup time. | C, P | P04, Q8 | P1 | 10 | To do |
 | 26 | Stripe Payment Links vs Ko-fi for small donations | Fees on a €5 gift, setup effort, what the donor sees, and Stripe's rules for personal tips. | M, C | P12, Q2 | P1 | 140 | To do |
-| 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Next |
+| 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Done |
 | 28 | GitHub Sponsors vs a donate button on your docs site | Where each one works, who can give (GitHub account or not), and why many projects use both. | M | P05, Q7 | P2 | 30 | To do |
 | 29 | The best Ko-fi alternatives with Apple Pay and iDEAL | For European creators whose readers pay with local methods. | C | AC, Q3 | P2 | 480 | Next |
 | 30 | Liberapay, Open Collective and Polar: which fits your project | Recurring donations, fiscal hosting and paid issues compared. | M | P05, Q7 | P3 | 10 | To do |
@@ -74,7 +74,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 33 | Donate buttons with Apple Pay, Google Pay and iDEAL | Which tools support all three, how wallets show up on a page, and why it matters for mobile visitors. | All | P25 | P1 | 10 | Done |
 | 34 | Can you use Stripe to accept donations on a personal website? | Stripe's rules on tips and donations for individuals, why personal tip links get flagged, and safe ways to do it. The engines currently disagree on this. | M, C | P11, Q8 | P1 | 1,820 | Done |
-| 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Each number comes from that platform's pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Next |
+| 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Each number comes from that platform's pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Done |
 | 36 | Why small donations lose so much to fees | The fixed per-transaction fee explained with examples, and what that means for €2 and €5 gifts. | All | Q4 | P2 | 30 | To do |
 | 37 | How a visitor donates in two taps, with no account | It covers what slows donors down (forms, accounts, redirects to log in) and what a fast checkout looks like. | All | P26, Q10 | P2 | 0 | To do |
 | 38 | iDEAL donations on your website, explained | How iDEAL works for the donor, what it costs, and how to offer it. | C, P | Q3 | P2 | 0 | To do |

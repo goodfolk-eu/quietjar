@@ -52,7 +52,7 @@ Once someone has given, the button steps back in their browser for a while. With
 Write each answer in under 40 words. Acknowledge the competitor's strength, then ask the question that exposes the gap.
 
 **Why not Ko-fi? It is 0%.**
-So is QuietJar, without a paid plan: no platform fee, only an optional contribution you choose. Ko-fi's button asks every visitor on every page. What happens when it only asks while there is a real cost to cover?
+So is QuietJar: no platform fee, only an optional contribution you choose. Ko-fi's button asks every visitor on every page. What happens when it only asks while there is a real cost to cover?
 
 **Why not Buy Me a Coffee?**
 It has the friendliest brand in the space. Does a coffee cup fit your site?

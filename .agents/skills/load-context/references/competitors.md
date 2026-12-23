@@ -1,6 +1,6 @@
 # Competitors
 
-Fees checked against public sources in the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
+Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal and Stripe fees checked on their own pages on 23 December 2026. The rest dates from the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
 
 ## The map
 
@@ -17,33 +17,37 @@ The threat is not a direct competitor. It is Ko-fi or Buy Me a Coffee tying thei
 
 ### Buy Me a Coffee
 
-- 5% platform fee on tips, memberships, and shop. No monthly plan. Processing on top
-- Creators connect their own Stripe account. PayPal in some regions
+- 5% platform fee on tips, memberships, and shop. No monthly plan. Processing on top: 2.9% + $0.30, +1% outside the US, +0.5% on subscriptions, 0.5% on payouts (help.buymeacoffee.com article 8105744)
+- A setting can pass the card fee on to supporters
+- Cards, Apple Pay, Google Pay and Cash App (buymeacoffee.com/faq)
+- Creators connect their own Stripe account, in 44 countries plus 5 on an older setup. No PayPal found
 - Button links to the hosted page. The floating widget takes payment on the host site, in a Buy Me a Coffee panel (buymeacoffee.com and WordPress plugin docs, checked September 2026)
 - Goals since July 2024: a target and progress bar on the profile page. The button stays up whether the goal is met or not
 - Strength: friendly brand, strong casual conversion, huge installed base on blogs and READMEs
-- Gap: no local EU methods, limited wallets, a button that always asks, the coffee metaphor
+- Gap: we found no iDEAL or Bancontact, and the button always asks. The coffee metaphor does not fit every site, although creators can change the word
 
 ### Ko-fi
 
-- Free plan: 0% on one-off donations, 5% on shop and memberships. A "Contributor" status charging 5% on everything is on by default for new accounts (artcurator.org, January 2026)
-- Ko-fi Gold removes platform fees. Price reported as $12/month (cartmango.com, August 2026); older reviews list $6 or $8, so check the current price
+- Two free modes. Ko-fi Standard is the default for every new creator and charges 5% on everything, one-off tips included. Ko-fi Free charges 0% on one-off tips and 5% on monthly tips, memberships, shop and commissions. Creators switch in Settings > Payment without a paid plan (help.ko-fi.com articles 360002506494 and 25143210488477)
+- "Contributor" is the old name for Standard. It now only exists as an optional 5% toggle for Gold creators
+- Ko-fi Gold is $12/month for new users, monthly only, and takes every service fee to 0% if the Contributor toggle is off. Existing subscribers keep their old price, which explains the $6 and $8 in older reviews (help.ko-fi.com article 360005506873)
+- With Stripe connected: cards, Apple Pay, Google Pay, Link, iDEAL, Bancontact, EPS, Przelewy24 (help.ko-fi.com article 24482435253661)
 - Ko-fi pays out instantly to the creator's own Stripe or PayPal
 - Buttons, floating button with an on-page tip panel, and a WordPress plugin (help.ko-fi.com, checked September 2026)
-- Goals: one active goal at a time, shown on the profile and in an embeddable goal bar widget. The creator starts a new goal by hand. The button stays up whether the goal is met or not
-- Strength: fee-free tips are one Gold subscription away, and free-plan tips can be too if Contributor status is turned off. Ko-fi self-reports over 1 million creators
-- Gap: PayPal-heavy, no wallets or iDEAL, English-only interface, a button that always asks
+- Goals: shown on the Ko-fi page and as a stream overlay for Twitch or YouTube. No goal bar for websites found in its help center. The creator starts a new goal by hand. The button stays up whether the goal is met or not
+- Strength: fee-free one-off tips on the free plan, once Standard is switched off. Ko-fi self-reports over 1 million creators
+- Gap: wallets and iDEAL need a connected Stripe account, English-only interface, a button that always asks
 
 ### Liberapay
 
-- 0% platform fee, recurring only, nonprofit, EU-based, open source
+- 0% platform fee, recurring only, nonprofit, EU-based, open source. Processing averaged 3% through Stripe and 5.1% through PayPal over the last year (liberapay.com/about/faq)
 - Badge or link to a Liberapay profile. No embed
 - Strength: trusted by European open source developers
 - Gap: no one-off tips, dated UX
 
 ### Patreon (adjacent)
 
-- Membership, not tipping. 8% to 12% plus processing. Over $2 billion paid to creators per year (Patreon via Variety, 2026)
+- Membership, not tipping. 10% for pages published after 4 August 2025, older plans differ. Processing for euro payouts is 3.4% + €0.35, and a bank payout costs €0.50 (support.patreon.com article 11111747095181). Over $2 billion paid to creators per year (Patreon via Variety, 2026)
 - Owns the "support a creator" mental model. Not a direct competitor
 
 ## Nonprofit donation tech
@@ -77,13 +81,13 @@ The threat is not a direct competitor. It is Ko-fi or Buy Me a Coffee tying thei
 
 ### GitHub Sponsors
 
-- 0% fee for individual sponsors
+- 0% fee for sponsors with a personal account, up to 6% for organizations. Tiers are in US dollars
 - Both sides need a GitHub account. Recurring by default. Lives on GitHub, not on the maintainer's site
 - Default choice for maintainers. FUNDING.yml makes it a one-line setup
 
 ### Open Collective
 
-- Platform is free for collectives. Fiscal hosts charge a host fee, typically 4% to 10% (documentation.opencollective.com, June 2026)
+- Platform is free for collectives. Fiscal hosts charge a host fee, typically 4% to 10% (documentation.opencollective.com). Open Source Europe charges 8%, Open Source Collective 10%. Supporters see an optional platform tip, 15% by default
 - New organization pricing from March 2026. Stewarded by OFi Consortium since October 2024
 - For projects that manage money as a group, not for a solo creator's button
 
@@ -103,13 +107,13 @@ Niche. Not relevant to the goals wedge.
 
 ### Stripe direct
 
-- EU domestic cards 1.5% + €0.25. iDEAL €0.29 flat. SEPA 0.35% capped at €5. International cards +1.5%, currency conversion +1% (checkoutpage.com, payrequest.io, 2026)
+- Dutch pricing: standard EEA cards 1.5% + €0.25, premium EEA cards 2.8% + €0.25, UK cards 2.5% + €0.25, international cards 3.15% + €0.25. iDEAL €0.29, Bancontact €0.35 and SEPA Direct Debit €0.35 flat. Currency conversion +2% (stripe.com/en-nl/pricing)
 - Payment Links redirect to a Stripe-hosted page. Embedded Checkout and Elements stay on-page but need code
 - This is our real price anchor. A technical creator can build a "good enough" on-page button for processing cost alone. QuietJar now costs the same processing, plus an optional contribution, so the contribution has to feel earned by what they cannot easily build: goals that hide the button when met, suppression, design matching, wallets and local methods pre-wired, zero upkeep
 
 ### PayPal donate button
 
-- Redirects, dated, universal. Roughly 3.49% + fixed fee
+- Redirects, dated, universal. In the Netherlands 3.40% + €0.35 on donations, +1.29% from the UK, +1.99% from outside the EEA and UK (paypal.com/nl/business/paypal-business-fees)
 
 ### Mollie, Payrequest, Tikkie
 
@@ -120,8 +124,8 @@ Niche. Not relevant to the goals wedge.
 | | Platform fee | Monthly | On-page checkout | Wallets | EU local methods | Goals | Button hides when goal is met | Steps back after giving | Who can use it | Open source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | QuietJar | 0%, optional contribution (2% default) | none | yes | yes | yes | yes, monthly or one-off | yes, by default | yes, in the browser | anyone | yes, AGPL-3.0 |
-| Buy Me a Coffee | 5% | none | yes, widget | limited | no | yes, on profile | no | no | anyone | no |
-| Ko-fi | 5% tips by default, 0% on Gold | Gold optional | yes, tip panel | no | no | yes, profile and goal bar widget | no | no | anyone | no |
+| Buy Me a Coffee | 5% | none | yes, widget | yes | not found | yes, on profile | no | no | anyone | no |
+| Ko-fi | 5% tips by default, 0% on one-off tips with Standard off | Gold optional | yes, tip panel | yes, with Stripe | yes, with Stripe | yes, profile and stream overlay | no | no | anyone | no |
 | Liberapay | 0% | none | no | no | no | yes, on profile | no | n/a | anyone | yes |
 | Fundraise Up | 4% | none | yes | yes | partial | yes | no | no | nonprofits | no |
 | Givebutter | 0% (tips on) / 3% | none | partial | yes | no | yes | no | no | nonprofits | no |
@@ -137,7 +141,7 @@ Processing fees apply on top for every row.
 
 Acknowledge the strength first, then ask the question that exposes the gap. Never trash-talk.
 
-- Ko-fi: "5% on tips by default, free only on a paid Gold plan. Its button asks every visitor, every day. What if it only asked while a real cost was open?"
+- Ko-fi: "One-time tips can be free of platform fees, and the shop is great. Its button asks every visitor, every day. What if it only asked while a real cost was open?"
 - Goals, any incumbent: "Goal bars are everywhere. Does your button know when the goal is met?"
 - Never write that Ko-fi or Buy Me a Coffee redirect to pay. Both have on-page widgets
 - Buy Me a Coffee: "The friendliest brand in the space. Does a coffee cup fit your site?"
@@ -146,8 +150,7 @@ Acknowledge the strength first, then ask the question that exposes the gap. Neve
 
 ## Verify before publishing
 
-- Ko-fi Gold price and whether Contributor is still on by default
-- Whether Buy Me a Coffee's widget now supports Apple Pay
+- Whether Buy Me a Coffee's website widget shows Apple Pay. Its FAQ lists Apple Pay in general, not per surface
 - Whether Ko-fi or Buy Me a Coffee can hide their widget or button when a goal is met, or reset goals monthly. Not found in September 2026; recheck before every compare page change
 - Fundraise Up and Donorbox EU payment method coverage
 - Polar roadmap for donations or pay-what-you-want
