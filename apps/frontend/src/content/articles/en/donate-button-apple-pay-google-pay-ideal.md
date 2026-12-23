@@ -2,6 +2,7 @@
 title: Donate buttons with Apple Pay, Google Pay and iDEAL
 description: Donorbox, Ko-fi, PayRequest, Stripe Payment Links and QuietJar support all three. Here is how wallets and iDEAL work, and what to check first.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -12,7 +13,7 @@ faq:
   - question: What is iDEAL?
     answer: iDEAL is a common way to pay online in the Netherlands. The visitor picks their bank and confirms the payment in their own banking app, with no card details to type. It works in euros only and is becoming iDEAL | Wero during 2026 and 2027.
   - question: Do I pay more when a supporter uses iDEAL or Apple Pay?
-    answer: With QuietJar, no. The fee is 5% per donation, minimum €0.50, and QuietJar pays the card and payment method fees. What you receive does not depend on how the supporter paid.
+    answer: A little, because each method has its own Stripe processing cost, and that comes off the donation. QuietJar adds no platform fee on top, only an optional contribution you choose yourself. Supporters are never charged extra.
   - question: Can I offer iDEAL if I do not live in the Netherlands?
     answer: Often yes, because iDEAL is about where the supporter banks, not where you live. Stripe lists 40 countries whose accounts can accept iDEAL. With QuietJar, local methods are not available for accounts in every country, and need a short request and review.
 ---
@@ -114,9 +115,11 @@ You do not set up Stripe yourself. QuietJar opens the payment account for you du
 
 ## Does the payment method change what you receive?
 
-With QuietJar, no. You pay [5% per donation, minimum €0.50](/pricing/), and QuietJar pays the card and payment fees. A €5 donation by iDEAL leaves you the same as a €5 donation on a credit card from outside the EU. Supporters are never charged extra.
+A little. Every payment method has its own processing cost at Stripe, and that cost comes off the donation. A standard European card costs 1.5% + €0.25 in Stripe's Irish pricing, and a card from outside the EU costs more. Your dashboard shows the processing cost of each donation, so nothing is hidden.
 
-With most other tools, the payment fee depends on the method and comes on top of any platform fee. That is not a problem, but it does make your income harder to predict.
+QuietJar adds [no platform fee](/pricing/) on top. You choose an optional contribution to QuietJar yourself, 2% by default, and 0% is a fine choice. Supporters are never charged extra, whichever method they pick.
+
+With most other tools, the payment fee works the same way, but a platform fee of 5% or more comes on top.
 
 ## Which option is right for you?
 

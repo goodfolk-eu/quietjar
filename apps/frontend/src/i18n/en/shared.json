@@ -5,9 +5,18 @@
   },
   "nav": {
     "links": [
-      { "title": "Features", "path": "/features/" },
-      { "title": "Pricing", "path": "/pricing/" },
-      { "title": "Developers", "path": "/developers/" }
+      {
+        "title": "Features",
+        "path": "/features/"
+      },
+      {
+        "title": "Pricing",
+        "path": "/pricing/"
+      },
+      {
+        "title": "Developers",
+        "path": "/developers/"
+      }
     ],
     "login": "Log in",
     "signup": "Add to your site",
@@ -20,16 +29,37 @@
     "navHeading": "Product",
     "legalHeading": "Legal",
     "siteLinks": [
-      { "title": "Home", "path": "/" },
-      { "title": "Pricing", "path": "/pricing/" },
-      { "title": "Features", "path": "/features/" },
-      { "title": "Developers", "path": "/developers/" },
-      { "title": "Articles", "path": "/articles/" }
+      {
+        "title": "Home",
+        "path": "/"
+      },
+      {
+        "title": "Pricing",
+        "path": "/pricing/"
+      },
+      {
+        "title": "Features",
+        "path": "/features/"
+      },
+      {
+        "title": "Developers",
+        "path": "/developers/"
+      },
+      {
+        "title": "Articles",
+        "path": "/articles/"
+      }
     ],
     "compareHeading": "Compare",
     "compareLinks": [
-      { "title": "Ko-fi alternative", "path": "/compare/ko-fi/" },
-      { "title": "Buy Me a Coffee alternative", "path": "/compare/buymeacoffee/" }
+      {
+        "title": "Ko-fi alternative",
+        "path": "/compare/ko-fi/"
+      },
+      {
+        "title": "Buy Me a Coffee alternative",
+        "path": "/compare/buymeacoffee/"
+      }
     ],
     "copyright": "Copyright © {year} QuietJar · A quiet way to accept support.",
     "poweredBy": "Powered by",
@@ -51,6 +81,9 @@
     "codePlaceholder": "6-digit code",
     "sendCode": "Send code",
     "signIn": "Sign in",
+    "consent": "By continuing you accept our {terms} and {privacy}.",
+    "termsLink": "terms",
+    "privacyLink": "privacy policy",
     "close": "Close",
     "messages": {
       "enterEmail": "Please enter your email.",

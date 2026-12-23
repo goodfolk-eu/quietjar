@@ -2,14 +2,14 @@
 title: A European alternative to Buy Me a Coffee and Patreon
 description: Yes, there are European options. Liberapay, Tipeee, Steady, Petje.af and QuietJar compared on fees, payment methods and who can get paid.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-04
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
   - question: Is there a European alternative to Patreon?
     answer: Yes. Steady (Berlin) is the closest match for paid memberships, at 10% plus payment fees. Petje.af (Netherlands) and Tipeee (France) also offer recurring support with rewards. Liberapay (France) handles recurring donations without membership tiers and takes no platform fee.
   - question: Is there a European alternative to Buy Me a Coffee?
-    answer: For one-off support, look at Tipeee (France, 8% including VAT), Petje.af (Netherlands, 6% plus Mollie or Stripe fees) and QuietJar (Amsterdam, 5% with card fees included). QuietJar is the one built to sit on your own website rather than on a profile page.
+    answer: For one-off support, look at Tipeee (France, 8% including VAT), Petje.af (Netherlands, 6% plus Mollie or Stripe fees) and QuietJar (Amsterdam, no platform fee, Stripe processing, and an optional contribution you choose). QuietJar is the one built to sit on your own website rather than on a profile page.
   - question: Which European donation platform has no fees?
     answer: Liberapay takes no cut of donations and is funded by donations to its own account. Payment processing fees from Stripe or PayPal still apply, and Liberapay is built for recurring donations, not one-off tips.
   - question: Does a European platform mean my supporters' data stays in Europe?
@@ -79,7 +79,7 @@ QuietJar is made by Goodfolk, a non-profit foundation in Amsterdam, and its code
 
 Supporters can pay with Apple Pay, Google Pay, cards, Link and iDEAL, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. Payments and data stay on European infrastructure, and the widget sets no cookies, so you need no cookie banner for it. Creators in 49 countries can receive payouts, including most of the EU, the UK, Switzerland and Norway.
 
-The price is [5% per donation, minimum €0.50](/pricing/), and QuietJar pays the card fees out of that. What makes it different is the goal: you set one for a real cost, like this month's hosting, and the button steps aside once it is covered. TCG Pocket Collection Tracker raised €97 in 12 hours on a €50 goal for its September 2026 hosting, against about €30 a month from its old Buy Me a Coffee button.
+There is [no platform fee](/pricing/). Stripe's processing comes off each donation, and you choose an optional contribution to QuietJar, 2% by default, or 0% if you prefer. Those contributions are how the foundation pays for QuietJar. What makes it different is the goal: you set one for a real cost, like this month's hosting, and the button steps aside once it is covered. TCG Pocket Collection Tracker raised €97 in 12 hours on a €50 goal for its September 2026 hosting, against about €30 a month from its old Buy Me a Coffee button.
 
 **Best for:** people who own a website and want occasional, specific support there. No website? Every account also gets a hosted page at `quietjar.com/@yourname`.
 
@@ -95,7 +95,7 @@ Checked on each platform's own site in November 2026. Fees change, so check befo
 | Tipeee | France | 8% including VAT, supporter pays transaction fees | Yes | Recurring tips with rewards | Embeddable payment module | Cards, PayPal |
 | Steady | Germany (Berlin) | 10%, plus payment fees | Not a native feature | Yes, monthly or annual plans | Yes, or a standalone page | SEPA Direct Debit, PayPal, Apple Pay, cards |
 | Petje.af | Netherlands | 6%, plus Mollie or Stripe fees | Yes | Yes, with rewards | Your Petje.af page | iDEAL, SEPA Direct Debit (via Mollie) |
-| QuietJar | Netherlands (Amsterdam) | 5%, minimum €0.50, card fees included | Yes | No memberships, one-off donations toward a goal | Yes, a widget on your page | iDEAL, Bancontact, EPS, BLIK, Apple Pay, Google Pay, cards |
+| QuietJar | Netherlands (Amsterdam) | 0%, plus Stripe fees and an optional contribution (2% default) | Yes | Optional monthly donations, no memberships or tiers | Yes, a widget on your page | iDEAL, Bancontact, EPS, BLIK, Apple Pay, Google Pay, cards |
 
 Patreon and Buy Me a Coffee are left out of the table because this list is about European options. For comparison: Patreon takes 10% for new creators and Buy Me a Coffee 5%, both with processing on top.
 
@@ -123,4 +123,4 @@ If you want memberships, Steady is the strongest European choice, with Petje.af 
 
 Still comparing the big names? See [the best Buy Me a Coffee alternatives for your own website](/articles/best-buy-me-a-coffee-alternatives/), or how QuietJar stacks up against [Buy Me a Coffee](/compare/buymeacoffee/) and [Ko-fi](/compare/ko-fi/).
 
-You can [add QuietJar to your site](/) in a few minutes. There is no monthly fee, only [5% per donation](/pricing/).
+You can [add QuietJar to your site](/) in a few minutes. There is no monthly fee and [no platform fee](/pricing/).

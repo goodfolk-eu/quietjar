@@ -6,6 +6,7 @@ import {
   chargeAmounts,
   invoicePaymentIntent,
   type StripeConfig,
+  sendChargeReceipt,
   stripeConfigFromEnv,
 } from "../stripe/client";
 import { recordDonation } from "./store";
@@ -17,10 +18,9 @@ function idOf(value: string | { id: string } | null | undefined): string | null 
 }
 
 /**
- * The settled figures are read back rather than computed: the platform pricing
- * scheme is the only place the fee rule lives, and restating it here would be a
- * second copy free to drift from it. A donation Stripe cannot tell us about
- * still records, with both figures left unknown rather than guessed; the settle
+ * The settled figures are read back rather than computed: Stripe's processing
+ * fee depends on how the supporter paid. A donation Stripe cannot tell us about
+ * still records, with the figures left unknown rather than guessed; the settle
  * sweep and `backfill-donation.ts` fill them in later.
  */
 async function settledAmounts(
@@ -85,8 +85,9 @@ export async function recordCompletedDonation(
   const config = stripeConfigFromEnv();
   const paymentIntentId = await sessionPaymentIntent(config, session, accountId);
   const settled = await settledAmounts(config, accountId, paymentIntentId);
+  const email = session.customer_details?.email ?? null;
 
-  await recordDonation({
+  const recorded = await recordDonation({
     siteId: site.id,
     accountId,
     sessionId: session.id,
@@ -94,12 +95,21 @@ export async function recordCompletedDonation(
     amount: session.amount_total,
     currency: session.currency,
     applicationFee: settled?.applicationFee ?? null,
-    email: session.customer_details?.email ?? null,
+    processingFee: settled?.processingFee ?? null,
+    email,
     net: settled?.net ?? null,
     goalId: goal?.id ?? null,
     monthly: subscriptionId !== null,
     subscriptionId,
   });
+
+  // Monthly supporters get our own receipt, which carries the link to cancel.
+  // Only the first delivery sends, so a redelivered webhook cannot send twice.
+  if (recorded && site.receipts && subscriptionId === null && config && paymentIntentId && email) {
+    await sendChargeReceipt(config, accountId, paymentIntentId, email).catch((err: unknown) => {
+      console.error(`[pay/receipt] could not send the receipt for ${session.id}:`, err);
+    });
+  }
 }
 
 /**
@@ -159,6 +169,7 @@ export async function recordMonthlyPayment(
     amount: invoice.amount_paid,
     currency: invoice.currency,
     applicationFee: settled?.applicationFee ?? null,
+    processingFee: settled?.processingFee ?? null,
     email: invoice.customer_email,
     net: settled?.net ?? null,
     goalId: goal?.id ?? null,

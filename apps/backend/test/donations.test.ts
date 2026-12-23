@@ -1,6 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, test } from "bun:test";
-import { calledWith, json, request, resetStripe, session, stripeState } from "./harness";
+import {
+  calledWith,
+  json,
+  request,
+  resetStripe,
+  session,
+  stripeCalls,
+  stripeState,
+} from "./harness";
 import { getDonationBySessionId } from "../src/pay/store";
 
 // The harness sets the database URL and registers mock.module replacements
@@ -10,7 +18,7 @@ const { libsqlClient } = await import("../src/db");
 const { donationRoutes } = await import("../src/donations/routes");
 const { payRoutes } = await import("../src/pay/routes");
 const { stripeRoutes } = await import("../src/stripe/routes");
-const { createSite } = await import("../src/sites/store");
+const { createSite, updateReceipts } = await import("../src/sites/store");
 const { saveDonationDetails } = await import("../src/pay/store");
 const { createConnection } = await import("../src/stripe/store");
 
@@ -460,7 +468,7 @@ describe("POST /api/stripe/webhook", () => {
   }
 
   test("records the donation with the supporter's email and the charge's net", async () => {
-    stripeState.chargeAmounts = { net: 890, applicationFee: 110 };
+    stripeState.chargeAmounts = { net: 920, applicationFee: 20, processingFee: 60 };
     const { status } = await postWebhook(donationEvent());
     expect(status).toBe(200);
     expect(calledWith("chargeAmounts")).toEqual({
@@ -473,18 +481,28 @@ describe("POST /api/stripe/webhook", () => {
     expect(donations).toHaveLength(1);
     expect(donations[0].amount).toBe(1000);
     expect(donations[0].email).toBe("supporter@example.com");
-    expect((await earnings("all")).body.net).toBe(890);
+    expect((await earnings("all")).body.net).toBe(920);
   });
 
-  // The platform pricing scheme decides the fee, so the settled figure is the
-  // only one we report; nothing here recomputes it.
-  test("records the fee Stripe settled", async () => {
-    stripeState.chargeAmounts = { net: 890, applicationFee: 110 };
-    const event = donationEvent();
-    await postWebhook(event);
+  test("lists the breakdown Stripe settled, which adds up to the gross", async () => {
+    stripeState.chargeAmounts = { net: 920, applicationFee: 20, processingFee: 60 };
+    await postWebhook(donationEvent());
 
-    const sessionId = (event.data as { object: { id: string } }).object.id;
-    expect((await getDonationBySessionId(sessionId))?.applicationFee).toBe(110);
+    const donations = (await listed()).body.donations as Array<Record<string, unknown>>;
+    expect(donations[0]).toMatchObject({
+      amount: 1000,
+      processingFee: 60,
+      applicationFee: 20,
+      net: 920,
+    });
+  });
+
+  test("lists no breakdown until the donation has settled", async () => {
+    stripeState.chargeAmounts = null;
+    await postWebhook(donationEvent());
+
+    const donations = (await listed()).body.donations as Array<Record<string, unknown>>;
+    expect(donations[0]).toMatchObject({ processingFee: null, applicationFee: null, net: null });
   });
 
   test("a failed lookup records the donation with the fee left unknown", async () => {
@@ -500,6 +518,37 @@ describe("POST /api/stripe/webhook", () => {
     expect(donation?.applicationFee).toBeNull();
     expect(donation?.net).toBeNull();
     expect((await earnings("all")).body.net).toBe(0);
+  });
+
+  test("has Stripe email the supporter a receipt for a one-off donation", async () => {
+    const event = donationEvent();
+    await postWebhook(event);
+    const intent = (event.data as { object: { payment_intent: string } }).object.payment_intent;
+    expect(calledWith("sendChargeReceipt")).toEqual({
+      accountId: "acct_test",
+      paymentIntentId: intent,
+      email: "supporter@example.com",
+    });
+  });
+
+  test("sends no receipt when the creator turned receipts off", async () => {
+    await updateReceipts("user_1", false);
+    await postWebhook(donationEvent());
+    expect(calledWith("sendChargeReceipt")).toBeUndefined();
+  });
+
+  test("sends the receipt once, however often Stripe redelivers", async () => {
+    const event = donationEvent();
+    await postWebhook(event);
+    await postWebhook(event);
+    expect(stripeCalls.filter((call) => call.name === "sendChargeReceipt")).toHaveLength(1);
+  });
+
+  test("leaves monthly donations to our own receipt", async () => {
+    await postWebhook(
+      donationEvent({ mode: "subscription", subscription: "sub_1", customer: "cus_1", invoice: "in_1" }),
+    );
+    expect(calledWith("sendChargeReceipt")).toBeUndefined();
   });
 
   test("an unpaid session records nothing", async () => {

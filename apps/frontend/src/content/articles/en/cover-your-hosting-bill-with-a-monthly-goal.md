@@ -2,6 +2,7 @@
 title: How to cover your website's hosting bill with a monthly goal
 description: Add up what your site really costs each month, set a goal for that amount, and say what it pays for. Here is a worked example with real settings.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: goals
 draft: false
 faq:
@@ -41,9 +42,9 @@ Leave out things you would pay for anyway, like your own laptop. A goal works be
 
 The goal counts what your supporters gave, before fees. So if your goal equals the bill exactly, you end up a little short.
 
-QuietJar takes 5% per donation, with a minimum of €0.50, and it pays the card and payment fees itself. For any donation up to €10, the minimum applies. If most of your supporters give €5, you keep €4.50 of each one, about 90%.
+QuietJar charges no platform fee, but Stripe's processing comes off each donation, and so does the optional contribution to QuietJar you choose (2% by default). If most of your supporters give €5 with a European card, processing is about €0.33 and a 2% contribution €0.10, so you keep about €4.57 of each one. Counting on 90% leaves you a small margin for cards from further away.
 
-In the example, €17.50 divided by 0.9 is €19.44. Round it to €20, and that is your goal. See [pricing](/pricing/) for what you keep on other amounts.
+In the example, €17.50 divided by 0.9 is €19.44. Round it to €20, and that is your goal. See [pricing](/pricing/) for how the fees work.
 
 ## Step 3: why should the goal stay close to the bill?
 
@@ -112,9 +113,9 @@ One Hacker News commenter guessed as much: if you [invite donations to cover hos
 
 ## When do you get the money?
 
-Donations reach your QuietJar balance after a few days. You pay out to your bank account from the dashboard once the balance reaches €50, or the local equivalent.
+Stripe pays your balance out to your bank account automatically, every business day by default, a few days after each donation. Your very first payout takes longer, usually 7 to 14 days. You can switch to a weekly or monthly schedule in your Stripe dashboard.
 
-With a €20 goal, that means a payout every two or three months. Plan for it: pay the first bills yourself, and let donations refill what you spent. With a bigger goal, you reach the payout threshold sooner.
+Plan for that first wait: pay the first bills yourself, and let donations refill what you spent.
 
 ## Is a monthly goal better than monthly memberships?
 

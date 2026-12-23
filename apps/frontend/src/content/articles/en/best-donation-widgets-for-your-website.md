@@ -2,6 +2,7 @@
 title: The best donation widgets for your website (if you are not a charity)
 description: Most donation widgets only accept registered nonprofits. These are the ones an individual, creator or small project can use, compared on fees and checkout.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -10,7 +11,7 @@ faq:
   - question: Can I use Givebutter or Zeffy if I am not a registered nonprofit?
     answer: No. Givebutter says individual fundraising accounts are not supported, and Zeffy says it is built for organizations, not personal accounts. Give Lively is limited to US 501(c)(3) organizations. Donorbox does accept individual fundraisers.
   - question: Which donation widget has the lowest fees for individuals?
-    answer: Ko-fi charges 0% on one-off tips if you keep its Standard mode off, but Stripe or PayPal fees of around 3% + $0.30 still apply. QuietJar charges 5% per donation, minimum €0.50, with card fees included. Buy Me a Coffee charges 5% plus Stripe processing. Which one costs least depends on your typical amount and how your supporters pay.
+    answer: "Ko-fi charges 0% on one-off tips if you keep its Standard mode off, but Stripe or PayPal fees of around 3% + $0.30 still apply. QuietJar charges no platform fee: Stripe processing applies, plus an optional contribution to QuietJar that you choose, 2% by default. Buy Me a Coffee charges 5% plus Stripe processing. Which one costs least depends on your typical amount and how your supporters pay."
   - question: Do supporters need an account to donate?
     answer: Not with QuietJar, Ko-fi or Buy Me a Coffee. All three let a visitor pay on your page without signing up. Ko-fi offers an optional supporter account for extras like supporter-only posts.
 ---
@@ -43,7 +44,7 @@ Checked in November 2026 on each tool's own site. Fees change often, so check ag
 
 | | Who can sign up | Apple Pay and Google Pay | Local EU methods | Platform fee | Processing fees |
 | --- | --- | --- | --- | --- | --- |
-| QuietJar | Individuals and projects with a website | Yes | iDEAL, Bancontact, EPS, BLIK and more, where available | 5%, minimum €0.50 | Included |
+| QuietJar | Individuals and projects with a website | Yes | iDEAL, Bancontact, EPS, BLIK and more, where available | None, optional contribution you choose (2% default) | On top, at Stripe's rate |
 | Ko-fi | Anyone | Yes, with Stripe connected | Bancontact, Przelewy24 and other bank methods, with Stripe | 0% on one-off tips with Standard mode off, otherwise 5% | On top, around 3% + $0.30 |
 | Buy Me a Coffee | Creators in 44 countries | Yes | Not that we found | 5% | On top, 2.9% + $0.30 via Stripe |
 | Donorbox | Nonprofits, companies and individuals | Yes | SEPA, iDEAL | 2.95% on the free plan | On top |
@@ -124,9 +125,9 @@ We did not measure the other widgets, so we will not quote numbers for them. You
 
 Platform fees look similar until you add processing. Most tools charge a platform fee, and then Stripe or PayPal takes its own cut on top.
 
-QuietJar works the other way. It charges 5% per donation, minimum €0.50, and pays the card and payment fees itself. On a €10 donation you receive €9.50, whether the supporter paid with Apple Pay, an American Express card or iDEAL. There is no monthly fee. See [pricing](/pricing/) for details.
+QuietJar charges no platform fee. Stripe's processing comes off each donation, and you choose what share, if any, goes to QuietJar: 2% by default, and 0% is a fine choice. On a €10 donation paid with a standard European card, processing is €0.40. At 2% you receive €9.40, and at 0% you receive €9.60. There is no monthly fee. See [pricing](/pricing/) for details.
 
-Ko-fi with Standard mode off is cheaper on paper for one-off tips, because you only pay processing. If low fees matter more to you than the checkout or the goal, that is a fair reason to pick it.
+Ko-fi with Standard mode off works much the same way for one-off tips, because you only pay processing there too. So the price is close, and the choice comes down to the checkout and the goal.
 
 ## So which one should you choose?
 

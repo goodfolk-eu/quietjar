@@ -42,10 +42,14 @@ async function seedDonation(input: {
 
 async function amounts(sessionId: string) {
   const result = await libsqlClient.execute({
-    sql: "SELECT net, application_fee FROM donations WHERE session_id = ?",
+    sql: "SELECT net, application_fee, processing_fee FROM donations WHERE session_id = ?",
     args: [sessionId],
   });
-  return result.rows[0] as unknown as { net: number | null; application_fee: number | null };
+  return result.rows[0] as unknown as {
+    net: number | null;
+    application_fee: number | null;
+    processing_fee: number | null;
+  };
 }
 
 beforeEach(async () => {
@@ -60,29 +64,37 @@ describe("settlePendingDonations", () => {
     const sessionId = await seedDonation({});
     expect(await earningsSum(siteId, 0)).toBe(0);
 
-    stripeState.chargeAmounts = { net: 250, applicationFee: 50 };
+    stripeState.chargeAmounts = { net: 250, applicationFee: 6, processingFee: 44 };
     expect(await settlePendingDonations(NOW)).toBe(1);
 
     expect(calledWith("chargeAmounts")).toEqual({
       accountId: "acct_test",
       paymentIntentId: "pi_test",
     });
-    expect(await amounts(sessionId)).toEqual({ net: 250, application_fee: 50 });
+    expect(await amounts(sessionId)).toEqual({
+      net: 250,
+      application_fee: 6,
+      processing_fee: 44,
+    });
     expect(await earningsSum(siteId, 0)).toBe(250);
   });
 
   test("leaves the donation for the next pass while Stripe has no figures yet", async () => {
     const sessionId = await seedDonation({});
-    stripeState.chargeAmounts = { net: null, applicationFee: null };
+    stripeState.chargeAmounts = { net: null, applicationFee: null, processingFee: null };
     expect(await settlePendingDonations(NOW)).toBe(0);
-    expect(await amounts(sessionId)).toEqual({ net: null, application_fee: null });
+    expect(await amounts(sessionId)).toEqual({
+      net: null,
+      application_fee: null,
+      processing_fee: null,
+    });
   });
 
   test("does not ask about settled, week-old or intent-less donations", async () => {
     await seedDonation({ net: 250, applicationFee: 50 });
     await seedDonation({ createdAt: NOW - 8 * DAY_MS });
     await seedDonation({ paymentIntentId: null });
-    stripeState.chargeAmounts = { net: 250, applicationFee: 50 };
+    stripeState.chargeAmounts = { net: 250, applicationFee: 6, processingFee: 44 };
 
     expect(await settlePendingDonations(NOW)).toBe(0);
     expect(stripeCalls).toHaveLength(0);

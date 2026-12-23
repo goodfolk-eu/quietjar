@@ -9,7 +9,7 @@ Internal only. Never on the website. Estimates built from public anchors and sta
 - SAM, one-off support to site-owning creators and maintainers in markets we can serve: €150 to 300 million per year, Europe roughly half
 - SOM, year three, base case: 5,000 active sites, €6 million processed
 
-The SOM swings on two things we control: the published fee and how fast we reach maintainers.
+The SOM swings on two things we control: the default contribution and how fast we reach maintainers.
 
 ## Sourced anchors
 
@@ -61,19 +61,19 @@ Assumptions:
 
 ## SOM scenarios, year three
 
-| | Active sites | Avg monthly volume | Processed per year | Revenue at 5% |
+| | Active sites | Avg monthly volume | Processed per year | Contributions at 2% |
 |---|---|---|---|---|
-| Conservative | 1,500 | €60 | €1.1 million | about €55,000 |
-| Base | 5,000 | €100 | €6 million | about €300,000 |
-| Ambitious | 12,000 | €120 | €17 million | about €850,000 |
+| Conservative | 1,500 | €60 | €1.1 million | about €22,000 |
+| Base | 5,000 | €100 | €6 million | about €120,000 |
+| Ambitious | 12,000 | €120 | €17 million | about €340,000 |
 
-Net margin depends on the method mix: iDEAL and wallets versus international cards.
+The 2% column assumes every creator keeps the default. Creators who choose less pull it down. Processing is paid by the creator, so the method mix no longer affects QuietJar's margin.
 
 ## What moves the number, ranked
 
 1. Install count in the open source segment
 2. Proven completion lift
-3. The published fee, relative to Buy Me a Coffee's 5%
+3. The share of creators who keep the default 2% contribution
 4. Goals adoption and its effect on time to fund and amount raised (first data point: TCG Pocket Collection Tracker, €97 in 12 hours against €30 a month before)
 5. A WordPress plugin, which roughly doubles the reachable creator segment
 

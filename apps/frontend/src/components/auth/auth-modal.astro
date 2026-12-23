@@ -1,8 +1,11 @@
 ---
 import { dictionary } from "@/i18n/t";
+import { localizedPath } from "@/lib/links";
 
-const copy = dictionary(Astro.currentLocale ?? "en");
+const locale = Astro.currentLocale ?? "en";
+const copy = dictionary(locale);
 const auth = copy.auth;
+const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|\{privacy\}/);
 ---
 
 <!-- BetterAuth email-OTP sign-in modal. 
@@ -68,6 +71,18 @@ const auth = copy.auth;
           {auth.signIn}
         </button>
       </div>
+
+      <p class="mt-4 text-xs text-slate-600">
+        {beforeTerms}<a
+          href={localizedPath("/legal/terms/", locale)}
+          target="_blank"
+          class="underline underline-offset-2">{auth.termsLink}</a
+        >{betweenLinks}<a
+          href={localizedPath("/legal/privacy-policy/", locale)}
+          target="_blank"
+          class="underline underline-offset-2">{auth.privacyLink}</a
+        >{afterPrivacy}
+      </p>
     </form>
   </div>
 </div>

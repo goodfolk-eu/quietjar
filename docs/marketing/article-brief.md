@@ -48,13 +48,13 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 
 **Amounts.** In EUR, donations from €1 to €500. Many currencies are supported; amounts and presets follow the currency.
 
-**Pricing.** 5% per donation, minimum €0.50. QuietJar pays the card and payment fees, so what you receive does not depend on how the supporter paid. No monthly fee, no plans. Supporters are never surcharged. Link to `/pricing/`.
+**Pricing.** No platform fee, no monthly fee, no plans, no minimum. Stripe's processing comes off each donation and varies by payment method (1.5% + €0.25 on a standard European card). The creator chooses an optional contribution to QuietJar, 2% by default, 0% is fine. QuietJar is run by the Goodfolk foundation, a non-profit, and lives off these contributions. Supporters are never surcharged. Link to `/pricing/`.
 
-**Payouts.** You pay out from the dashboard once your balance reaches €50 (or the local equivalent).
+**Payouts.** Automatic. Stripe pays the balance out daily by default, and the creator can change the schedule in their Stripe Dashboard. No minimum.
 
 **Who makes it.** QuietJar is made by Goodfolk, a non-profit foundation in Amsterdam. EU-based.
 
-**Open source.** The widget, dashboard and API are public under the AGPL-3.0 at https://codefloe.com/Goodfolk.eu/quietjar. Use it as proof of trust and craft ("read every line that runs on your page"), strongest with developers and maintainers. One line where it fits, never the lead, and never imply the hosted service is free. If self-hosting comes up: you can run it yourself under the AGPL-3.0, but then you also run the payments account, payouts, fraud checks, tax and upkeep; the 5% covers all of that.
+**Open source.** The widget, dashboard and API are public under the AGPL-3.0 at https://codefloe.com/Goodfolk.eu/quietjar. Use it as proof of trust and craft ("read every line that runs on your page"), strongest with developers and maintainers. One line where it fits, never the lead. If self-hosting comes up: you can run it yourself under the AGPL-3.0, but then you also run the payments account, payouts, fraud checks, tax and upkeep. The hosted service does all of that for free, and creators who want to can support it with the optional contribution.
 
 **Case study (the only numbers we have).** TCG Pocket Collection Tracker (tcgpocketcollectiontracker.com) set a €50 goal for its September 2026 hosting. It raised €97 in 12 hours, and then the button disappeared until October. The same site's Buy Me a Coffee button averaged about €30 a month. Do not add details beyond this.
 

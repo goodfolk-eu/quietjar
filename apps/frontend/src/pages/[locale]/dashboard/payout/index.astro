@@ -37,6 +37,11 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
 const buttonClass =
   "rounded-lg bg-qj-green px-4 py-2.5 text-sm font-medium text-white transition hover:bg-qj-green-press focus:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-200 disabled:pointer-events-none disabled:opacity-50";
 const skeletonSteps = [1, 2, 3, 4];
+const contributionPresets = [0, 1, 2, 5, 10];
+
+// Always the production origin: the snippet ends up on the creator's own site.
+const quietjarOrigin = "https://quietjar.com";
+const badgeSnippet = `<a href="${quietjarOrigin}/" title="Donations by QuietJar"><img src="${quietjarOrigin}/brand/badge-green.svg" alt="QuietJar" width="48" height="48"></a>`;
 const stepClass = "rounded-lg border border-gray-200 p-4";
 const labelClass = "block text-sm font-medium text-gray-700";
 const hintClass = "mt-1 text-xs text-gray-500";
@@ -55,16 +60,9 @@ const hintClass = "mt-1 text-xs text-gray-500";
 
       <section id="qj-balance" class={`${cardClass} hidden`}>
         <h2 class="text-base font-semibold text-gray-800">{payout.balance.title}</h2>
-        <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="text-sm text-gray-600">{payout.balance.available}</p>
-            <p id="qj-balance-available" class="mt-1 text-3xl font-semibold text-gray-800"></p>
-          </div>
-          <button type="button" id="qj-balance-payout" disabled class={buttonClass}>
-            {payout.balance.payOut}
-          </button>
-        </div>
-        <p id="qj-balance-minimum" class="mt-3 hidden text-sm text-gray-600"></p>
+        <p class="mt-4 text-sm text-gray-600">{payout.balance.available}</p>
+        <p id="qj-balance-available" class="mt-1 text-3xl font-semibold text-gray-800"></p>
+        <p class="mt-3 text-sm text-gray-600">{payout.balance.automatic}</p>
         <p id="qj-balance-pending" class="mt-2 hidden text-xs text-gray-500"></p>
       </section>
 
@@ -176,9 +174,102 @@ const hintClass = "mt-1 text-xs text-gray-500";
             ))
           }
         </ol>
-        <button type="button" id="qj-pay-dashboard" class="mt-5 hidden text-sm text-qj-blue underline underline-offset-2">
-          {payout.openDashboard}
-        </button>
+        <p id="qj-pay-dashboard" class="mt-5 hidden">
+          <a
+            href="https://dashboard.stripe.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-qj-blue underline underline-offset-2"
+          >
+            {payout.openDashboard}
+          </a>
+        </p>
+      </section>
+
+      <section id="qj-contribution" class={cardClass}>
+        <h2 class="text-base font-semibold text-gray-800">{payout.contribution.title}</h2>
+        <p class="mt-1 text-sm text-gray-600">{payout.contribution.intro}</p>
+        <div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={payout.contribution.title}>
+          {
+            contributionPresets.map((preset) => (
+              <button
+                type="button"
+                data-contribution={preset}
+                aria-pressed="false"
+                class="rounded-lg border-2 border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:border-gray-300 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-100 aria-pressed:border-gray-800 aria-pressed:text-gray-900"
+              >
+                {preset}%
+              </button>
+            ))
+          }
+          <label for="qj-contribution-custom" class="sr-only">{payout.contribution.customLabel}</label>
+          <div class="flex items-center gap-1">
+            <input
+              id="qj-contribution-custom"
+              type="number"
+              inputmode="numeric"
+              min="0"
+              max="100"
+              step="1"
+              placeholder={payout.contribution.customPlaceholder}
+              class="w-24 rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-800 focus:border-gray-600 focus:outline-hidden focus:ring-3 focus:ring-gray-100 aria-[invalid=true]:border-red-400"
+            />
+            <span class="text-sm text-gray-600">%</span>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-gray-500">{payout.contribution.hint}</p>
+        <p id="qj-contribution-status" class="mt-2 text-xs text-gray-500" role="status" aria-live="polite"></p>
+
+        <div class="mt-5 border-t border-gray-100 pt-5">
+          <h3 class="text-sm font-semibold text-gray-800">{payout.contribution.linkTitle}</h3>
+          <p class="mt-1 text-sm text-gray-600">{payout.contribution.linkIntro}</p>
+          <div class="mt-3 flex items-center gap-3">
+            <img
+              src="/brand/badge-green.svg"
+              alt={payout.contribution.linkPreview}
+              width="48"
+              height="48"
+              class="size-12 shrink-0"
+            />
+            <input
+              id="qj-badge-snippet"
+              type="text"
+              readonly
+              value={badgeSnippet}
+              aria-label={payout.contribution.linkTitle}
+              class="min-w-0 flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 font-mono text-xs text-gray-800 focus:outline-hidden"
+            />
+            <button type="button" id="qj-badge-copy" class={`${buttonClass} shrink-0`}>
+              {payout.contribution.copy}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class={cardClass}>
+        <h2 class="text-base font-semibold text-gray-800">{payout.receipts.title}</h2>
+        <div class="mt-4 flex items-start justify-between gap-4">
+          <div>
+            <label for="qj-receipts" class={labelClass}>{payout.receipts.label}</label>
+            <p class={hintClass}>{payout.receipts.hint}</p>
+          </div>
+          <label for="qj-receipts" class="relative mt-0.5 inline-flex shrink-0 cursor-pointer items-center">
+            <input
+              id="qj-receipts"
+              type="checkbox"
+              role="switch"
+              disabled
+              class="peer sr-only disabled:cursor-not-allowed"
+            />
+            <span
+              class="h-6 w-11 rounded-full bg-gray-200 transition-colors peer-checked:bg-qj-green peer-focus-visible:ring-3 peer-focus-visible:ring-gray-100 peer-disabled:opacity-50"
+            ></span>
+            <span
+              class="pointer-events-none absolute start-0.5 size-5 rounded-full bg-white shadow-2xs transition-transform peer-checked:translate-x-5"
+            ></span>
+          </label>
+        </div>
+        <p id="qj-receipts-status" class="mt-3 text-xs text-gray-500" role="status" aria-live="polite"></p>
       </section>
     </div>
   </Container>
@@ -206,9 +297,7 @@ const hintClass = "mt-1 text-xs text-gray-500";
   type BalanceBody = {
     available?: number;
     pending?: number;
-    minimum?: number;
     currency?: string;
-    amount?: number;
     error?: string;
   } | null;
 
@@ -224,11 +313,12 @@ const hintClass = "mt-1 text-xs text-gray-500";
   interface Copy {
     balance: {
       pending: string;
-      payOut: string;
-      payingOut: string;
-      belowMinimum: string;
-      paidOut: string;
-      errorBelowMinimum: string;
+    };
+    contribution: {
+      invalid: string;
+      copy: string;
+      copied: string;
+      copyFailed: string;
     };
     connect: string;
     connecting: string;
@@ -272,12 +362,19 @@ const hintClass = "mt-1 text-xs text-gray-500";
     const detailsSummaryField = document.getElementById("qj-details-summary");
     const detailsLineField = document.getElementById("qj-details-line");
     const detailsEdit = document.getElementById("qj-details-edit");
-    const dashboardButton = document.getElementById("qj-pay-dashboard") as HTMLButtonElement | null;
+    const dashboardLink = document.getElementById("qj-pay-dashboard");
     const balanceCard = document.getElementById("qj-balance");
     const balanceAvailable = document.getElementById("qj-balance-available");
-    const balanceMinimum = document.getElementById("qj-balance-minimum");
     const balancePending = document.getElementById("qj-balance-pending");
-    const payoutButton = document.getElementById("qj-balance-payout") as HTMLButtonElement | null;
+    const contributionCard = document.getElementById("qj-contribution");
+    const contributionCustom = document.getElementById(
+      "qj-contribution-custom",
+    ) as HTMLInputElement | null;
+    const contributionStatus = document.getElementById("qj-contribution-status");
+    const badgeSnippet = document.getElementById("qj-badge-snippet") as HTMLInputElement | null;
+    const receiptsToggle = document.getElementById("qj-receipts") as HTMLInputElement | null;
+    const receiptsStatus = document.getElementById("qj-receipts-status");
+    const badgeCopy = document.getElementById("qj-badge-copy") as HTMLButtonElement | null;
 
     if (
       !(
@@ -583,7 +680,7 @@ const hintClass = "mt-1 text-xs text-gray-500";
         if (action) action.disabled = !connected;
       }
 
-      show(dashboardButton, onboarding.identity === "done");
+      show(dashboardLink, onboarding.identity === "done");
       if (onboarding.payouts === "done" && !balanceRequested) {
         balanceRequested = true;
         void loadBalance();
@@ -595,19 +692,13 @@ const hintClass = "mt-1 text-xs text-gray-500";
       const body = data as BalanceBody;
       if (restartIfConnectionReset(body)) return;
       if (error || body?.available === undefined || !body.currency) return;
-      renderBalance(body.available, body.pending ?? 0, body.minimum ?? 0, body.currency);
+      renderBalance(body.available, body.pending ?? 0, body.currency);
     }
 
-    function renderBalance(available: number, pending: number, minimum: number, currency: string) {
-      if (!(balanceAvailable && balanceMinimum && balancePending && payoutButton)) return;
+    function renderBalance(available: number, pending: number, currency: string) {
+      if (!(balanceAvailable && balancePending)) return;
       const money = (minor: number) => formatMoney(minor, currency);
       balanceAvailable.textContent = money(available);
-      const missing = minimum - available;
-      payoutButton.disabled = missing > 0;
-      balanceMinimum.textContent = copy.balance.belowMinimum
-        .replace("{missing}", money(missing))
-        .replace("{minimum}", money(minimum));
-      show(balanceMinimum, missing > 0);
       balancePending.textContent = copy.balance.pending.replace("{amount}", money(pending));
       show(balancePending, pending > 0);
       show(balanceCard, true);
@@ -641,39 +732,86 @@ const hintClass = "mt-1 text-xs text-gray-500";
       if (button && step) void redirectToStep(step, button);
     });
 
-    dashboardButton?.addEventListener("click", async () => {
-      dashboardButton.disabled = true;
-      const { data, error } = await api.api.stripe["login-link"].post();
-      const body = data as ConnectionBody;
-      dashboardButton.disabled = false;
-      if (restartIfConnectionReset(body)) return;
-      if (error || !body?.url) {
-        showBanner(copy.errorGeneric, true);
+    function renderContribution(value: number): void {
+      if (!(contributionCard && contributionCustom)) return;
+      let preset = false;
+      for (const button of contributionCard.querySelectorAll<HTMLButtonElement>(
+        "[data-contribution]",
+      )) {
+        const pressed = Number(button.dataset.contribution) === value;
+        button.setAttribute("aria-pressed", String(pressed));
+        preset ||= pressed;
+      }
+      if (document.activeElement !== contributionCustom) {
+        contributionCustom.value = preset ? "" : String(value);
+      }
+      contributionCustom.removeAttribute("aria-invalid");
+    }
+
+    async function saveContribution(value: number): Promise<void> {
+      if (!contributionStatus) return;
+      contributionStatus.textContent = copy.saving;
+      const { data, error } = await api.api.sites.contribution.put({ contribution: value });
+      if (error || data?.contribution === undefined) {
+        contributionStatus.textContent = copy.saveFailed;
         return;
       }
-      window.open(body.url, "_blank", "noopener,noreferrer");
+      contributionStatus.textContent = copy.saved;
+    }
+
+    contributionCard?.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-contribution]",
+      );
+      if (!button) return;
+      const value = Number(button.dataset.contribution);
+      if (contributionCustom) contributionCustom.value = "";
+      renderContribution(value);
+      void saveContribution(value);
     });
 
-    payoutButton?.addEventListener("click", async () => {
-      payoutButton.disabled = true;
-      payoutButton.textContent = copy.balance.payingOut;
-      try {
-        const { data, error } = await api.api.stripe.payout.post();
-        const body = data as BalanceBody;
-        if (restartIfConnectionReset(body)) return;
-        if (error || body?.amount === undefined || !body.currency) {
-          const message =
-            body?.error === "below_minimum" ? copy.balance.errorBelowMinimum : copy.errorGeneric;
-          showBanner(message, true);
-          return;
-        }
-        showBanner(copy.balance.paidOut.replace("{amount}", formatMoney(body.amount, body.currency)), false);
-      } catch {
-        showBanner(copy.errorGeneric, true);
-      } finally {
-        payoutButton.textContent = copy.balance.payOut;
-        await loadBalance();
+    receiptsToggle?.addEventListener("change", async () => {
+      const wanted = receiptsToggle.checked;
+      receiptsToggle.disabled = true;
+      if (receiptsStatus) receiptsStatus.textContent = copy.saving;
+      const { error } = await api.api.sites.receipts.put({ receipts: wanted });
+      receiptsToggle.disabled = false;
+      if (error) {
+        receiptsToggle.checked = !wanted;
+        if (receiptsStatus) receiptsStatus.textContent = copy.saveFailed;
+        return;
       }
+      if (receiptsStatus) receiptsStatus.textContent = copy.saved;
+    });
+
+    let badgeCopyTimer: ReturnType<typeof setTimeout> | undefined;
+    badgeCopy?.addEventListener("click", async () => {
+      clearTimeout(badgeCopyTimer);
+      try {
+        await navigator.clipboard.writeText(badgeSnippet?.value ?? "");
+        badgeCopy.textContent = copy.contribution.copied;
+      } catch {
+        badgeCopy.textContent = copy.contribution.copyFailed;
+      }
+      badgeCopyTimer = setTimeout(() => {
+        badgeCopy.textContent = copy.contribution.copy;
+      }, 2000);
+    });
+
+    let contributionTimer: ReturnType<typeof setTimeout> | undefined;
+    contributionCustom?.addEventListener("input", () => {
+      clearTimeout(contributionTimer);
+      if (contributionCustom.value === "") return;
+      const value = Number(contributionCustom.value);
+      if (!(Number.isInteger(value) && value >= 0 && value <= 100)) {
+        contributionCustom.setAttribute("aria-invalid", "true");
+        if (contributionStatus) contributionStatus.textContent = copy.contribution.invalid;
+        return;
+      }
+      renderContribution(value);
+      contributionTimer = setTimeout(() => {
+        void saveContribution(value);
+      }, 600);
     });
 
     connectButton.addEventListener("click", async () => {
@@ -708,6 +846,11 @@ const hintClass = "mt-1 text-xs text-gray-500";
       details.currency = site.currency;
       details.siteUrls = site.siteUrls;
       connected = site.connected;
+      renderContribution(site.contribution);
+      if (receiptsToggle) {
+        receiptsToggle.checked = site.receipts;
+        receiptsToggle.disabled = false;
+      }
       countrySelect.value = details.country;
       entitySelect.value = details.entityType;
       currencySelect.value = details.currency;

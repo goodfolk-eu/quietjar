@@ -2,6 +2,7 @@
 title: How to add a donation button to an Astro site
 description: Paste two script tags with is:inline into your base layout, just before </body>. Astro ships them as written and the button shows on every page.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -191,4 +192,4 @@ QuietJar fits best when you have a real cost to cover and want the ask to end wh
 
 Paste the snippet into your base layout with `is:inline`, add `data-astro-rerun` if you use view transitions, and attach a goal. Every other setting, from colors to preset amounts, is on the [developer page](/developers/).
 
-You can [add QuietJar to your Astro site](/) in a few minutes. It costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+You can [add QuietJar to your Astro site](/) in a few minutes. There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.

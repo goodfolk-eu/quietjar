@@ -1,5 +1,4 @@
 import { locales } from "@/i18n/config";
-import { MINIMUM_FEE, QUIETJAR_RATE } from "@/lib/fees";
 
 /**
  * Bare @id references, for any node that needs to point at the Organization
@@ -31,17 +30,16 @@ export function stripHtml(text: string): string {
 }
 
 /**
- * QuietJar has no tiered plans - one rate applies to every donation, with a
- * floor that binds below EUR 10. This is the only place that rule is turned
- * into schema.org commercial markup, sourced from fees.ts so the numbers can't
- * drift from what the pricing page states.
+ * QuietJar has no plans and no platform fee, so the offer is free. This is the
+ * only place that is turned into schema.org commercial markup.
  */
 export function buildFlatRateOffer() {
   return {
     "@type": "Offer",
     price: "0",
     priceCurrency: "EUR",
-    description: `Free to install. QuietJar takes ${QUIETJAR_RATE * 100}% of each donation received, minimum €${MINIMUM_FEE.toFixed(2)}, with no cap and no payment processing charged on top.`,
+    description:
+      "Free to use, with a 0% platform fee. Stripe's processing cost comes off each donation, and creators can choose an optional contribution to QuietJar, 2% by default.",
   };
 }
 

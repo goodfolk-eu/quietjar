@@ -5,8 +5,8 @@ Everything unresolved, in one place. Check this before writing anything with a n
 ## Decided
 
 - **Lead with goals that end (2026-09-25).** Goals that hide the button when met replace "no redirect" as the headline. Ko-fi and Buy Me a Coffee both have on-page widgets, so the redirect claim is out. First proof: TCG Pocket Collection Tracker, €50 goal for September 2026 hosting, €97 raised in 12 hours, against a €30 monthly average on Buy Me a Coffee. Approved for public use, site named.
-- **The exact fee and cap (2026-09-09).** 5% flat per payment, no per-transaction cap. Shipped on the homepage, developers page, and compare page.
-- **Payout schedule (2026-09-23).** Manual payouts: the creator pays out the full available balance from the dashboard once it reaches 50 EUR (or the local equivalent). Replaces Stripe's daily automatic payouts, which cost a fee per payout and made nearly every account count as active for Stripe's monthly per-account charge.
+- **0% platform fee with an optional contribution (2026-12-14).** No platform fee and no minimum. The creator pays Stripe's processing costs and chooses an optional contribution to QuietJar, 0% to 100%, 2% by default. Replaces the 5% fee with a €0.50 minimum (decided 2026-09-09), where QuietJar paid the processing costs. Creators get full Stripe Dashboard accounts, and existing accounts move over on the switch date.
+- **Payout schedule (2026-12-14).** Automatic payouts on Stripe's default schedule, daily, which the creator can change in their Stripe Dashboard. No payout minimum. Replaces manual payouts from 50 EUR (decided 2026-09-23), which only existed because the platform paid a fee per payout.
 
 ## Blocking the redesign copy
 

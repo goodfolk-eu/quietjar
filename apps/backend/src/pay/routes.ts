@@ -118,6 +118,7 @@ export const payRoutes = new Elysia({ prefix: "/api/pay" })
           goalId: goal?.id ?? null,
           productName: `Support for ${await supportedName(site, origin)}`,
           monthly: body.monthly === true,
+          contribution: site.contribution,
         });
         return {
           sessionId: session.id,

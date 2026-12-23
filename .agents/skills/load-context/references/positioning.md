@@ -37,9 +37,9 @@ Once someone has given, the button steps back in their browser for a while. With
 
 ## Supporting messages (not pillars)
 
-- Aligned pricing: no monthly fee, a small flat percentage. Only costs you when it earns you something
-- EU-built: one line in the footer or FAQ, a dedicated trust page. Never the lead
-- Open source: the widget, dashboard and API are public under the AGPL-3.0. Use it as proof of trust and craft ("read every line that runs on your page"), strongest with maintainers. One line in the footer, FAQ, developer page and pitches. Never the lead, and never imply the hosted service is free
+- Aligned pricing: no platform fee and no monthly fee. Processing at Stripe's rate, and an optional contribution the creator chooses (2% by default). Run by a non-profit foundation
+- EU-built: one line in the footer or FAQ, a dedicated trust page. Keep it out of the lead
+- Open source: the widget, dashboard and API are public under the AGPL-3.0. Use it as proof of trust and craft ("read every line that runs on your page"), strongest with maintainers. One line in the footer, FAQ, developer page and pitches. Keep it out of the lead
 
 ## First sentence by persona
 
@@ -52,7 +52,7 @@ Once someone has given, the button steps back in their browser for a while. With
 Write each answer in under 40 words. Acknowledge the competitor's strength, then ask the question that exposes the gap.
 
 **Why not Ko-fi? It is 0%.**
-Only if you pay for Gold. On the free plan, Ko-fi takes 5% on tips by default. Either way, Ko-fi's button asks every visitor on every page. What happens when it only asks while there is a real cost to cover?
+So is QuietJar, without a paid plan: no platform fee, only an optional contribution you choose. Ko-fi's button asks every visitor on every page. What happens when it only asks while there is a real cost to cover?
 
 **Why not Buy Me a Coffee?**
 It has the friendliest brand in the space. Does a coffee cup fit your site?
@@ -67,7 +67,7 @@ It is the right default for maintainers. How many of your users ever open the re
 You can, under the AGPL-3.0. Then you also run the payments account, payouts, fraud checks, tax and upkeep. Is running payments the work you want to take on?
 
 **What do you take?**
-The exact percentage, on the page. "A small share" loses every developer who reads it.
+Nothing you do not choose. Stripe's processing at cost, plus an optional contribution, 2% by default. Give the exact numbers on the page. "A small share" loses every developer who reads it.
 
 **Is it safe to pay on your domain instead of a known platform?**
 Payments run on the same regulated rails as any checkout. Supporters see Apple Pay, Google Pay, or their bank's iDEAL screen, not an unfamiliar card form.
@@ -76,7 +76,7 @@ Payments run on the same regulated rails as any checkout. Supporters see Apple P
 Give the measured number: script size and load time.
 
 **When do I get paid?**
-Whenever you like, from your dashboard, once your available balance reaches 50 EUR (or the local equivalent).
+Automatically. Stripe pays your balance out to your bank account every business day by default, and you can change the schedule in your Stripe Dashboard. The first payout takes 7 to 14 days.
 
 ## Proof to gather before launch, ranked
 

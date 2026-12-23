@@ -2,6 +2,7 @@
 title: How to add a donation goal with a progress bar to your website
 description: Pick a goal for a real cost, show the amount raised against it, and use a bar that updates by itself. Here are your options and how to set one up.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: goals
 draft: false
 faq:
@@ -140,4 +141,4 @@ If you need donor management, events or memberships, pick another tool. QuietJar
 
 A donation goal works when it names a real cost, shows the amount against it, and updates without you. A hand-written bar gets the look right but not the updates. Nonprofit tools get both, if you qualify.
 
-For a full walkthrough of covering a monthly bill, read [how to cover your hosting bill with a monthly goal](/articles/cover-your-hosting-bill-with-a-monthly-goal/). Or [add QuietJar to your site](/) now. It costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+For a full walkthrough of covering a monthly bill, read [how to cover your hosting bill with a monthly goal](/articles/cover-your-hosting-bill-with-a-monthly-goal/). Or [add QuietJar to your site](/) now. There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.

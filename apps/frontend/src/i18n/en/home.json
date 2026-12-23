@@ -102,7 +102,11 @@
     ],
     "scene": {
       "headline": "Support this site",
-      "amounts": ["€3", "€5", "€10"],
+      "amounts": [
+        "€3",
+        "€5",
+        "€10"
+      ],
       "pay": "Apple Pay",
       "thanks": "Thank you",
       "resting": "Resting for you, 30 days",
@@ -144,13 +148,12 @@
   },
   "pricing": {
     "eyebrow": "Pricing",
-    "title": "We only win when you do.",
-    "description": "No monthly fee. No plans to compare. QuietJar takes 5% of each donation, minimum €0.50, and pays the card fees. It costs you nothing until it is earning you something.",
-    "planPrice": "5%",
-    "planMinimum": "minimum €0.50",
-    "planPriceNote": "of what you receive",
-    "note": "No monthly fee, no cap. We pay the card fees ourselves, and your supporters pay no extra fees.",
-    "link": "See exactly what you keep",
+    "title": "Free to use. Funded by the people who use it.",
+    "description": "No platform fee, no monthly fee, no plans to compare. Stripe's processing cost comes off each donation, and you choose what, if anything, goes to QuietJar. 2% by default, 0% is fine too.",
+    "planPrice": "0%",
+    "planPriceNote": "platform fee",
+    "note": "QuietJar is run by the Goodfolk foundation, a non-profit. It runs on optional contributions from creators, and your supporters never pay extra.",
+    "link": "How QuietJar is funded",
     "cta": "Add it to your site"
   },
   "faq": {
@@ -181,8 +184,14 @@
           "text": "Most tools have earned their place. Ko-fi charges 5% on tips by default (0% only on a paid Gold plan) and Buy Me a Coffee has the friendliest brand around. Both have goals, but their button keeps asking whether the goal is met or not. QuietJar asks while there is a real cost to cover, then goes quiet."
         },
         "links": [
-          { "label": "QuietJar vs Ko-fi", "href": "/compare/ko-fi/" },
-          { "label": "QuietJar vs Buy Me a Coffee", "href": "/compare/buymeacoffee/" }
+          {
+            "label": "QuietJar vs Ko-fi",
+            "href": "/compare/ko-fi/"
+          },
+          {
+            "label": "QuietJar vs Buy Me a Coffee",
+            "href": "/compare/buymeacoffee/"
+          }
         ]
       },
       {
@@ -206,16 +215,35 @@
         "name": "What does it cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No monthly fee. No plans to compare. QuietJar takes 5% of each donation, minimum €0.50, and pays the card fees. Donations are €1 to €500. It costs you nothing until it is earning you something."
+          "text": "Nothing to use. There is no platform fee and no monthly fee. Stripe's processing cost comes off each donation, and you can give QuietJar an optional share, 2% by default. Donations are €1 to €500."
         },
-        "links": [{ "label": "See the pricing page", "href": "/pricing/" }]
+        "links": [
+          {
+            "label": "See the pricing page",
+            "href": "/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "Question",
+        "name": "How does QuietJar make money?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "From creators who choose to contribute. QuietJar is run by the Goodfolk foundation, a non-profit, and you decide what share of each donation goes to it, from 0% to 100%. Choosing 0% is fine."
+        },
+        "links": [
+          {
+            "label": "How QuietJar is funded",
+            "href": "/pricing/#funded"
+          }
+        ]
       },
       {
         "@type": "Question",
         "name": "When do I get paid?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Donations reach your QuietJar balance after a few days. Once your available balance reaches 50 EUR (or the local equivalent), pay it out to your bank account from your dashboard with one click."
+          "text": "Donations go into your own Stripe account and are paid out to your bank automatically, every business day by default. The first payout can take 7 to 14 days. You can change the schedule in your Stripe Dashboard."
         }
       },
       {
@@ -273,7 +301,12 @@
           "@type": "Answer",
           "text": "Yes. The widget, the dashboard and the API are public under the AGPL-3.0 license. You can read every line that runs on your page, and you are welcome to contribute."
         },
-        "links": [{ "label": "Read the source", "href": "https://codefloe.com/Goodfolk.eu/quietjar" }]
+        "links": [
+          {
+            "label": "Read the source",
+            "href": "https://codefloe.com/Goodfolk.eu/quietjar"
+          }
+        ]
       },
       {
         "@type": "Question",

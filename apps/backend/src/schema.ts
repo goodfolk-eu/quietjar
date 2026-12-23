@@ -86,6 +86,9 @@ const COLUMN_MIGRATIONS = [
   { table: "hosted_pages", name: "monthly", type: "INTEGER NOT NULL DEFAULT 1" },
   { table: "stripe_connections", name: "portal_configuration", type: "TEXT" },
   { table: "sites", name: "site_urls", type: "TEXT" },
+  { table: "sites", name: "contribution", type: "INTEGER NOT NULL DEFAULT 2" },
+  { table: "sites", name: "receipts", type: "INTEGER NOT NULL DEFAULT 1" },
+  { table: "donations", name: "processing_fee", type: "INTEGER" },
 ] as const;
 
 /**

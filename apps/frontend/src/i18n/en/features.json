@@ -21,9 +21,18 @@
         "No tracking, no cookie banner, nothing to consent to"
       ],
       "stats": [
-        { "value": "40 ms", "label": "to load, cold cache" },
-        { "value": "11.7 kB", "label": "gzipped over the wire" },
-        { "value": "0", "label": "layout shift" }
+        {
+          "value": "40 ms",
+          "label": "to load, cold cache"
+        },
+        {
+          "value": "11.7 kB",
+          "label": "gzipped over the wire"
+        },
+        {
+          "value": "0",
+          "label": "layout shift"
+        }
       ]
     },
     "setup": {
@@ -36,16 +45,25 @@
         "Style the button in your dashboard before you copy it"
       ],
       "steps": [
-        { "title": "Sign up", "description": "Enter your email and we send you a one-time code. No password." },
-        { "title": "Connect your bank", "description": "Add your site and the account your payouts go to." },
-        { "title": "Paste the snippet", "description": "Just before the closing body tag." }
+        {
+          "title": "Sign up",
+          "description": "Enter your email and we send you a one-time code. No password."
+        },
+        {
+          "title": "Connect your bank",
+          "description": "Add your site and the account your payouts go to."
+        },
+        {
+          "title": "Paste the snippet",
+          "description": "Just before the closing body tag."
+        }
       ],
       "snippet": "<script>\n  window.QuietJar = { site: \"qj_your_site_id\" };\n</script>\n<script\n  src=\"https://quietjar.com/js/latest/quietjar.js\"\n  async></script>"
     },
     "payments": {
       "eyebrow": "Payments",
       "title": "Pay the way people already pay.",
-      "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL, Bancontact, and Revolut Pay, directly on your site. Two taps on desktop, the same on mobile, and a checkout that never shifts or stalls.",
+      "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL, Bancontact, and Revolut Pay, directly on your site. Two taps on desktop, the same on mobile, and a checkout that never shifts or stalls. Donations land in your own Stripe account at Stripe's processing rate, with no platform fee, and you choose what share, if any, goes to QuietJar.",
       "mock": {
         "alt": "The QuietJar checkout on a docs site, offering iDEAL, card, Bancontact, Revolut Pay, and Pay By Bank for a €5 donation",
         "caption": "Apple Pay and Google Pay appear on devices that support them."
@@ -102,11 +120,27 @@
       "description": "Position, color, font, icon, headline and body, when to show and hide, how long to stay hidden. And custom CSS if you want full control.",
       "mock": {
         "rows": [
-          { "label": "Position", "value": "Bottom right" },
-          { "label": "Color", "value": "#0369a1", "color": "#0369a1" },
-          { "label": "Font", "value": "Inherit from page" },
-          { "label": "Hide after a donation", "value": "30 days" },
-          { "label": "Custom CSS", "value": "On" }
+          {
+            "label": "Position",
+            "value": "Bottom right"
+          },
+          {
+            "label": "Color",
+            "value": "#0369a1",
+            "color": "#0369a1"
+          },
+          {
+            "label": "Font",
+            "value": "Inherit from page"
+          },
+          {
+            "label": "Hide after a donation",
+            "value": "30 days"
+          },
+          {
+            "label": "Custom CSS",
+            "value": "On"
+          }
         ]
       }
     },

@@ -73,6 +73,22 @@ export async function deleteConnection(userId: string): Promise<void> {
   });
 }
 
+/** Every connected account with the email of the creator who owns it. */
+export async function listConnectionOwners(): Promise<
+  Array<{ userId: string; accountId: string; email: string }>
+> {
+  const result = await libsqlClient.execute(
+    `SELECT c.user_id, c.account_id, u.email
+     FROM stripe_connections c
+     JOIN user u ON u.id = c.user_id
+     ORDER BY c.created_at`,
+  );
+  return result.rows.map((raw) => {
+    const row = raw as unknown as { user_id: string; account_id: string; email: string };
+    return { userId: row.user_id, accountId: row.account_id, email: row.email };
+  });
+}
+
 /** The customer portal configuration made for this account, once one exists. */
 export async function getPortalConfiguration(accountId: string): Promise<string | null> {
   const result = await libsqlClient.execute({

@@ -32,6 +32,7 @@ export async function settlePendingDonations(now = Date.now()): Promise<number> 
         sessionId: donation.sessionId,
         net: amounts.net,
         applicationFee: amounts.applicationFee,
+        processingFee: amounts.processingFee,
       });
       settled += 1;
     } catch (err) {

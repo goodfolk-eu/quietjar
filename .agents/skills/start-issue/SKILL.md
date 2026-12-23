@@ -9,14 +9,13 @@ Orchestrate the full feature delivery sequence for the current issue. This is a 
 
 ### 0. Probe optional tooling
 
-Herdr (terminal multiplexer for agents) and Hunk (interactive diff review) are not installed on every machine. Probe both once, up front, and remember the result:
+Herdr (terminal multiplexer for agents) is not installed on every machine. Probe it once, up front, and remember the result:
 
 ```bash
 test "${HERDR_ENV:-}" = 1 && command -v herdr >/dev/null && herdr --skill
-command -v hunk >/dev/null && cat "$(hunk skill path)"
 ```
 
-Each command prints that tool's own instructions when it is usable and nothing when it is not. Read whatever it prints and follow it for the rest of this flow.
+The command prints Herdr's own instructions when it is usable and nothing when it is not. Read whatever it prints and follow it for the rest of this flow.
 
 **Never block on a missing tool.** A failed probe is not an error and not worth reporting - take the plain fallback noted in each step below and move on. Do not ask the user to install anything.
 
@@ -61,7 +60,7 @@ If Herdr is available, run anything long-lived (dev server, test watcher) in a s
 
 ### 7. Self-review the diff
 
-Read your own changes before handing them over. If Hunk is available, ask the user to open `hunk diff`, then drive that session per Hunk's own instructions - navigate the changeset and leave inline notes on anything you want to flag. Otherwise read the diff with `git diff` and report findings in chat.
+Read your own changes with `git diff` before handing them over, and report findings in chat.
 
 Fix what you find, then re-run the step 6 checks.
 
@@ -75,10 +74,6 @@ Tell the user the feature is ready for them to test.
 
 Invoke the `create-mr` skill with the issue number from step 2 to lint, build, test, branch, commit, push, and open the merge request.
 
-### 10. Clear context
+### 10. Review the MR
 
-Run `/clear` to reset the conversation context before the review.
-
-### 11. Review the MR
-
-Invoke the `review-mr` skill to review the merge request that was just created.
+Run the `review-mr` skill in a separate agent that does not share this conversation's context, so the review is not anchored on your own reasoning during implementation. Give it only the MR number from step 9, then relay its findings to the user.

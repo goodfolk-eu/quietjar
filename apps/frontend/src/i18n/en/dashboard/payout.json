@@ -5,15 +5,30 @@
     "balance": {
       "title": "Balance",
       "available": "Available to pay out",
-      "pending": "{amount} on its way, available in a few days.",
-      "payOut": "Pay out",
-      "payingOut": "Paying out…",
-      "belowMinimum": "{missing} more to go before you can pay out (minimum {minimum}).",
-      "paidOut": "{amount} is on its way to your bank account.",
-      "errorBelowMinimum": "Your available balance is below the minimum. Try again once it has grown."
+      "automatic": "Stripe pays your balance out to your bank automatically. Change the schedule in your Stripe dashboard.",
+      "pending": "{amount} on its way, available in a few days."
+    },
+    "contribution": {
+      "title": "QuietJar contribution",
+      "intro": "QuietJar is free to use. It is run by the Goodfolk foundation, a non-profit, and lives on what creators choose to give. You can give a share of each donation, or nothing at all.",
+      "customLabel": "Custom percentage",
+      "customPlaceholder": "Other",
+      "hint": "Applies to donations made after you save, including the next payment of each monthly donation.",
+      "invalid": "Enter a whole number from 0 to 100.",
+      "linkTitle": "Link to us",
+      "linkIntro": "A link from your site helps us a lot. Paste this badge anywhere on your site, for example in the footer, so search engines show QuietJar to more creators.",
+      "linkPreview": "Badge preview",
+      "copy": "Copy HTML",
+      "copied": "Copied",
+      "copyFailed": "Copy failed"
+    },
+    "receipts": {
+      "title": "Receipts",
+      "label": "Email supporters a receipt",
+      "hint": "Stripe emails a receipt with your business details after each one-off donation. Monthly supporters already get one from QuietJar every month. Keep the receipt setting in your Stripe dashboard off, or supporters get two."
     },
     "stepsTitle": "Your setup",
-    "openDashboard": "Open payout dashboard",
+    "openDashboard": "Open Stripe dashboard",
     "country": "Country",
     "countryPlaceholder": "Select country",
     "countryHint": "Where you or your business is based. This cannot be changed later.",

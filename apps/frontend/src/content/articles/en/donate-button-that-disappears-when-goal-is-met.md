@@ -2,6 +2,7 @@
 title: A donate button that disappears when the goal is met
 description: Yes, a donate button can hide itself once your goal is covered, then come back when the next cost is due. Here is why that works, and how to set it up.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: goals
 faq:
   - question: Can a donate button hide itself automatically when the goal is reached?
@@ -119,4 +120,4 @@ You can switch between these settings at any time, so it is easy to try both and
 
 A donate button that disappears at the goal asks less often and gets more back. Set a goal for a real cost, let your supporters cover it, and let the button step aside until the next one.
 
-You can [add QuietJar to your site](/) in a few minutes. It costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+You can [add QuietJar to your site](/) in a few minutes. There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.

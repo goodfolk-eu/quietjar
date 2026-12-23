@@ -1,38 +1,25 @@
 {
   "pricingPage": {
     "meta": {
-      "title": "QuietJar pricing - 5% per donation, minimum €0.50",
-      "description": "QuietJar takes 5% of each donation, minimum €0.50, and pays all the card fees. No monthly fee, no plans, no cap. See exactly what you keep on any amount."
+      "title": "QuietJar pricing - 0% platform fee, optional contribution",
+      "description": "QuietJar is free to use, with a 0% platform fee and no monthly fee. Stripe's processing costs come off each donation, and you choose what, if anything, goes to QuietJar."
     },
     "hero": {
       "eyebrow": "Pricing",
-      "number": "5%",
-      "minimum": "minimum €0.50",
-      "heading": "Of each donation you receive. That is the whole price.",
-      "sub": "Never less than €0.50, and never more than 5%. We pay the card fees ourselves, so what you receive does not depend on how your supporter chose to pay.",
+      "number": "0%",
+      "numberLabel": "platform fee",
+      "heading": "QuietJar is free to use. You decide what it is worth to you.",
+      "sub": "We take no fee from your donations. Stripe's processing cost comes off each one, and you can give QuietJar a share of each donation if you want to. 2% by default, 0% is fine too.",
       "trustBar": [
-        "5%, minimum €0.50",
-        "No monthly fee, no cap",
-        "We pay all the card fees",
-        "Pay out whenever you like"
+        "0% platform fee",
+        "No monthly fee, no minimum",
+        "Optional contribution, your choice",
+        "Paid out to your bank automatically"
       ]
-    },
-    "example": {
-      "title": "What you keep",
-      "intro": "Pick an amount and see exactly what lands in your account. Nothing else comes off.",
-      "amountLabel": "Amount",
-      "customLabel": "Other amount",
-      "rows": {
-        "pays": "Your supporter pays",
-        "quietjar": "QuietJar",
-        "receive": "You receive"
-      },
-      "minimumLabel": "minimum",
-      "noscriptIntro": "A few common amounts, without the calculator:"
     },
     "methods": {
       "title": "How your supporters can pay",
-      "text": "Whatever they reach for, you receive the same. We absorb the cost difference.",
+      "text": "Supporters pay the amount they picked, never more. Stripe's processing cost comes out of the donation at Stripe's rate, and it differs a little per payment method, so what you receive can vary per donation.",
       "items": [
         "Visa",
         "Mastercard",
@@ -49,7 +36,7 @@
         "Satispay",
         "Pay by Bank"
       ],
-      "note": "Which methods appear depends on your account's country and where your supporter is."
+      "note": "Which methods appear depends on your account's country and where your supporter is. Your dashboard shows the processing cost of every donation."
     },
     "why": {
       "title": "Why it is worth it",
@@ -74,7 +61,7 @@
     },
     "payouts": {
       "title": "Payouts",
-      "text": "Pay out your balance to your bank account from your dashboard whenever it reaches 50 EUR (or the local equivalent). QuietJar charges nothing extra for it."
+      "text": "Donations land in your own Stripe account and are paid out to your bank automatically, every business day by default. Prefer weekly, monthly or by hand? Change the schedule in your Stripe Dashboard. QuietJar charges nothing for payouts."
     },
     "faq": {
       "title": "Questions",
@@ -92,31 +79,37 @@
           "name": "When does the money arrive?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Donations reach your QuietJar balance after a few days. Once your available balance reaches 50 EUR (or the local equivalent), pay it out to your bank account from your dashboard with one click."
+            "text": "Donations reach your Stripe balance after a few days, and Stripe pays them out to your bank automatically. The first payout can take 7 to 14 days. You can change the payout schedule in your Stripe Dashboard."
           }
         },
         {
           "@type": "Question",
-          "name": "Does the fee change with volume?",
+          "name": "What does QuietJar cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. There are no tiers and no cap. Everyone pays the same 5%, from the first donation onward, with a €0.50 minimum on the small ones."
+            "text": "Nothing. There is no platform fee, no monthly fee and no minimum. Stripe's processing cost comes off each donation, and on top of that you choose an optional contribution to QuietJar, 2% by default."
           }
         },
         {
           "@type": "Question",
-          "name": "Why is there a €0.50 minimum?",
+          "name": "How does QuietJar make money?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Every donation costs us something to process, and on a €1 donation 5% does not cover it. The floor applies to donations up to €10, since 5% of €10 is exactly €0.50, and the percentage takes over above that."
-          }
+            "text": "From creators who choose to contribute. QuietJar is run by the Goodfolk foundation, a non-profit, and you decide what share of each donation goes to it, from 0% to 100%. New accounts start at 2%."
+          },
+          "links": [
+            {
+              "label": "How QuietJar is funded",
+              "href": "/pricing/#funded"
+            }
+          ]
         },
         {
           "@type": "Question",
-          "name": "Who pays the card fees?",
+          "name": "Who pays the processing costs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We do. They come out of our 5%, not out of your balance. That is why a donation on a non-EU credit card leaves you exactly as much as the same donation on iDEAL."
+            "text": "You do, at Stripe's own rate, the same as if you used Stripe directly. Your supporter is never charged extra. The cost differs per payment method, and your dashboard shows it for every donation."
           }
         },
         {
@@ -132,7 +125,7 @@
           "name": "What about refunds and chargebacks?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Refunds go through Stripe like any other payment. We are finalizing the exact policy before launch - get in touch if you need one sooner."
+            "text": "Donations are payments in your own Stripe account, so you refund them from your Stripe Dashboard like any other payment. Stripe handles chargebacks there too, under its standard terms."
           }
         },
         {
@@ -143,18 +136,29 @@
             "text": "Most free tiers give you a button that asks every visitor, every day, whether you need the money or not. QuietJar asks while there is a real cost to cover, and your supporters pay right on your page with Apple Pay, Google Pay or iDEAL."
           },
           "links": [
-            { "label": "QuietJar vs Ko-fi", "href": "/compare/ko-fi/" },
-            { "label": "QuietJar vs Buy Me a Coffee", "href": "/compare/buymeacoffee/" }
+            {
+              "label": "QuietJar vs Ko-fi",
+              "href": "/compare/ko-fi/"
+            },
+            {
+              "label": "QuietJar vs Buy Me a Coffee",
+              "href": "/compare/buymeacoffee/"
+            }
           ]
         },
         {
           "@type": "Question",
-          "name": "The code is open source. Why pay?",
+          "name": "The code is open source. Why contribute?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can run it yourself under the AGPL-3.0 license. You would also run the payments account, payouts, fraud checks, tax and upkeep. The 5% covers all of that, including the card fees."
+            "text": "You can run it yourself under the AGPL-3.0 license. You would also run the payments account, fraud checks, tax and upkeep. Using QuietJar is free, and your contribution keeps it running for everyone."
           },
-          "links": [{ "label": "Read the source", "href": "https://codefloe.com/Goodfolk.eu/quietjar" }]
+          "links": [
+            {
+              "label": "Read the source",
+              "href": "https://codefloe.com/Goodfolk.eu/quietjar"
+            }
+          ]
         }
       ]
     },
@@ -162,6 +166,28 @@
       "text": "A quiet way to accept support, live on your site in minutes.",
       "cta": "Add it to your site",
       "secondary": "How to add it to your site"
+    },
+    "funded": {
+      "title": "How QuietJar is funded",
+      "intro": "QuietJar is run by the Goodfolk foundation, a non-profit. Like the people who use it, it runs on contributions.",
+      "items": [
+        {
+          "lead": "No platform fee",
+          "text": "We charge nothing to use QuietJar. Every feature works the same for everyone, whatever you contribute."
+        },
+        {
+          "lead": "An optional contribution",
+          "text": "In your dashboard you choose what share of each donation goes to QuietJar: 0%, 1%, 2%, 5%, 10% or any whole percentage you like. New accounts start at 2%."
+        },
+        {
+          "lead": "0% is a normal choice",
+          "text": "If money is tight, set it to 0%. You keep the full product, and we will never ask you to change it."
+        },
+        {
+          "lead": "Change it any time",
+          "text": "A new setting applies to donations made after you save it. Monthly donations use your setting at the time of each payment."
+        }
+      ]
     }
   }
 }

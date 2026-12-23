@@ -6,7 +6,7 @@ import { calledWith, json, resetStripe } from "./harness";
 // before any src module loads; static imports would hoist past that setup.
 const { ensureSchema } = await import("../src/schema");
 const { libsqlClient } = await import("../src/db");
-const { createSite, updateSite } = await import("../src/sites/store");
+const { createSite, updateContribution, updateSite } = await import("../src/sites/store");
 const { payRoutes } = await import("../src/pay/routes");
 const { createConnection, saveOnboarding } = await import("../src/stripe/store");
 
@@ -74,5 +74,23 @@ describe("POST /api/pay/session with several sites", () => {
     const { status } = await createSession(process.env.PUBLIC_FRONTEND_URL ?? "");
     expect(status).toBe(200);
     expect(productName()).toBe("Support for example.com");
+  });
+});
+
+describe("POST /api/pay/session contribution", () => {
+  function contribution(): unknown {
+    return (calledWith("createDonationSession") as { contribution?: number } | undefined)
+      ?.contribution;
+  }
+
+  test("charges the 2% a new account starts with", async () => {
+    await createSession("https://example.com");
+    expect(contribution()).toBe(2);
+  });
+
+  test("charges the contribution the creator saved", async () => {
+    await updateContribution("user_1", 0);
+    await createSession("https://example.com");
+    expect(contribution()).toBe(0);
   });
 });

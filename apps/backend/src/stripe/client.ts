@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import { hostedPageOrigin } from "../hosted/url";
+import { contributionAmount } from "../pay/contribution";
 import { returnUrlWithMarker, walletDomains } from "../pay/origin";
 
 export interface StripeConfig {
@@ -50,10 +51,11 @@ export interface CreateAccountInput {
 }
 
 /**
- * Create an Express connected account controlled by this platform.
- *
- * The Express dashboard requires the platform to collect both fees and losses;
- * Stripe rejects any other combination.
+ * Create a connected account with its own full Stripe Dashboard. Stripe bills
+ * its processing fees to the creator directly and carries the risk of a
+ * negative balance, so the application fee only ever holds the creator's
+ * chosen contribution. The Express dashboard cannot do this: it requires the
+ * platform to collect both fees and losses.
  */
 export async function createConnectedAccount(
   config: StripeConfig,
@@ -61,7 +63,7 @@ export async function createConnectedAccount(
 ): Promise<V2Account> {
   return stripeClient(config).v2.core.accounts.create({
     contact_email: input.email,
-    dashboard: "express",
+    dashboard: "full",
     // Without an entity type Stripe opens onboarding by asking the creator to
     // pick one (BV, eenmanszaak, ...). We ask a plainer question up front and
     // pass the answer through, so that screen never appears.
@@ -69,6 +71,8 @@ export async function createConnectedAccount(
     configuration: {
       // Payouts are not requestable: the merchant configuration carries them,
       // and the account reports their status under stripe_balance.payouts.
+      // Direct charges never move money between accounts, so no recipient
+      // configuration is needed.
       merchant: {
         // Prefilled so Stripe stops asking each creator to pick an industry.
         // Card network classification only; it has no bearing on tax.
@@ -77,15 +81,12 @@ export async function createConnectedAccount(
         // unlike the local methods requested later from the payout page.
         capabilities: { card_payments: { requested: true }, link_payments: { requested: true } },
       },
-      recipient: {
-        capabilities: { stripe_balance: { stripe_transfers: { requested: true } } },
-      },
     },
     defaults: {
       // The creator already told us both of these on the payout page, so
       // onboarding opens with them settled rather than asking again.
       currency: input.currency,
-      responsibilities: { fees_collector: "application", losses_collector: "application" },
+      responsibilities: { fees_collector: "stripe", losses_collector: "stripe" },
       profile: {
         ...(input.businessUrl ? { business_url: input.businessUrl } : {}),
         product_description: "Tips from supporters, collected with QuietJar.",
@@ -170,7 +171,7 @@ export async function createOnboardingLink(
     use_case: {
       type: "account_onboarding",
       account_onboarding: {
-        configurations: ["merchant", "recipient"],
+        configurations: ["merchant"],
         collection_options: { fields: input.fields },
         refresh_url: input.refreshUrl,
         return_url: input.returnUrl,
@@ -181,24 +182,47 @@ export async function createOnboardingLink(
 }
 
 /**
- * A single-use link into the creator's Express dashboard. Login links have no
- * v2 equivalent yet, and v1 endpoints accept a v2 account id.
+ * Puts an account back on Stripe's own daily payouts, so a balance left on an
+ * account the creator no longer reaches through QuietJar still arrives at
+ * their bank.
  */
-export async function createLoginLink(config: StripeConfig, accountId: string): Promise<string> {
-  const link = await stripeClient(config).accounts.createLoginLink(accountId);
-  return link.url;
+export async function setDailyPayouts(config: StripeConfig, accountId: string): Promise<void> {
+  await stripeClient(config).balanceSettings.update(
+    { payments: { payouts: { schedule: { interval: "daily" } } } },
+    { stripeAccount: accountId },
+  );
 }
 
 /**
- * Stops Stripe paying the balance out on its own schedule, so every payout
- * starts from the dashboard. Payout settings on v2 accounts live in balance
- * settings rather than on the account.
+ * What the fee switch needs to know about an old account: whether it is still
+ * an Express account, and whether it has monthly donations that would keep
+ * charging after it is disconnected. Null when Stripe no longer has it.
  */
-export async function setManualPayouts(config: StripeConfig, accountId: string): Promise<void> {
-  await stripeClient(config).balanceSettings.update(
-    { payments: { payouts: { schedule: { interval: "manual" } } } },
+export async function legacyAccountState(
+  config: StripeConfig,
+  accountId: string,
+): Promise<{ express: boolean; runningSubscriptions: number } | null> {
+  const client = stripeClient(config);
+  let account: Stripe.Account;
+  try {
+    account = await client.accounts.retrieve(accountId);
+  } catch (err) {
+    if (isMissingAccount(err)) return null;
+    throw err;
+  }
+  let runningSubscriptions = 0;
+  for await (const subscription of client.subscriptions.list(
+    { status: "all" },
     { stripeAccount: accountId },
-  );
+  )) {
+    if (subscription.status !== "canceled" && subscription.status !== "incomplete_expired") {
+      runningSubscriptions += 1;
+    }
+  }
+  return {
+    express: account.controller?.stripe_dashboard?.type === "express",
+    runningSubscriptions,
+  };
 }
 
 export interface PayoutBalance {
@@ -231,27 +255,25 @@ export async function retrieveBalance(
   return { available: sum(balance.available), pending: sum(balance.pending), currency: settled };
 }
 
-export async function createPayout(
-  config: StripeConfig,
-  accountId: string,
-  amount: number,
-  currency: string,
-): Promise<void> {
-  await stripeClient(config).payouts.create({ amount, currency }, { stripeAccount: accountId });
+export interface ChargeAmounts {
+  /** What the creator keeps, after processing and their contribution. */
+  net: number | null;
+  /** The creator's contribution to QuietJar, collected as the application fee. */
+  applicationFee: number | null;
+  /** What Stripe charged the creator to process the payment. */
+  processingFee: number | null;
 }
 
-export interface ChargeAmounts {
-  /** What the creator keeps, after our fee. */
-  net: number | null;
-  /** The fee we actually collected, which the pricing scheme decides. */
-  applicationFee: number | null;
+function feeOfType(transaction: Stripe.BalanceTransaction | null, type: string): number | null {
+  const details = transaction?.fee_details.filter((detail) => detail.type === type) ?? [];
+  if (details.length === 0) return null;
+  return details.reduce((total, detail) => total + detail.amount, 0);
 }
 
 /**
- * What a direct charge settled to. Both figures come from the connected
- * account's balance transaction, which is the only place they are stated:
- * the application fee is sized by the platform pricing scheme rather than by
- * us, so it cannot be recomputed from the amount.
+ * What a direct charge settled to, read from the connected account's balance
+ * transaction. Stripe's fee depends on the payment method the supporter chose,
+ * so it is only known once the charge exists.
  */
 export async function chargeAmounts(
   config: StripeConfig,
@@ -266,8 +288,36 @@ export async function chargeAmounts(
   const charge = typeof intent.latest_charge === "object" ? intent.latest_charge : null;
   const transaction =
     charge && typeof charge.balance_transaction === "object" ? charge.balance_transaction : null;
-  const fee = transaction?.fee_details.find((detail) => detail.type === "application_fee");
-  return { net: transaction?.net ?? null, applicationFee: fee?.amount ?? null };
+  if (!transaction) return { net: null, applicationFee: null, processingFee: null };
+  return {
+    net: transaction.net,
+    applicationFee: feeOfType(transaction, "application_fee") ?? 0,
+    processingFee: feeOfType(transaction, "stripe_fee") ?? 0,
+  };
+}
+
+/**
+ * Has Stripe email the supporter its receipt for a payment. The receipt
+ * setting itself lives in the creator's Stripe Dashboard and has no API, but
+ * setting the receipt email on a charge makes Stripe send one in live mode
+ * whatever that setting says. Test payments never get one.
+ */
+export async function sendChargeReceipt(
+  config: StripeConfig,
+  accountId: string,
+  paymentIntentId: string,
+  email: string,
+): Promise<void> {
+  const client = stripeClient(config);
+  const intent = await client.paymentIntents.retrieve(
+    paymentIntentId,
+    {},
+    { stripeAccount: accountId },
+  );
+  const chargeId =
+    typeof intent.latest_charge === "string" ? intent.latest_charge : intent.latest_charge?.id;
+  if (!chargeId) return;
+  await client.charges.update(chargeId, { receipt_email: email }, { stripeAccount: accountId });
 }
 
 /**
@@ -354,6 +404,8 @@ export interface DonationSessionInput {
   productName: string;
   /** Charges the same amount again every month until the supporter cancels. */
   monthly: boolean;
+  /** Whole percentage of the donation the creator contributes to QuietJar. */
+  contribution: number;
 }
 
 /**
@@ -370,6 +422,7 @@ export async function createDonationSession(
   config: StripeConfig,
   input: DonationSessionInput,
 ): Promise<{ id: string; clientSecret: string }> {
+  const fee = contributionAmount(input.amount, input.contribution);
   const metadata = {
     quietjar_site: input.siteKey,
     ...(input.goalId === null ? {} : { quietjar_goal: input.goalId }),
@@ -389,12 +442,21 @@ export async function createDonationSession(
           },
         },
       ],
-      // No application fee anywhere: an explicit fee overrides the platform
-      // pricing scheme, and the scheme is the only place the fee rule lives.
-      // It applies to subscription invoices too.
+      // A monthly donation carries a percentage rather than an amount, so a
+      // later change to the contribution can be applied to the subscription.
       ...(input.monthly
-        ? { subscription_data: { metadata } }
-        : { payment_intent_data: { metadata } }),
+        ? {
+            subscription_data: {
+              metadata,
+              ...(input.contribution > 0 ? { application_fee_percent: input.contribution } : {}),
+            },
+          }
+        : {
+            payment_intent_data: {
+              metadata,
+              ...(fee > 0 ? { application_fee_amount: fee } : {}),
+            },
+          }),
       metadata,
       return_url: returnUrlWithMarker(input.returnUrl),
     },
@@ -405,6 +467,32 @@ export async function createDonationSession(
     throw new Error("Checkout Session was created without a client secret");
   }
   return { id: session.id, clientSecret: session.client_secret };
+}
+
+/**
+ * Applies a new contribution to every running monthly donation on the account,
+ * so each later invoice takes the current percentage. An empty value removes
+ * the fee entirely, which is what 0% means.
+ */
+export async function updateSubscriptionContributions(
+  config: StripeConfig,
+  accountId: string,
+  contribution: number,
+): Promise<void> {
+  const client = stripeClient(config);
+  for await (const subscription of client.subscriptions.list(
+    { status: "all" },
+    { stripeAccount: accountId },
+  )) {
+    if (subscription.status === "canceled" || subscription.status === "incomplete_expired") {
+      continue;
+    }
+    await client.subscriptions.update(
+      subscription.id,
+      { application_fee_percent: contribution > 0 ? contribution : "" },
+      { stripeAccount: accountId },
+    );
+  }
 }
 
 /**

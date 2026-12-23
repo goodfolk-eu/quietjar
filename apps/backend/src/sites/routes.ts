@@ -2,7 +2,12 @@ import { Elysia, t } from "elysia";
 import { auth } from "../auth";
 import { defaultDisplayName, ensureHostedPage, getHostedPageBySiteId } from "../hosted/store";
 import { businessUrlFor, hostedPageUrl } from "../hosted/url";
-import { registerWalletDomains, stripeConfigFromEnv, updateBusinessUrl } from "../stripe/client";
+import {
+  registerWalletDomains,
+  stripeConfigFromEnv,
+  updateBusinessUrl,
+  updateSubscriptionContributions,
+} from "../stripe/client";
 import { getConnectionByUserId } from "../stripe/store";
 import {
   type Country,
@@ -12,7 +17,14 @@ import {
   SUPPORTED_COUNTRIES,
   SUPPORTED_CURRENCIES,
 } from "./currency";
-import { createSite, type EntityType, getSiteByUserId, updateSite } from "./store";
+import {
+  createSite,
+  type EntityType,
+  getSiteByUserId,
+  updateContribution,
+  updateReceipts,
+  updateSite,
+} from "./store";
 import { MAX_SITE_URLS, normalizeSiteUrls } from "./url";
 
 async function sessionUser(
@@ -53,6 +65,8 @@ export const siteRoutes = new Elysia({ prefix: "/api/sites" })
         siteUrls: site.siteUrls,
         country: site.country,
         entityType: site.entityType,
+        contribution: site.contribution,
+        receipts: site.receipts,
         connected: connection !== null,
         hostedUrl: hostedPageUrl(page.handle),
         currencies: [...SUPPORTED_CURRENCIES],
@@ -140,4 +154,60 @@ export const siteRoutes = new Elysia({ prefix: "/api/sites" })
         entityType: t.Nullable(t.String({ maxLength: 16 })),
       }),
     },
+  )
+  .put(
+    "/contribution",
+    async ({ request, set, body }) => {
+      const userId = (await sessionUser(request))?.id;
+      if (!userId) {
+        set.status = 401;
+        return { error: "unauthorized" };
+      }
+      const site = await getSiteByUserId(userId);
+      if (!site) {
+        set.status = 400;
+        return { error: "no_site" };
+      }
+      await updateContribution(userId, body.contribution);
+
+      // Running monthly donations take the new percentage from their next
+      // charge. A failure leaves them on the old one until the next save, which
+      // is not worth failing the save over.
+      const config = stripeConfigFromEnv();
+      const connection = await getConnectionByUserId(userId);
+      if (config && connection) {
+        await updateSubscriptionContributions(
+          config,
+          connection.accountId,
+          body.contribution,
+        ).catch((err: unknown) => {
+          console.error(
+            `[sites/contribution] could not update subscriptions on ${connection.accountId}:`,
+            err,
+          );
+        });
+      }
+
+      return { contribution: body.contribution };
+    },
+    {
+      body: t.Object({ contribution: t.Integer({ minimum: 0, maximum: 100 }) }),
+    },
+  )
+  .put(
+    "/receipts",
+    async ({ request, set, body }) => {
+      const userId = (await sessionUser(request))?.id;
+      if (!userId) {
+        set.status = 401;
+        return { error: "unauthorized" };
+      }
+      if (!(await getSiteByUserId(userId))) {
+        set.status = 400;
+        return { error: "no_site" };
+      }
+      await updateReceipts(userId, body.receipts);
+      return { receipts: body.receipts };
+    },
+    { body: t.Object({ receipts: t.Boolean() }) },
   );

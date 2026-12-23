@@ -1,7 +1,7 @@
 {
   "home": {
     "earningsTitle": "Earnings",
-    "earningsHint": "What you keep after fees.",
+    "earningsHint": "What you receive after processing and your contribution.",
     "period30": "Last 30 days",
     "period90": "Last 90 days",
     "periodAll": "All time",
@@ -11,6 +11,7 @@
     "recentTitle": "Recent donations",
     "anonymous": "Anonymous",
     "noMessage": "No message",
+    "breakdown": "Processing {processing} · QuietJar {contribution} · You receive {net}",
     "monthly": "Monthly",
     "loadMore": "Load more",
     "empty": "No donations yet.",

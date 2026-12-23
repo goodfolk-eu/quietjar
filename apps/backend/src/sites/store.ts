@@ -14,7 +14,13 @@ export interface Site {
   /** Null until the creator picks one; frozen on the Stripe account after that. */
   country: Country | null;
   entityType: EntityType | null;
+  /** Whole percentage of each donation the creator contributes to QuietJar. */
+  contribution: number;
+  /** Whether supporters of a one-off donation get Stripe's receipt by email. */
+  receipts: boolean;
 }
+
+export const DEFAULT_CONTRIBUTION = 2;
 
 interface Row {
   id: string;
@@ -24,6 +30,8 @@ interface Row {
   site_urls: string | null;
   country: string | null;
   entity_type: string | null;
+  contribution: number;
+  receipts: number;
 }
 
 function toSite(row: Row): Site {
@@ -35,6 +43,8 @@ function toSite(row: Row): Site {
     siteUrls: row.site_urls ? (JSON.parse(row.site_urls) as string[]) : [],
     country: (row.country as Country | null) ?? null,
     entityType: (row.entity_type as EntityType | null) ?? null,
+    contribution: row.contribution,
+    receipts: row.receipts === 1,
   };
 }
 
@@ -80,12 +90,15 @@ export async function createSite(input: { userId: string; currency: Currency }):
     siteUrls: [],
     country: null,
     entityType: null,
+    contribution: DEFAULT_CONTRIBUTION,
+    receipts: true,
   };
   await libsqlClient.execute({
     sql: `INSERT INTO sites
-            (id, user_id, public_key, currency, site_url, country, entity_type, created_at, updated_at)
-          VALUES (?, ?, ?, ?, NULL, NULL, NULL, ?, ?)`,
-    args: [site.id, site.userId, site.publicKey, site.currency, now, now],
+            (id, user_id, public_key, currency, site_url, country, entity_type, contribution,
+             created_at, updated_at)
+          VALUES (?, ?, ?, ?, NULL, NULL, NULL, ?, ?, ?)`,
+    args: [site.id, site.userId, site.publicKey, site.currency, site.contribution, now, now],
   });
   return site;
 }
@@ -110,5 +123,19 @@ export async function updateSite(userId: string, input: SiteUpdate): Promise<voi
       Date.now(),
       userId,
     ],
+  });
+}
+
+export async function updateContribution(userId: string, contribution: number): Promise<void> {
+  await libsqlClient.execute({
+    sql: "UPDATE sites SET contribution = ?, updated_at = ? WHERE user_id = ?",
+    args: [contribution, Date.now(), userId],
+  });
+}
+
+export async function updateReceipts(userId: string, receipts: boolean): Promise<void> {
+  await libsqlClient.execute({
+    sql: "UPDATE sites SET receipts = ?, updated_at = ? WHERE user_id = ?",
+    args: [receipts ? 1 : 0, Date.now(), userId],
   });
 }

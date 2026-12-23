@@ -4,7 +4,7 @@ import { localizedPath } from "@/lib/links";
 
 const copy = dictionary(Astro.currentLocale ?? "en");
 const pricing = copy.pricing;
-const pricingPath = localizedPath("/pricing/", Astro.currentLocale ?? "en");
+const pricingPath = localizedPath("/pricing/#funded", Astro.currentLocale ?? "en");
 ---
 
 <section id="pricing">

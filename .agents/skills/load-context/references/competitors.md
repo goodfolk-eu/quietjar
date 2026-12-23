@@ -27,8 +27,8 @@ The threat is not a direct competitor. It is Ko-fi or Buy Me a Coffee tying thei
 ### Ko-fi
 
 - Free plan: 0% on one-off donations, 5% on shop and memberships. A "Contributor" status charging 5% on everything is on by default for new accounts (artcurator.org, January 2026)
-- Ko-fi Gold removes platform fees. Price reported as $12/month (cartmango.com, August 2026); older sources say $6 or $8. Verify
-- Pays out instantly to the creator's own Stripe or PayPal
+- Ko-fi Gold removes platform fees. Price reported as $12/month (cartmango.com, August 2026); older reviews list $6 or $8, so check the current price
+- Ko-fi pays out instantly to the creator's own Stripe or PayPal
 - Buttons, floating button with an on-page tip panel, and a WordPress plugin (help.ko-fi.com, checked September 2026)
 - Goals: one active goal at a time, shown on the profile and in an embeddable goal bar widget. The creator starts a new goal by hand. The button stays up whether the goal is met or not
 - Strength: fee-free tips are one Gold subscription away, and free-plan tips can be too if Contributor status is turned off. Ko-fi self-reports over 1 million creators
@@ -105,7 +105,7 @@ Niche. Not relevant to the goals wedge.
 
 - EU domestic cards 1.5% + €0.25. iDEAL €0.29 flat. SEPA 0.35% capped at €5. International cards +1.5%, currency conversion +1% (checkoutpage.com, payrequest.io, 2026)
 - Payment Links redirect to a Stripe-hosted page. Embedded Checkout and Elements stay on-page but need code
-- This is our real price anchor. A technical creator can build a "good enough" on-page button for processing cost alone. Our fee has to buy what they cannot easily build: goals that hide the button when met, suppression, design matching, wallets and local methods pre-wired, zero upkeep
+- This is our real price anchor. A technical creator can build a "good enough" on-page button for processing cost alone. QuietJar now costs the same processing, plus an optional contribution, so the contribution has to feel earned by what they cannot easily build: goals that hide the button when met, suppression, design matching, wallets and local methods pre-wired, zero upkeep
 
 ### PayPal donate button
 
@@ -119,7 +119,7 @@ Niche. Not relevant to the goals wedge.
 
 | | Platform fee | Monthly | On-page checkout | Wallets | EU local methods | Goals | Button hides when goal is met | Steps back after giving | Who can use it | Open source |
 |---|---|---|---|---|---|---|---|---|---|---|
-| QuietJar | 5%, no cap | none | yes | yes | yes | yes, monthly or one-off | yes, by default | yes, in the browser | anyone | yes, AGPL-3.0 |
+| QuietJar | 0%, optional contribution (2% default) | none | yes | yes | yes | yes, monthly or one-off | yes, by default | yes, in the browser | anyone | yes, AGPL-3.0 |
 | Buy Me a Coffee | 5% | none | yes, widget | limited | no | yes, on profile | no | no | anyone | no |
 | Ko-fi | 5% tips by default, 0% on Gold | Gold optional | yes, tip panel | no | no | yes, profile and goal bar widget | no | no | anyone | no |
 | Liberapay | 0% | none | no | no | no | yes, on profile | no | n/a | anyone | yes |

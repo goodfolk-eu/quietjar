@@ -1,7 +1,7 @@
 ---
 title: "Terms of service"
 description: "The terms governing use of the QuietJar widget, dashboard, and website: accounts, acceptable use, fees, data protection, and liability."
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-14
 order: 3
 interimNotice: true
 ---
@@ -13,10 +13,11 @@ Goodfolk foundation.
 
 ## Acceptance of these terms
 
-Before you create an account, we show you these terms and our fee of 5% per
-donation with a minimum of EUR 0.50, VAT included. You accept both by ticking
-the box before you choose "Send code". If you accept on behalf of an
-organization, you confirm that you are authorized to bind it.
+Before you create an account, the sign-in form tells you that continuing means
+accepting these terms and links to them. You accept them by continuing, and your
+account is created the first time you sign in with a one-time code. If you
+accept on behalf of an organization, you confirm that you are authorized to bind
+it.
 
 ## Description of the service
 
@@ -31,8 +32,8 @@ dashboard is where you style the widget, register the site it runs on, and
 open your payment account.
 
 A donation is a payment to you. Stripe collects each donation into your connected
-account, and our fee travels with it as an application fee through Stripe. We
-never hold your donations.
+account. If you have set a contribution to QuietJar, it travels with the donation
+as an application fee through Stripe. We never hold your donations.
 
 ## Account registration and security
 
@@ -42,7 +43,7 @@ years old; Stripe requires that for payment accounts.
 
 To receive donations, you open a connected account with Stripe through the
 dashboard, where you provide your details and complete any identity checks Stripe
-requires. Opening that account means you also accept the Stripe Connected Account
+requires. Opening that account means you also accept the Stripe Services
 Agreement, and you follow Stripe's restricted business list and the sanctions and
 fundraising rules that apply to you. You register the site addresses the widget
 runs on; donations are only accepted from those sites and from your hosted page.
@@ -73,17 +74,21 @@ ask for donations, and for the way you use what you receive.
 
 ## Fees and payment
 
-QuietJar costs nothing up front. There is no monthly fee and no plan. Our fee is
-5% of each donation with a minimum of EUR 0.50 per donation, VAT included. There
-is no upper limit, and we pay the payment processing costs ourselves, so no other
-deduction is made from what you receive. The same fee applies to each payment of
-a monthly donation.
+QuietJar is free to use. There is no platform fee, no monthly fee and no plan.
 
-Stripe collects each donation into your connected account. Our fee is transferred
-to us through Stripe as an application fee; we never hold your donations. What
-remains of each donation after our fee becomes your balance. Payment methods cost
-different amounts to process; we absorb that difference, and nothing is added to
-the supporter's payment.
+You can choose to contribute a share of each donation to QuietJar. You set this
+contribution in the dashboard as a whole percentage between 0% and 100%; new
+accounts start at 2%, and 0% is a valid choice. The contribution is VAT included.
+A change applies to donations made after you save it. Each payment of a monthly
+donation uses the contribution that applies when that payment is made. The
+contribution is transferred to us through Stripe as an application fee; we never
+hold your donations.
+
+Stripe charges its payment processing costs directly to your connected account,
+at the rates Stripe sets. These costs differ per payment method, so what you
+receive can differ per donation. Nothing is added to the supporter's payment.
+What remains of each donation after the processing costs and your contribution
+becomes your balance. The dashboard shows these amounts for every donation.
 
 Donations must be within the minimum and maximum amounts shown in the dashboard;
 for euros, between €1 and €500 per donation.
@@ -91,7 +96,8 @@ for euros, between €1 and €500 per donation.
 Refunds and chargebacks are handled in your connected account; a refund or
 chargeback and the costs it causes are debited from your balance. If your balance
 goes negative, you repay the shortfall. Donations already collected stay in your
-balance until Stripe pays them out, on Stripe's schedule. Donations are your
+balance until Stripe pays them out to your bank account, on the payout schedule
+set in your connected account. Donations are your
 income: taxes on them are your responsibility.
 
 ## Right of withdrawal
@@ -101,8 +107,8 @@ without giving a reason. Write to hello@quietjar.com before the 14 days end. The
 model withdrawal form at the bottom of this page helps, but you do not have to use
 it.
 
-You ask us to start the service right away, so fees on donations made before you
-withdraw stay due.
+You ask us to start the service right away, so contributions on donations made
+before you withdraw are not refunded.
 
 ## Conformity
 
@@ -166,8 +172,7 @@ the law requires it. A suspension always comes with a reason and a way to respon
 
 After you terminate, the widget keeps working for 14 days, so donations already in
 progress can complete. Donations already collected are paid out through your
-connected account on your request, minus amounts still owed. Balances below the
-payout minimum can be requested through support. Provisions that by their nature
+connected account, minus amounts still owed. Provisions that by their nature
 survive, including data protection and governing law, survive termination.
 
 ## Changes to these terms

@@ -27,7 +27,9 @@ Open source project developers and non-technical website owners who monetise an 
 
 ## Pricing
 
-No monthly fee, no plans. QuietJar takes **5% of each donation, with a minimum of €0.50 and no cap**, and pays the payment processing costs itself. It only costs the owner anything when it's earning them something: incentives aligned. The creator receives the same amount whichever payment method the supporter uses, and the supporter is never surcharged.
+**0% platform fee.** No monthly fee, no plans, no minimum. The creator pays Stripe's payment processing costs, which come off each donation and vary by payment method, so the net amount can differ per donation. On top of that, the creator chooses an **optional contribution** to QuietJar: any whole percentage from 0 to 100, **2% by default**. 0% is a normal, fully supported choice; never guilt or nag about it. QuietJar is run by the Goodfolk foundation, a non-profit, and is funded by these contributions. The supporter is never surcharged.
+
+Payouts are automatic. Creators get their own full Stripe Dashboard account, and Stripe pays the balance out daily by default; the creator can change the schedule there. There is no payout minimum.
 
 ## Positioning vs. incumbents
 

@@ -2,6 +2,7 @@
 title: "Add a support button to your docs site: Docusaurus, VitePress and Starlight"
 description: Your users read your docs far more often than your repo. Here is where a support button belongs on a docs site, with tested config for three frameworks.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -195,6 +196,6 @@ Scripts cannot run in a GitHub README, so the widget cannot either. For that, Qu
 
 ## Next step
 
-Pick your framework, paste the config, and build. It takes about five minutes, and costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+Pick your framework, paste the config, and build. It takes about five minutes. There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.
 
 If hosting is the cost you want covered, read how to [cover your hosting bill with a monthly goal](/articles/cover-your-hosting-bill-with-a-monthly-goal/). Ready to start? [Add QuietJar to your docs](/).

@@ -25,7 +25,7 @@ export interface ReceiptEmailInput {
 
 /**
  * The supporter's receipt for one monthly payment. It goes out every month
- * because Stripe does not send receipts from an Express account, and a charge
+ * because Stripe only sends receipts when the creator switches them on, and a charge
  * nobody remembers agreeing to turns into a dispute. The link is what lets the
  * supporter stop it without having to find us.
  */

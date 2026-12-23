@@ -26,6 +26,7 @@ const buttonClass =
         anonymous: home.anonymous,
         noMessage: home.noMessage,
         monthly: home.monthly,
+        breakdown: home.breakdown,
         empty: home.empty,
         error: home.error,
       })}
@@ -69,11 +70,15 @@ const buttonClass =
     error: string;
     monthly: string;
     noMessage: string;
+    breakdown: string;
   }
 
   interface RecentDonation {
     amount: number;
     currency: string;
+    processingFee: number | null;
+    applicationFee: number | null;
+    net: number | null;
     monthly: boolean;
     createdAt: number;
     email: string | null;
@@ -149,6 +154,21 @@ const buttonClass =
       meta.textContent = [donation.email, date(donation.createdAt)].filter(Boolean).join(" · ");
 
       item.append(top, message, meta);
+
+      if (
+        donation.processingFee !== null &&
+        donation.applicationFee !== null &&
+        donation.net !== null
+      ) {
+        const money = (minor: number) => formatMoney(minor, donation.currency);
+        const breakdown = document.createElement("p");
+        breakdown.className = "mt-0.5 text-xs text-gray-500 tabular-nums";
+        breakdown.textContent = copy.breakdown
+          .replace("{processing}", money(donation.processingFee))
+          .replace("{contribution}", money(donation.applicationFee))
+          .replace("{net}", money(donation.net));
+        item.append(breakdown);
+      }
       return item;
     }
 

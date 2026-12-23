@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { calledWith, json, request, resetStripe, session } from "./harness";
+import { calledWith, json, request, resetStripe, session, stripeState } from "./harness";
 
 const { ensureSchema } = await import("../src/schema");
 const { libsqlClient } = await import("../src/db");
@@ -10,6 +10,14 @@ await ensureSchema();
 
 async function get() {
   return json(await siteRoutes.handle(request("GET", "/api/sites/current")));
+}
+
+async function putContribution(body: Record<string, unknown>) {
+  return json(await siteRoutes.handle(request("PUT", "/api/sites/contribution", body)));
+}
+
+async function putReceipts(body: Record<string, unknown>) {
+  return json(await siteRoutes.handle(request("PUT", "/api/sites/receipts", body)));
 }
 
 async function put(body: Record<string, unknown>) {
@@ -262,5 +270,68 @@ describe("PUT /api/sites/current", () => {
     const site = body.site as Record<string, unknown>;
     expect(site.currency).toBe("usd");
     expect(site.siteUrls).toEqual(["https://other.example"]);
+  });
+});
+
+describe("PUT /api/sites/contribution", () => {
+  beforeEach(async () => {
+    await get();
+  });
+
+  test("refuses a signed-out caller", async () => {
+    session.user = null;
+    expect((await putContribution({ contribution: 5 })).status).toBe(401);
+  });
+
+  test("starts new accounts at 2%", async () => {
+    expect((await get()).body.site).toMatchObject({ contribution: 2 });
+  });
+
+  test.each([0, 13, 100])("saves %i%%", async (value) => {
+    const { status } = await putContribution({ contribution: value });
+    expect(status).toBe(200);
+    expect((await get()).body.site).toMatchObject({ contribution: value });
+  });
+
+  test.each([-1, 101, 2.5])("refuses %p", async (value) => {
+    const { status } = await putContribution({ contribution: value });
+    expect(status).toBe(422);
+    expect((await get()).body.site).toMatchObject({ contribution: 2 });
+  });
+
+  test("applies the new percentage to running monthly donations", async () => {
+    await createConnection({ userId: "user_1", accountId: "acct_test" });
+    await putContribution({ contribution: 5 });
+    expect(calledWith("updateSubscriptionContributions")).toEqual({
+      accountId: "acct_test",
+      contribution: 5,
+    });
+  });
+
+  test("still saves when Stripe refuses the subscription update", async () => {
+    await createConnection({ userId: "user_1", accountId: "acct_test" });
+    stripeState.throwOnSubscriptionUpdate = new Error("stripe down");
+    const { status } = await putContribution({ contribution: 0 });
+    expect(status).toBe(200);
+    expect((await get()).body.site).toMatchObject({ contribution: 0 });
+  });
+});
+
+describe("PUT /api/sites/receipts", () => {
+  beforeEach(async () => {
+    await get();
+  });
+
+  test("refuses a signed-out caller", async () => {
+    session.user = null;
+    expect((await putReceipts({ receipts: false })).status).toBe(401);
+  });
+
+  test("sends receipts by default and can be turned off and on", async () => {
+    expect((await get()).body.site).toMatchObject({ receipts: true });
+    expect((await putReceipts({ receipts: false })).status).toBe(200);
+    expect((await get()).body.site).toMatchObject({ receipts: false });
+    await putReceipts({ receipts: true });
+    expect((await get()).body.site).toMatchObject({ receipts: true });
   });
 });

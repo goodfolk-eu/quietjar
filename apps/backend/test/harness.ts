@@ -89,19 +89,22 @@ export const stripeCalls: StripeCall[] = [];
 export const stripeState = {
   account: { id: "acct_test", capabilities: {} as Record<string, string> },
   onboardingUrl: "https://connect.stripe.test/onboarding",
-  loginUrl: "https://connect.stripe.test/login",
   throwOnCreate: null as Error | null,
   throwOnLink: null as Error | null,
   missingAccount: false,
   /** What the fake charge's balance transaction nets down to. Null = unknown. */
-  chargeAmounts: null as { net: number | null; applicationFee: number | null } | null,
+  chargeAmounts: null as {
+    net: number | null;
+    applicationFee: number | null;
+    processingFee: number | null;
+  } | null,
   /** The event constructWebhookEvent hands to the webhook route. */
   webhookEvent: null as Record<string, unknown> | null,
   /** The checkout session Stripe answers with on a status lookup. */
   donationSession: null as Record<string, unknown> | null,
   /** The connected account's balance, in minor units. */
   balance: { available: 0, pending: 0, currency: "eur" },
-  throwOnPayout: null as Error | null,
+  throwOnSubscriptionUpdate: null as Error | null,
   /** The payment intent a paid invoice resolves to. */
   invoicePaymentIntent: "pi_invoice" as string | null,
   portalUrl: "https://billing.stripe.test/session",
@@ -162,29 +165,34 @@ mock.module("../src/stripe/client", () => ({
     if (stripeState.throwOnLink) throw stripeState.throwOnLink;
     return stripeState.onboardingUrl;
   },
-  createLoginLink: async (_config: unknown, accountId: string) => {
-    record("createLoginLink", { accountId });
-    return stripeState.loginUrl;
-  },
   chargeAmounts: async (_config: unknown, accountId: string, paymentIntentId: string) => {
     record("chargeAmounts", { accountId, paymentIntentId });
-    return stripeState.chargeAmounts ?? { net: null, applicationFee: null };
+    return stripeState.chargeAmounts ?? { net: null, applicationFee: null, processingFee: null };
   },
   constructWebhookEvent: async () => {
     if (stripeState.webhookEvent === null) throw new Error("not used");
     return stripeState.webhookEvent;
-  },
-  setManualPayouts: async (_config: unknown, accountId: string) => {
-    record("setManualPayouts", { accountId });
   },
   retrieveBalance: async (_config: unknown, accountId: string, currency: string) => {
     record("retrieveBalance", { accountId, currency });
     if (stripeState.missingAccount) throw new Error("missing account");
     return { ...stripeState.balance };
   },
-  createPayout: async (_config: unknown, accountId: string, amount: number, currency: string) => {
-    record("createPayout", { accountId, amount, currency });
-    if (stripeState.throwOnPayout) throw stripeState.throwOnPayout;
+  sendChargeReceipt: async (
+    _config: unknown,
+    accountId: string,
+    paymentIntentId: string,
+    email: string,
+  ) => {
+    record("sendChargeReceipt", { accountId, paymentIntentId, email });
+  },
+  updateSubscriptionContributions: async (
+    _config: unknown,
+    accountId: string,
+    contribution: number,
+  ) => {
+    record("updateSubscriptionContributions", { accountId, contribution });
+    if (stripeState.throwOnSubscriptionUpdate) throw stripeState.throwOnSubscriptionUpdate;
   },
   invoicePaymentIntent: async (_config: unknown, accountId: string, invoiceId: string) => {
     record("invoicePaymentIntent", { accountId, invoiceId });
@@ -208,7 +216,6 @@ export function resetStripe(): void {
   stripeCalls.length = 0;
   stripeState.account = { id: "acct_test", capabilities: {} };
   stripeState.onboardingUrl = "https://connect.stripe.test/onboarding";
-  stripeState.loginUrl = "https://connect.stripe.test/login";
   stripeState.throwOnCreate = null;
   stripeState.throwOnLink = null;
   stripeState.missingAccount = false;
@@ -216,7 +223,7 @@ export function resetStripe(): void {
   stripeState.webhookEvent = null;
   stripeState.donationSession = null;
   stripeState.balance = { available: 0, pending: 0, currency: "eur" };
-  stripeState.throwOnPayout = null;
+  stripeState.throwOnSubscriptionUpdate = null;
   stripeState.invoicePaymentIntent = "pi_invoice";
   stripeState.portalUrl = "https://billing.stripe.test/session";
 }

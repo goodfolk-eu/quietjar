@@ -2,6 +2,7 @@
 title: Can you use Stripe to accept donations on a personal website?
 description: Often yes, but Stripe's rules for individuals are strict and partly unclear. Here is what Stripe says about tips and donations, and your options.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -107,7 +108,7 @@ If you want a head start, QuietJar's code is [open source under the AGPL-3.0](ht
 
 A platform takes the account question off your plate and adds things a bare link does not have. Ko-fi and Buy Me a Coffee have large communities, memberships and shops, and both take payment on your page with a button or widget.
 
-QuietJar is smaller and does one thing. You set a goal for a real cost, like this month's hosting. The button shows the progress, supporters pay right on your page with Apple Pay, Google Pay, cards or iDEAL, and the button [steps aside once the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/). It costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+QuietJar is smaller and does one thing. You set a goal for a real cost, like this month's hosting. The button shows the progress, supporters pay right on your page with Apple Pay, Google Pay, cards or iDEAL, and the button [steps aside once the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/). There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.
 
 ## Which route should you pick?
 

@@ -12,7 +12,7 @@
         {
           "name": "What you keep",
           "text": "Ko-fi charges 5% on tips by default, and only drops that to 0% on a paid Gold plan (checked September 2026). Processing comes on top, at your own Stripe or PayPal rate. On a €10 tip that is €0.50 in platform fees plus €0.40 in card fees, so you keep €9.10. On a €100 donation you keep €93.25.",
-          "text2": "QuietJar's rate is 5% with a €0.50 minimum and nothing else: we pay the card fees ourselves, whichever method your supporter reaches for. On €10 you keep €9.50. On €100, €95.00. There is no monthly plan to buy your way out of the percentage."
+          "text2": "QuietJar charges no platform fee. Processing comes off at Stripe's rate, and you choose what share, if any, goes to QuietJar: 2% by default, 0% is fine. At 2%, you keep €9.40 of a €10 tip and €96.25 of €100. At 0%, €9.60 and €98.25. There is no plan to buy."
         },
         {
           "name": "Goals",
@@ -32,7 +32,7 @@
         "rows": [
           [
             "QuietJar",
-            "5%, min €0.50, all-in (Sep 2026)",
+            "0%, optional contribution (2% default)",
             "None",
             "Yes, by default",
             "Yes",
@@ -61,7 +61,7 @@
     "buymeacoffee": {
       "meta": {
         "title": "QuietJar vs Buy Me a Coffee - the Buy Me a Coffee alternative with goals that end",
-        "description": "A Buy Me a Coffee alternative that asks for a real cost, then hides once your supporters cover it. Same 5%, and Google Pay, Apple Pay, and iDEAL built in, right on your site."
+        "description": "A Buy Me a Coffee alternative that asks for a real cost, then hides once your supporters cover it. No platform fee, and Google Pay, Apple Pay, and iDEAL built in, right on your site."
       },
       "eyebrow": "Compare",
       "title": "The Buy Me a Coffee alternative with goals that end.",
@@ -70,7 +70,7 @@
         {
           "name": "What you keep",
           "text": "Buy Me a Coffee takes a flat 5% platform fee with no cap (checked September 2026), and processing comes on top at your own Stripe rate. On a €10 tip that is €0.50 plus €0.40 in card fees, so you keep €9.10. On a €100 donation you keep €93.25.",
-          "text2": "QuietJar's rate is 5% with a €0.50 minimum and nothing else: we pay the card fees ourselves, whichever method your supporter reaches for. On €10 you keep €9.50. On €100, €95.00. No cap and no monthly plan."
+          "text2": "QuietJar charges no platform fee. Processing comes off at Stripe's rate, and you choose what share, if any, goes to QuietJar: 2% by default, 0% is fine. At 2%, you keep €9.40 of a €10 tip and €96.25 of €100. At 0%, €9.60 and €98.25. No plan to buy."
         },
         {
           "name": "Goals",
@@ -90,7 +90,7 @@
         "rows": [
           [
             "QuietJar",
-            "5%, min €0.50, all-in (Sep 2026)",
+            "0%, optional contribution (2% default)",
             "None",
             "Yes, by default",
             "Yes",
@@ -130,7 +130,7 @@
     ],
     "notes": [
       "Fees and features checked September 2026. Tell us if something changed.",
-      "QuietJar's rate is all-in: we pay the card fees. On the competitor row, processing comes on top at the creator's own Stripe or PayPal rate (1.5% + €0.25 on EU cards) and varies by method and country."
+      "Processing comes on top on both rows, at the creator's own Stripe (or PayPal) rate: 1.5% + €0.25 on EU cards, and it varies by method and country. QuietJar's contribution is optional and set by the creator."
     ]
   }
 }

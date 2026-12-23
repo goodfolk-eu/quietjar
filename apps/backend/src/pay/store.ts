@@ -12,8 +12,10 @@ export interface Donation {
   paymentIntentId: string | null;
   amount: number;
   currency: string;
-  /** What Stripe told us it took. Null when the charge could not be read. */
+  /** The creator's contribution to QuietJar. Null when the charge could not be read. */
   applicationFee: number | null;
+  /** What Stripe charged to process it. Null when the charge could not be read. */
+  processingFee: number | null;
   /** Comes from the payment, so the supporter is never asked for it again. */
   email: string | null;
   /** What the creator kept. Null on rows written before it was captured. */
@@ -35,6 +37,7 @@ interface Row {
   amount: number;
   currency: string;
   application_fee: number | null;
+  processing_fee: number | null;
   email: string | null;
   net: number | null;
   goal_id: string | null;
@@ -53,6 +56,7 @@ function toDonation(row: Row): Donation {
     amount: row.amount,
     currency: row.currency,
     applicationFee: row.application_fee,
+    processingFee: row.processing_fee,
     email: row.email,
     net: row.net,
     goalId: row.goal_id,
@@ -72,7 +76,8 @@ export async function getDonationBySessionId(sessionId: string): Promise<Donatio
 
 /**
  * Stripe redelivers webhooks, so the session id carries a unique constraint and
- * a repeat delivery is a no-op rather than a second donation. A later monthly
+ * a repeat delivery is a no-op rather than a second donation. True when this
+ * call wrote the row. A later monthly
  * payment has no checkout session of its own and is keyed by its invoice id.
  */
 export async function recordDonation(input: {
@@ -83,6 +88,7 @@ export async function recordDonation(input: {
   amount: number;
   currency: string;
   applicationFee: number | null;
+  processingFee: number | null;
   email: string | null;
   net: number | null;
   goalId: string | null;
@@ -90,14 +96,14 @@ export async function recordDonation(input: {
   subscriptionId?: string | null;
   /** Leaves the creator unnotified when false, as for a later monthly payment. */
   notifyCreator?: boolean;
-}): Promise<void> {
+}): Promise<boolean> {
   const now = Date.now();
-  await libsqlClient.execute({
+  const result = await libsqlClient.execute({
     sql: `INSERT INTO donations
             (id, site_id, account_id, session_id, payment_intent_id,
-             amount, currency, application_fee, email, net, goal_id,
+             amount, currency, application_fee, processing_fee, email, net, goal_id,
              monthly, subscription_id, notified_at, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT (session_id) DO NOTHING`,
     args: [
       randomUUID(),
@@ -108,6 +114,7 @@ export async function recordDonation(input: {
       input.amount,
       input.currency,
       input.applicationFee,
+      input.processingFee,
       input.email,
       input.net,
       input.goalId,
@@ -117,6 +124,7 @@ export async function recordDonation(input: {
       now,
     ],
   });
+  return result.rowsAffected > 0;
 }
 
 /** A donation still waiting on its settled figures from Stripe. */
@@ -162,12 +170,15 @@ export async function settleDonation(input: {
   sessionId: string;
   net: number;
   applicationFee: number | null;
+  processingFee: number | null;
 }): Promise<void> {
   await libsqlClient.execute({
     sql: `UPDATE donations
-            SET net = ?, application_fee = COALESCE(application_fee, ?)
+            SET net = ?,
+                application_fee = COALESCE(application_fee, ?),
+                processing_fee = COALESCE(processing_fee, ?)
           WHERE session_id = ? AND net IS NULL`,
-    args: [input.net, input.applicationFee, input.sessionId],
+    args: [input.net, input.applicationFee, input.processingFee, input.sessionId],
   });
 }
 
@@ -323,6 +334,10 @@ export async function claimReceipt(sessionId: string, at: number): Promise<boole
 export interface RecentDonation {
   amount: number;
   currency: string;
+  /** All three are null until Stripe has said what the donation settled to. */
+  processingFee: number | null;
+  applicationFee: number | null;
+  net: number | null;
   monthly: boolean;
   createdAt: number;
   email: string | null;
@@ -342,6 +357,7 @@ export async function listDonations(input: {
 }): Promise<RecentDonation[]> {
   const result = await libsqlClient.execute({
     sql: `SELECT d.amount, d.currency, d.monthly, d.created_at, d.email,
+                 d.processing_fee, d.application_fee, d.net,
                  det.name, det.message
           FROM donations d
           LEFT JOIN donation_details det ON det.session_id = d.session_id
@@ -354,15 +370,24 @@ export async function listDonations(input: {
     const row = raw as unknown as {
       amount: number;
       currency: string;
+      processing_fee: number | null;
+      application_fee: number | null;
+      net: number | null;
       monthly: number;
       created_at: number;
       email: string | null;
       name: string | null;
       message: string | null;
     };
+    // Rows from before the processing fee was captured were processed at the
+    // platform's cost, so once they have settled their processing fee is zero.
+    const settled = row.net !== null;
     return {
       amount: row.amount,
       currency: row.currency,
+      processingFee: settled ? (row.processing_fee ?? 0) : null,
+      applicationFee: settled ? (row.application_fee ?? 0) : null,
+      net: row.net,
       monthly: row.monthly === 1,
       createdAt: row.created_at,
       email: row.email,

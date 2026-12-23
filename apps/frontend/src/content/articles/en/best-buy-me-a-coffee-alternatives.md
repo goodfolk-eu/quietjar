@@ -2,6 +2,7 @@
 title: The best Buy Me a Coffee alternatives for your own website
 description: Ko-fi is the most common pick, and for good reason. Here is how Ko-fi, QuietJar, Liberapay, GitHub Sponsors, Patreon and Stripe compare on your own site.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -53,7 +54,7 @@ That is the one thing no other tool on this list does. TCG Pocket Collection Tra
 
 Supporters pay on your page with Apple Pay, Google Pay, cards, Link and iDEAL, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. After someone gives, the widget stays hidden for them for 30 days by default and thanks them instead of asking again. The script loads in about 40 ms, causes no layout shift, and sets no cookies. It is also [open source](https://codefloe.com/Goodfolk.eu/quietjar), so you can read every line that runs on your page.
 
-The price is [5% per donation, minimum €0.50](/pricing/), and QuietJar pays the card fees out of that. There is no monthly fee. That minimum matters for tiny donations: on €5 QuietJar takes €0.50, a little more than the roughly $0.45 a $5 Ko-fi tip loses to processing. At €10, QuietJar's 5% all-in is less than Ko-fi or Buy Me a Coffee take once you count their processing.
+There is [no platform fee](/pricing/) and no monthly fee. Stripe's processing comes off each donation, at the same rates as Stripe on its own. On top of that, you choose an optional contribution to QuietJar, 2% by default. 0% is a fine choice and you keep every feature. QuietJar is run by the Goodfolk foundation, a non-profit, and those contributions are how it is funded.
 
 QuietJar has no memberships, no shop and no exclusive posts. **Best for:** website owners who want occasional, specific support on their own site, especially with a European audience.
 
@@ -99,7 +100,7 @@ Checked on each platform's own pricing or help pages in November 2026. Fees are 
 | --- | --- | --- | --- | --- | --- |
 | Buy Me a Coffee | 5% | 2.9% + $0.30, 0.5% payout, +1% outside the US | Yes, floating widget | No, goals live on the profile page | Casual tips with a friendly brand |
 | Ko-fi | 0% on one-off tips in Free mode, 5% on the rest or in Standard mode | Around 3% + $0.30 (PayPal or Stripe) | Yes, floating button and tip panel | No, goals live on the profile page | Tips, shop and memberships in one place |
-| QuietJar | 5%, minimum €0.50 | Included | Yes, widget on your page | Yes, hides by default when met | Real costs on your own website |
+| QuietJar | 0%, optional contribution you choose (2% default) | 1.5% + €0.25 (EEA cards) to 3.15% + €0.25 (international), via Stripe | Yes, widget on your page | Yes, hides by default when met | Real costs on your own website |
 | Liberapay | 0% | About 3% (Stripe) or 5.1% (PayPal) on average | No, links to Liberapay | No | Recurring donations, open source |
 | GitHub Sponsors | 0% from personal accounts, up to 6% from organizations | Included in the above | No, on GitHub | No | Open source maintainers |
 | Patreon | 10% for new creators | Processing, conversion and payout fees on top | Not that we found | No | Memberships |
@@ -114,10 +115,11 @@ A rough example, using each platform's published rates for a 10-unit tip in its 
 | Ko-fi, Free mode | $10 | About $0.60 processing | $9.40 |
 | Ko-fi, Standard mode | $10 | $0.50 service fee + about $0.60 processing | $8.90 |
 | Buy Me a Coffee | $10 | $0.50 + $0.59 processing, before payout fee | $8.91 |
-| QuietJar | €10 | €0.50, card fees included | €9.50 |
+| QuietJar, 2% contribution | €10 | €0.40 on a standard EEA card + €0.20 contribution | €9.40 |
+| QuietJar, 0% contribution | €10 | €0.40 on a standard EEA card | €9.60 |
 | Stripe Payment Link | €10 | €0.40 on a standard EEA card | €9.60 |
 
-Stripe on its own is cheaper per tip than QuietJar, and so is Ko-fi Free on larger tips, where its fixed $0.30 matters less. GitHub Sponsors and Liberapay can be cheaper too. QuietJar's fee pays for what sits around the payment: the goal, the wallets and local methods, and a button that knows when to stop asking.
+At a 0% contribution, QuietJar costs the same as Stripe on its own, and the goal, the wallets and local methods, and a button that knows when to stop asking come with it. GitHub Sponsors and Liberapay can be cheaper too. The default 2% is what keeps QuietJar running, and you can change it at any time.
 
 ## Which alternative should you choose?
 
@@ -134,4 +136,4 @@ For a wider look that includes nonprofit tools, see [the best donation widgets f
 
 ## The short version
 
-Ko-fi is the safe, popular choice, and in Free mode it is very cheap for one-off tips. If your site has a real cost to cover and you would rather ask only while it is open, [add QuietJar to your site](/). It takes a few minutes, with no monthly fee and [5% per donation](/pricing/).
+Ko-fi is the safe, popular choice, and in Free mode it is very cheap for one-off tips. If your site has a real cost to cover and you would rather ask only while it is open, [add QuietJar to your site](/). It takes a few minutes, with no monthly fee and [no platform fee](/pricing/).

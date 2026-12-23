@@ -16,7 +16,7 @@ Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar 
 - **Checkout on your page.** Apple Pay, Google Pay, cards, iDEAL and Bancontact, in two taps, with no layout shift.
 - **Polite to supporters.** After someone gives, the button thanks them and stops asking for a while.
 - **Small and fast.** One script tag, 11.7 kB gzipped, around 40 ms to load.
-- **No monthly fee.** The hosted service takes 5% of each donation, minimum €0.50, and pays the card fees.
+- **No platform fee.** The hosted service charges no fee and no monthly fee. Creators pay Stripe's processing and choose an optional contribution to the Goodfolk foundation, 2% by default.
 
 ## Stack
 

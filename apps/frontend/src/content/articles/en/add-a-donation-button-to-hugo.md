@@ -2,6 +2,7 @@
 title: How to add a donation button to a Hugo site
 description: Put the snippet in a partial, read your site id from hugo.toml, and call the partial from baseof.html just before </body>. Here is the full setup.
 publishedDate: 2026-11-16
+updatedDate: 2026-12-14
 pillar: audience
 draft: false
 faq:
@@ -183,4 +184,4 @@ QuietJar fits when you have a real cost to cover and want the ask to stop once i
 
 Keep your settings in `hugo.toml`, put the snippet in a partial, and call it from `baseof.html` or your theme's footer hook. Add a shortcode when you want the card inside a post.
 
-You can [add QuietJar to your Hugo site](/) in a few minutes. It costs [5% per donation, minimum €0.50](/pricing/), with card fees included and no monthly fee.
+You can [add QuietJar to your Hugo site](/) in a few minutes. There is [no platform fee and no monthly fee](/pricing/): only Stripe's processing, plus an optional contribution to QuietJar that you choose yourself.
