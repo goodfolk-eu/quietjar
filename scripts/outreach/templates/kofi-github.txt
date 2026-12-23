@@ -1,0 +1,20 @@
+Subject: A support button for {{name}} that knows when to stop
+
+Hi,
+
+I saw that {{name}} takes support through Ko-fi. I built QuietJar, a support button that only asks when there is something to pay for.
+
+What makes it different is the goal. You set one for a real cost, like this month's hosting. Supporters see how close you are, and once it's covered, the button disappears until the next goal.
+
+It costs less too:
+
+- QuietJar: 0% platform fee
+- Ko-fi: 5% platform fee by default
+
+Stripe's card fees come off the donation either way. You also get a README badge that shows your live goal progress.
+
+See how it works: https://quietjar.com
+
+Marcel
+
+P.S. Not interested? Reply "no" and I won't email you again.

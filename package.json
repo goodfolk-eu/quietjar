@@ -34,6 +34,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.10",
+    "@types/nodemailer": "^8.0.2",
+    "nodemailer": "^10.3.1",
     "slopsift": "^0.12.0",
     "typescript": "^6.0.0"
   }

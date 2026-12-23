@@ -1,6 +1,6 @@
 # Content plan for search and AI engines
 
-Goal: when someone asks Google, ChatGPT, Claude or Perplexity how to take donations on their own site, Quietjar shows up in the answer. This plan covers what to write, how we pick topics, how much to publish, and how we measure it.
+Goal: Quietjar shows up in the answer when someone asks Google, ChatGPT, Claude or Perplexity how to take donations on their own site. This plan covers topics, publishing volume and measurement.
 
 Quietjar is live. This plan replaces the earlier go-to-market doc, which was written around launch phases.
 
@@ -34,10 +34,10 @@ Run this once to build the first backlog, then monthly.
 
 | Source | What to pull |
 | --- | --- |
-| Keyword tool (Ahrefs or Semrush, one month is enough to start) | Queries around "donation button," "tip jar," "buy me a coffee alternative," "ko-fi alternative," "accept donations on website," "fund open source." Also a keyword gap against buymeacoffee.com and ko-fi.com: what they rank for that we could own. |
+| Keyword tool (Ahrefs or Semrush, one month is enough to start) | Queries around "donation button," "tip jar," "buy me a coffee alternative," "ko-fi alternative," "accept donations on website," "fund open source." Also run a keyword gap against buymeacoffee.com and ko-fi.com to find terms we could own. |
 | Google autocomplete and "People also ask" | Free. Shows the exact phrasing people use. |
 | Reddit, Hacker News, Ghost forum, r/opensource, r/selfhosted, r/webdev | Threads where someone asks how to take donations, complains about fees, or compares tools. These are also the threads AI engines cite. |
-| AI prompt panel (see measurement) | Ask ChatGPT, Claude and Perplexity our 30 tracked prompts. Note who gets named and which pages get cited. Every cited page is a page we should beat. |
+| AI prompt panel (see measurement) | Ask ChatGPT, Claude and Perplexity our 30 tracked prompts. Record the names and pages each answer cites. Every cited page is a page we should beat. |
 | Google Search Console (from launch) | Queries where we already get impressions but rank 8 to 30. The cheapest wins. |
 | Our own data | Questions from users and support, the Unless agent's unanswered questions, install data, goal results. |
 
@@ -111,7 +111,7 @@ Tax and VAT topics wait until we have formal advice. They rank well but the risk
 
 AI engines cite first-hand data that exists nowhere else. One study per quarter:
 
-- How many websites use Buy Me a Coffee and Ko-fi buttons, and on what kind of sites (we already have the HTTP Archive dataset)
+- The number and kind of websites with Buy Me a Coffee and Ko-fi buttons (we already have the HTTP Archive dataset)
 - Goal results across Quietjar installs: time to fund, amount per goal against the previous monthly average
 - Payment methods by country in our checkout
 
@@ -129,7 +129,7 @@ Short pages, 400 to 700 words: What is a donation widget, tip jar vs membership,
 | Months 2 and 3 | 10 to 12 per month | Platform guides and comparisons built on the shared fee table. |
 | From week 8 | Decide from data | Check Search Console and rerun the AI panel. Scale the clusters that get impressions or citations, stop the ones that do not. |
 
-AI writes, a person reviews. That makes 15 to 20 a month realistic, as long as every article passes the review checklist below. The limit is the review, not the writing.
+AI writes and a person reviews. That makes 15 to 20 a month realistic, as long as every article passes the review checklist below. Review time is the limit.
 
 Why not more. A young domain does not rank faster by publishing more. Google judges quality across the whole site, and its scaled content policy targets sites that publish many low-value pages quickly, whoever writes them. ChatGPT already flags our domain as young. A flood of thin pages makes that worse.
 
@@ -212,7 +212,7 @@ Aim for 15 to 30 minutes per article. If it takes longer, the draft is not ready
 - **True about us.** Every claim about Quietjar matches the product today. No features that do not exist, no numbers that are not ours.
 - **Fair to others.** Competitor facts have a source and a date. Strengths come first. Nothing says Ko-fi or Buy Me a Coffee redirect visitors.
 - **Something only we can say.** A tested snippet, a screenshot, a number from our data, or a real example. If the article could have been written by anyone, it does not ship.
-- **Tested.** Steps and code were run, not assumed.
+- **Tested.** Someone ran every step and all the code.
 - **House style.** Sentence case, no em-dashes, short paragraphs, no banned words, no hype.
 - **One clear next step.** A link to the developer page, signup, or the relevant hub.
 
