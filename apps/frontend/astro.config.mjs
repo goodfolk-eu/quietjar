@@ -166,6 +166,13 @@ export default defineConfig({
   integrations,
   redirects: {
     "/legal": "/en/legal/privacy-policy",
+    "/legal/cookie-policy": "/en/legal/cookie-policy/",
+    "/legal/data-processing-addendum": "/en/legal/data-processing-addendum/",
+    "/legal/imprint": "/en/legal/imprint/",
+    "/legal/privacy-policy": "/en/legal/privacy-policy/",
+    "/legal/subprocessors": "/en/legal/subprocessors/",
+    "/legal/terms": "/en/legal/terms/",
+    "/en/compare": "/en/articles/best-buy-me-a-coffee-alternatives/",
     "/en": "/",
   },
   markdown: { syntaxHighlight: false, processor: satteri({ hastPlugins: [localizeLinks] }) },
