@@ -11,6 +11,7 @@ const navLinks = copy.nav.links.map((link) => ({
   ...link,
   path: localizedPath(link.path, locale),
 }));
+const homePath = localizedPath("/", locale);
 const dashboardPath = localizedPath("/dashboard/", locale);
 
 // Active for an exact match, and for anything under that link's own path, so
@@ -26,7 +27,7 @@ const isActive = (path: string) =>
   class="sticky top-0 z-40 bg-transparent transition-colors duration-200 data-[scrolled=true]:bg-white data-[scrolled=true]:shadow-[0_1px_0_rgba(23,26,24,0.08)] data-[menu-open=true]:bg-white data-[menu-open=true]:shadow-[0_1px_0_rgba(23,26,24,0.08)]">
   <Container
     class="flex items-center justify-between gap-x-6 py-[18px] max-[1000px]:px-6 max-[1000px]:py-4 max-[560px]:px-5 max-[560px]:py-3.5">
-    <a href="/" aria-label="QuietJar" class="flex items-center gap-0.5">
+    <a href={homePath} aria-label="QuietJar" class="flex items-center gap-0.5">
       <Logo class="hidden h-11 w-auto min-[1000px]:block" />
       <Logo class="block h-9 w-auto min-[1000px]:hidden" iconOnly />
     </a>
@@ -98,7 +99,7 @@ const isActive = (path: string) =>
       ))}
       <button type="button" id="qj-menu-login"
         class="cursor-pointer py-4 text-left text-[16px] font-medium text-qj-ink transition hover:text-qj-accent">{copy.nav.login}</button>
-      <a id="qj-menu-dashboard" href="/dashboard/"
+      <a id="qj-menu-dashboard" href={dashboardPath}
         class="hidden py-4 text-[16px] font-medium text-qj-ink transition hover:text-qj-accent">{copy.nav.dashboard}</a>
     </nav>
   </div>

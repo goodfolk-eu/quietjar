@@ -4,6 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import robotsTxt from "astro-robots-txt";
+import { internalLinks } from "./src/integrations/internal-links.ts";
 import { llmMarkdown } from "./src/integrations/llm-markdown.ts";
 import { sitemapIndexLastmod } from "./src/integrations/sitemap-index-lastmod.js";
 import {
@@ -122,6 +123,7 @@ const integrations = [
       !page.includes("/dashboard") && !page.includes("/api/") && !page.includes("/hosted/"),
   }),
   sitemapIndexLastmod({ chunkLastmods: buildChunkLastmods(lastmodMap) }),
+  internalLinks(),
   robotsTxt({
     // No `host: true` — the `Host:` directive is non-standard (Yandex-only,
     // deprecated there since 2018) and Google Search Console flags it as an
@@ -165,6 +167,7 @@ export default defineConfig({
   site,
   integrations,
   redirects: {
+    "/dashboard": "/en/dashboard/",
     "/legal": "/en/legal/privacy-policy",
     "/legal/cookie-policy": "/en/legal/cookie-policy/",
     "/legal/data-processing-addendum": "/en/legal/data-processing-addendum/",
