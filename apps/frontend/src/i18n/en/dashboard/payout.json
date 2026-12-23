@@ -93,7 +93,7 @@
         "action": "Add bank account"
       }
     },
-    "bannerReturn": "Thanks. We are checking your setup.",
+    "bannerReturn": "Thanks. We are checking your setup. This can take a few minutes.",
     "errorGeneric": "Something went wrong. Please try again.",
     "errorNotConfigured": "Payments are not set up yet. Please try again later.",
     "errorLocalMethodsUnavailable": "Local payment methods are not available for accounts in your country.",
