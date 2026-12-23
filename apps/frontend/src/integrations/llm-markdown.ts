@@ -90,6 +90,7 @@ function elementToMd(el: HTMLElement): string {
   const tag = el.tagName?.toLowerCase();
   if (!tag) return "";
   if (EXCLUDED_TAGS.has(tag)) return "";
+  if (tag === "span" && el.getAttribute("aria-hidden") === "true") return "";
   const kids = () => childrenToMd(el);
 
   switch (tag) {
@@ -99,6 +100,10 @@ function elementToMd(el: HTMLElement): string {
       return `\n## ${kids().trim()}\n`;
     case "h3":
       return `\n### ${kids().trim()}\n`;
+    case "summary":
+      return `\n### ${kids().trim()}\n`;
+    case "details":
+      return `\n${kids().trim()}\n`;
     case "h4":
       return `\n#### ${kids().trim()}\n`;
     case "h5":

@@ -38,6 +38,10 @@
         "path": "/pricing/"
       },
       {
+        "title": "Payouts",
+        "path": "/payouts/"
+      },
+      {
         "title": "Features",
         "path": "/features/"
       },
@@ -48,6 +52,10 @@
       {
         "title": "Articles",
         "path": "/articles/"
+      },
+      {
+        "title": "About",
+        "path": "/about/"
       }
     ],
     "compareHeading": "Compare",

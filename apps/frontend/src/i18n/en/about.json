@@ -1,0 +1,83 @@
+{
+  "aboutPage": {
+    "meta": {
+      "title": "About QuietJar - Who runs it and how it is funded",
+      "description": "QuietJar is a product of Goodfolk, a non-profit foundation in Amsterdam. It is open source, has no platform fee, and runs on optional contributions."
+    },
+    "eyebrow": "About",
+    "title": "Who is behind QuietJar?",
+    "intro": "QuietJar is a support button for your own site that goes quiet once your goal is met. It is a product of Goodfolk, a non-profit foundation in Amsterdam, and it runs on optional contributions from the people who use it.",
+    "sections": [
+      {
+        "name": "Who runs QuietJar?",
+        "paragraphs": [
+          "The Goodfolk foundation. Its board is Marcel Panse and Sander Nagtegaal.",
+          "The foundation is still being established. Until that is done, two companies operate QuietJar on its behalf. The imprint names them, and the foundation's registration number will appear there too."
+        ],
+        "links": [
+          { "label": "Read the imprint", "href": "/legal/imprint/" },
+          { "label": "Visit goodfolk.eu", "href": "https://goodfolk.eu/" }
+        ]
+      },
+      {
+        "name": "Is QuietJar new?",
+        "paragraphs": [
+          "Yes. We registered quietjar.com in August 2026, so we do not have a long track record to point at.",
+          "What you can check today is who runs it, where the money goes, and the code itself. This page links to all three."
+        ]
+      },
+      {
+        "name": "Why does QuietJar exist?",
+        "paragraphs": [
+          "A support button that is always there turns into wallpaper. Visitors learn to scroll past an ask that does not end.",
+          "With QuietJar, you set a goal for a real cost, like this month's hosting. Your supporters cover it, and the button goes quiet until you need it again. QuietJar lets the sites people love ask for support only when they need it."
+        ],
+        "links": [{ "label": "See how goals work", "href": "/features/" }]
+      },
+      {
+        "name": "Does it work?",
+        "paragraphs": [
+          "It did for TCG Pocket Collection Tracker. The site set a €50 goal for its September 2026 hosting and raised €97 in 12 hours. Then the button went quiet until October. The site's Buy Me a Coffee button averaged €30 a month.",
+          "It is one site, and it is close to home: Marcel Panse, from our board, publishes its source code. Read it as an example, not as an average."
+        ],
+        "links": [
+          { "label": "Visit TCG Pocket Collection Tracker", "href": "https://tcgpocketcollectiontracker.com/" }
+        ]
+      },
+      {
+        "name": "How is QuietJar funded?",
+        "paragraphs": [
+          "By optional contributions from site owners. You choose what share of each payment goes to QuietJar, from 0% to 100%. New accounts start at 2%, and 0% is a normal choice.",
+          "There is no platform fee and no monthly fee. Goodfolk has no investors."
+        ],
+        "links": [{ "label": "How QuietJar is funded", "href": "/pricing/#funded" }]
+      },
+      {
+        "name": "Is QuietJar open source?",
+        "paragraphs": [
+          "Yes. The button, the dashboard and the API are public under the AGPL-3.0 license. You can read every line that runs on your page, or run QuietJar yourself."
+        ],
+        "links": [
+          { "label": "Read the source on Codefloe", "href": "https://codefloe.com/Goodfolk.eu/quietjar" }
+        ]
+      },
+      {
+        "name": "Does QuietJar hold my supporters' money?",
+        "paragraphs": [
+          "No. Payments go straight into your own Stripe account, and Stripe pays them out to your bank."
+        ],
+        "links": [{ "label": "How payouts work", "href": "/payouts/" }]
+      },
+      {
+        "name": "How do I reach QuietJar?",
+        "paragraphs": [
+          "Email hello@quietjar.com for anything about QuietJar. For questions about personal data, use privacy@quietjar.com. Our postal address is in the imprint."
+        ],
+        "links": [
+          { "label": "Email hello@quietjar.com", "href": "mailto:hello@quietjar.com" },
+          { "label": "Read the imprint", "href": "/legal/imprint/" }
+        ]
+      }
+    ]
+  }
+}

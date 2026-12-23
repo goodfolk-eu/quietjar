@@ -61,7 +61,8 @@
     },
     "payouts": {
       "title": "Payouts",
-      "text": "Donations land in your own Stripe account and are paid out to your bank automatically, every business day by default. Prefer weekly, monthly or by hand? Change the schedule in your Stripe Dashboard. QuietJar charges nothing for payouts."
+      "text": "Donations land in your own Stripe account and are paid out to your bank automatically, every business day by default. Prefer weekly, monthly or by hand? Change the schedule in your Stripe Dashboard. QuietJar charges nothing for payouts.",
+      "link": "How payouts work"
     },
     "faq": {
       "title": "Questions",
@@ -170,6 +171,7 @@
     "funded": {
       "title": "How QuietJar is funded",
       "intro": "QuietJar is run by the Goodfolk foundation, a non-profit. Like the people who use it, it runs on contributions.",
+      "link": "Who is behind QuietJar",
       "items": [
         {
           "lead": "No platform fee",

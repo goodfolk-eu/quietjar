@@ -1,0 +1,112 @@
+---
+import Container from "@/components/container.astro";
+import Faq from "@/components/faq.astro";
+import { dictionary } from "@/i18n/t";
+import Layout from "@/layouts/Layout.astro";
+import { localizedPath } from "@/lib/links";
+
+interface Section {
+  name: string;
+  paragraphs: string[];
+  items?: { lead: string; text: string }[];
+  after?: string;
+  links?: { label: string; href: string }[];
+}
+
+interface Question {
+  "@type": string;
+  name: string;
+  acceptedAnswer: { "@type": string; text: string };
+  links?: { label: string; href: string }[];
+}
+
+interface Props {
+  page: {
+    meta: { title: string; description: string };
+    eyebrow: string;
+    title: string;
+    intro: string;
+    sections: Section[];
+    faq?: { title: string; items: Question[] };
+    cta?: string;
+  };
+  webPage?: Record<string, unknown>;
+}
+
+const { page, webPage } = Astro.props;
+const locale = Astro.currentLocale ?? "en";
+const copy = dictionary(locale);
+---
+
+<Layout title={page.meta.title} description={page.meta.description} webPage={webPage} faq={page.faq?.items}>
+  <Container class="py-16 max-[560px]:px-5 lg:py-24">
+    <div class="mx-auto max-w-[720px]">
+      <span class="text-[13.5px] font-medium text-qj-green">{page.eyebrow}</span>
+      <h1 class="mt-4 text-balance font-display text-[clamp(34px,8vw,44px)] font-bold leading-[1.05] tracking-[-0.028em] text-qj-ink">
+        {page.title}
+      </h1>
+      <p class="mt-5 max-w-[56ch] text-pretty text-[17px] leading-[1.62] text-qj-ink-2">{page.intro}</p>
+
+      <div class="mt-14 flex flex-col gap-10">
+        {
+          page.sections.map((section) => (
+            <section class="border-t border-qj-line pt-8">
+              <h2 class="font-display text-[24px] font-bold tracking-[-0.028em] text-qj-ink">{section.name}</h2>
+              {section.paragraphs.map((text) => (
+                <p class="mt-3 text-pretty text-[15.5px] leading-[1.65] text-qj-ink-2">{text}</p>
+              ))}
+              {section.items && (
+                <ul class="mt-4 flex flex-col gap-3 border-l-[3px] border-qj-green pl-5">
+                  {section.items.map((item) => (
+                    <li class="text-pretty text-[15.5px] leading-[1.65] text-qj-ink-2">
+                      <strong class="font-semibold text-qj-ink">{item.lead}.</strong> {item.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {section.after && (
+                <p class="mt-4 text-pretty text-[15.5px] leading-[1.65] text-qj-ink-2">{section.after}</p>
+              )}
+              {section.links && (
+                <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-semibold">
+                  {section.links.map((link) => (
+                    <li>
+                      <a href={localizedPath(link.href, locale)} class="text-qj-accent transition hover:text-qj-ink">
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      {
+        page.faq && (
+          <Faq
+            title={page.faq.title}
+            items={page.faq.items}
+            gridClass="mt-14 flex flex-col gap-6 border-t border-qj-line pt-10"
+            titleClass="font-display text-[28px] font-bold tracking-[-0.028em] text-qj-ink"
+          />
+        )
+      }
+
+      {
+        page.cta && (
+          <div class="mt-14 border-t border-qj-line pt-10">
+            <button
+              type="button"
+              data-auth-mode="signup"
+              data-dashboard-label={copy.nav.dashboard}
+              class="cursor-pointer rounded-sm bg-qj-green px-6 py-3.5 text-center text-[15px] font-semibold text-white transition hover:bg-qj-green-press">
+              {page.cta}
+            </button>
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</Layout>

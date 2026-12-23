@@ -1,3 +1,4 @@
+import enAbout from "./en/about.json";
 import enArticles from "./en/articles.json";
 import enCompare from "./en/compare.json";
 import enDashboardFeedback from "./en/dashboard/feedback.json";
@@ -13,6 +14,7 @@ import enFeatures from "./en/features.json";
 import enHome from "./en/home.json";
 import enHosted from "./en/hosted.json";
 import enLegal from "./en/legal.json";
+import enPayouts from "./en/payouts.json";
 import enPricing from "./en/pricing.json";
 import enShared from "./en/shared.json";
 
@@ -35,6 +37,8 @@ const dictionaries = {
     ...enCompare,
     ...enPricing,
     ...enArticles,
+    ...enAbout,
+    ...enPayouts,
   },
 } as const;
 

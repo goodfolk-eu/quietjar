@@ -1,0 +1,145 @@
+{
+  "payoutsPage": {
+    "meta": {
+      "title": "How QuietJar payouts work - From donation to your bank",
+      "description": "Donations go straight into your own Stripe account, and Stripe pays them out to your bank. See the schedule, what comes off, and how refunds and disputes work."
+    },
+    "eyebrow": "Payouts",
+    "title": "How do QuietJar payouts work?",
+    "intro": "Your supporters' money goes straight into your own Stripe account. Stripe pays it out to your bank automatically, every business day by default. QuietJar never holds it.",
+    "sections": [
+      {
+        "name": "Whose Stripe account holds the money?",
+        "paragraphs": [
+          "Yours. During setup, QuietJar opens a Stripe account for you with its own full Stripe Dashboard. Every payment is made directly to that account and stays in your Stripe balance until Stripe pays it out.",
+          "The only part that reaches QuietJar is the contribution you choose. Stripe splits it off for us."
+        ],
+        "links": [
+          { "label": "Stripe on direct charges", "href": "https://docs.stripe.com/connect/charges#direct" }
+        ]
+      },
+      {
+        "name": "When do I get my first payout?",
+        "paragraphs": [
+          "Usually 7 to 14 days after your first payment. Stripe sets the exact date based on your country, your industry and its risk checks."
+        ],
+        "links": [{ "label": "Stripe on payouts", "href": "https://docs.stripe.com/payouts" }]
+      },
+      {
+        "name": "How long do later payouts take?",
+        "paragraphs": [
+          "Each payment settles first, then goes out with your next payout. In most European countries, settling takes 7 calendar days for a new account and 3 business days once Stripe moves you to its default timing. In the United States it takes 2 business days.",
+          "Your bank can need some extra time to show the money. These times come from Stripe's documentation, checked in December 2026."
+        ],
+        "links": [
+          { "label": "Settlement times per country", "href": "https://docs.stripe.com/payouts#payout-speed" }
+        ]
+      },
+      {
+        "name": "Can I change the payout schedule?",
+        "paragraphs": [
+          "Yes, in your Stripe Dashboard. Pick daily, weekly or monthly payouts, or send each one by hand. Accounts in Brazil and India are the exception: Stripe always pays those out daily.",
+          "The schedule only decides when payouts leave. It does not make a payment settle faster."
+        ],
+        "links": [
+          { "label": "Stripe on payout schedules", "href": "https://docs.stripe.com/payouts#payout-schedule" }
+        ]
+      },
+      {
+        "name": "What comes off each payment?",
+        "paragraphs": [
+          "Two things: Stripe's processing cost, and the contribution you choose. QuietJar has no platform fee and charges nothing for payouts."
+        ],
+        "items": [
+          {
+            "lead": "Stripe's processing cost",
+            "text": "Stripe charges it at its own rate, which depends on how your supporter pays."
+          },
+          {
+            "lead": "Your contribution to QuietJar",
+            "text": "You set it from 0% to 100%, and new accounts start at 2%. On a €10 payment, 2% is €0.20. At 0%, nothing goes to us."
+          }
+        ],
+        "after": "Your QuietJar dashboard shows both amounts for every payment, next to what you receive.",
+        "links": [{ "label": "See pricing", "href": "/pricing/" }]
+      },
+      {
+        "name": "How do refunds work?",
+        "paragraphs": [
+          "You refund a supporter from your Stripe Dashboard, in full or in part. The money comes out of your Stripe balance and goes back to the payment method they used.",
+          "Stripe keeps the processing cost of the original payment. Your contribution to QuietJar does not come back automatically either."
+        ],
+        "links": [{ "label": "Stripe on refunds", "href": "https://docs.stripe.com/refunds" }]
+      },
+      {
+        "name": "What happens if a supporter disputes a payment?",
+        "paragraphs": [
+          "When a supporter disputes a card payment with their bank, Stripe takes the amount from your balance, plus a dispute fee if one applies. You accept the dispute or, in most cases, send evidence from your Stripe Dashboard. The supporter's card issuer decides, not Stripe or QuietJar.",
+          "A refund or dispute can push your balance below zero. You repay that shortfall, and Stripe may collect it from your bank account."
+        ],
+        "links": [
+          { "label": "Stripe on disputes", "href": "https://docs.stripe.com/disputes/how-disputes-work" },
+          { "label": "Read our terms", "href": "/legal/terms/" }
+        ]
+      }
+    ],
+    "faq": {
+      "title": "Questions",
+      "items": [
+        {
+          "@type": "Question",
+          "name": "Does QuietJar ever hold my donations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Donations go directly into your own Stripe account. QuietJar only receives the contribution you choose, and that can be 0%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a minimum payout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from QuietJar. Stripe has a small minimum per country, €1 in the Netherlands for example. Anything below it stays in your balance until more comes in."
+          },
+          "links": [
+            {
+              "label": "Stripe's minimum payout amounts",
+              "href": "https://docs.stripe.com/payouts#minimum-payout-amounts"
+            }
+          ]
+        },
+        {
+          "@type": "Question",
+          "name": "Do my supporters pay extra?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They pay the amount they picked. Stripe's processing cost and your contribution come out of that amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do monthly payments follow the same rules?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each monthly payment goes into your own Stripe account and out with your payouts. It uses the contribution you have set when that payment is made."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to my Stripe account if I stop using QuietJar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It stays yours. Once disconnected from QuietJar, it keeps working as a normal Stripe account."
+          },
+          "links": [
+            {
+              "label": "Stripe on removing an account from a platform",
+              "href": "https://docs.stripe.com/connect/platform-controls-for-stripe-dashboard-accounts"
+            }
+          ]
+        }
+      ]
+    },
+    "cta": "Add it to your site"
+  }
+}
