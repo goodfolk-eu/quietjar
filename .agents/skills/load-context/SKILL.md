@@ -20,7 +20,7 @@ Open source project developers and non-technical website owners who monetise an 
 ## What makes it different
 
 - **Goals that end.** This is the main wedge. A goal is monthly or one-off and has a progress bar. When supporters meet the goal, the button hides by default and comes back when the next period starts. Visitors see the ask when it is real, so they do not learn to ignore it. Competitors have goal bars, but their button stays up after supporters meet the goal.
-- **Checkout that belongs on your site.** Two taps with Apple Pay, Google Pay, cards, iDEAL and Bancontact, and a checkout that does not shift or stall. Ko-fi and Buy Me a Coffee also take payment on the page, so do not claim they redirect. The difference is quality: wallets, local methods, speed and design matching.
+- **Checkout that belongs on your site.** Two taps with Apple Pay, Google Pay, cards, iDEAL and Bancontact, and a checkout that does not shift or stall. Ko-fi and Buy Me a Coffee also take payment on the page, so do not claim they redirect. The difference is quality: speed, design matching and, against Ko-fi's widget, wallets and local methods. Keep the hosted page and the widget apart when you write about payment methods, see `references/competitors.md`.
 - **Polite by design.** Once someone has donated, the widget suppresses repeat prompts for a while (in the visitor's browser via localStorage; Safari clears it after 7 days without a site visit). It thanks supporters instead of nagging them. Together with goals that end, this is one story: quiet when funded, quiet after giving.
 - **Open source.** The widget, dashboard and API are public under the AGPL-3.0 at https://codefloe.com/Goodfolk.eu/quietjar. It proves trust and craft, and it works best with maintainers. It supports the main message and does not lead.
 - **Engineered like a real payments SDK.** Fast, part of the site rather than a clunky bolt-on. This craft is the hardest thing for incumbents to copy.
@@ -33,7 +33,7 @@ Payouts are automatic. Creators get their own full Stripe Dashboard account, and
 
 ## Positioning vs. incumbents
 
-Buy Me a Coffee and Ko-fi are hosted profile pages with an on-page widget attached. Their widgets take payment on the page, but iDEAL is missing on Buy Me a Coffee and needs a connected Stripe account on Ko-fi, and the button asks all the time. Both have goals, but a goal there is only a bar on the profile and does not decide when the button shows up. Fundraise Up and Givebutter build strong donation widgets, and they only serve US nonprofits. This product joins those two halves: **excellent embed engineering, available to anyone who owns a site.**
+Buy Me a Coffee and Ko-fi are hosted profile pages with an on-page widget attached. Their widgets take payment on the page, but Ko-fi's widget takes fewer methods than its hosted page (no wallets, no iDEAL seen), and the button asks all the time. Buy Me a Coffee does show iDEAL for creators who charge in euros. Both have goals, but a goal there is only a bar on the profile and does not decide when the button shows up. Fundraise Up and Givebutter build strong donation widgets, and they only serve US nonprofits. This product joins those two halves: **excellent embed engineering, available to anyone who owns a site.**
 
 ## EU dimension (secondary message)
 

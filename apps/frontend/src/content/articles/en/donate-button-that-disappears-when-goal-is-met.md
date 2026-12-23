@@ -92,7 +92,7 @@ Goal bars are everywhere. Very few of them change what the button does when the 
 | Ko-fi | No, only on your Ko-fi page | No | No, you start each new goal by hand | Yes, as a button or donation panel |
 | Buy Me a Coffee | No, only on your Buy Me a Coffee page | No | Not that we found | Yes, as a button or floating widget |
 
-Ko-fi and Buy Me a Coffee both have goals, but the goal lives on your profile page with them. The button or panel you embed on your own site does not show it, and keeps asking whether the goal is met or not.
+Ko-fi and Buy Me a Coffee both have goals, but the goal lives on your profile page with them. The button or panel you embed on your own site does not show it, and keeps asking whether the goal is met or not. For what else is out there, see the best [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/).
 
 They both do a lot well, though. They have large communities, memberships and shops, and both take payments right on your page. If you need those features, they are a good choice.
 

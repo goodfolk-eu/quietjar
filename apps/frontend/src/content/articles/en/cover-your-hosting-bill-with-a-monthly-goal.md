@@ -121,7 +121,7 @@ Plan for that first wait: pay the first bills yourself, and let donations refill
 
 For a hosting bill, often yes. Many people do not want to sign up for an ongoing payment, even a small one. A monthly goal lets them give once, when they see the ask, while the goal itself comes back every month like the bill does.
 
-Memberships make sense when you offer something in return, like extra posts or early access. Ko-fi and Buy Me a Coffee both do memberships well. For "please help pay the server", a one-time gift toward a monthly goal is a simpler ask. Read [why a donate button that disappears at the goal works](/articles/donate-button-that-disappears-when-goal-is-met/) for more on that.
+Memberships make sense when you offer something in return, like extra posts or early access. Ko-fi and Buy Me a Coffee both do memberships well. For "please help pay the server", a one-time gift toward a monthly goal is a simpler ask. If you are still choosing a tool, we compared the [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/). Read [why a donate button that disappears at the goal works](/articles/donate-button-that-disappears-when-goal-is-met/) for more on that.
 
 ## The short version
 

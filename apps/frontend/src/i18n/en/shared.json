@@ -65,8 +65,12 @@
         "path": "/compare/ko-fi/"
       },
       {
-        "title": "Buy Me a Coffee alternative",
+        "title": "QuietJar vs Buy Me a Coffee",
         "path": "/compare/buymeacoffee/"
+      },
+      {
+        "title": "Buy Me a Coffee alternatives",
+        "path": "/articles/best-buy-me-a-coffee-alternatives/"
       }
     ],
     "copyright": "Copyright © {year} QuietJar · A quiet way to accept support.",

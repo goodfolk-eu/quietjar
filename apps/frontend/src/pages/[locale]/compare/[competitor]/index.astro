@@ -3,6 +3,7 @@ import Container from "@/components/container.astro";
 import { locales } from "@/i18n/config";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
+import { localizedPath } from "@/lib/links";
 
 // This route has two dynamic segments (locale and competitor), so it writes
 // its own getStaticPaths rather than reusing the shared one-param helper.
@@ -82,6 +83,12 @@ const page = compare[competitor];
     </div>
 
     <div class="mx-auto mt-14 max-w-[720px] border-t border-qj-line pt-10">
+      <p class="mb-8 text-pretty text-[15.5px] leading-[1.65] text-qj-ink-2">
+        {page.related.text}{" "}
+        <a
+          href={localizedPath(page.related.href, Astro.currentLocale)}
+          class="font-semibold text-qj-accent transition hover:text-qj-ink">{page.related.label}</a>
+      </p>
       <button
         type="button"
         data-auth-mode="signup"

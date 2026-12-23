@@ -116,7 +116,7 @@ Pick the one that fits who you are. The lowest fee on paper matters less.
 
 - **You have a Stripe account already and only need a link:** try Payment Links, and describe the payments as tips for your content.
 - **You are a registered charity:** Stripe's FAQ says "most registered charities may use Stripe to fundraise". Check the country notes on the restricted list first.
-- **You want memberships or a shop:** Ko-fi or Buy Me a Coffee. See how they compare on our [Ko-fi](/compare/ko-fi/) and [Buy Me a Coffee](/compare/buymeacoffee/) pages.
+- **You want memberships or a shop:** Ko-fi or Buy Me a Coffee. See [how those two compare](/articles/ko-fi-vs-buy-me-a-coffee/), or the full list of [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/).
 - **You want a polite button on your own site for a real cost:** QuietJar. Read how to [cover your hosting bill with a monthly goal](/articles/cover-your-hosting-bill-with-a-monthly-goal/).
 
 If your case is unclear, ask Stripe support before you launch rather than after the first payment. Stripe's answer for your account is the one that counts.

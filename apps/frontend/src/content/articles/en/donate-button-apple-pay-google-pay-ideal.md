@@ -2,12 +2,12 @@
 title: Donate buttons with Apple Pay, Google Pay and iDEAL
 description: Donorbox, Ko-fi, PayRequest, Stripe Payment Links and QuietJar support all three. Here is how wallets and iDEAL work, and what to check first.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-14
+updatedDate: 2026-12-23
 pillar: audience
 draft: false
 faq:
   - question: Which donation button supports Apple Pay, Google Pay and iDEAL?
-    answer: In November 2026, QuietJar, Donorbox, PayRequest, Ko-fi (with a connected Stripe account) and Stripe Payment Links all listed the three methods. Givebutter and Buy Me a Coffee list Apple Pay and Google Pay, but we found no iDEAL on either.
+    answer: In November 2026, QuietJar, Donorbox, PayRequest, Ko-fi (on its hosted page, with a connected Stripe account) and Stripe Payment Links all listed the three methods. Buy Me a Coffee lists Apple Pay and Google Pay, and we saw iDEAL there in December 2026 for creators who charge in euros. We found no iDEAL on Givebutter.
   - question: Why don't my visitors see the Apple Pay button?
     answer: Apple Pay only appears on a supported Apple device with a card in Apple Wallet. Google Pay needs a supported browser or Android device with a saved card. On other devices, visitors see cards and the other methods instead.
   - question: What is iDEAL?
@@ -18,7 +18,7 @@ faq:
     answer: Often yes, because iDEAL is about where the supporter banks, not where you live. Stripe lists 40 countries whose accounts can accept iDEAL. With QuietJar, local methods are not available for accounts in every country, and need a short request and review.
 ---
 
-Five tools offered all three when we checked their sites in November 2026: QuietJar, Donorbox, PayRequest, Ko-fi (once you connect Stripe) and Stripe Payment Links. Where they really differ is where the payment happens, who may sign up, and how much setup each one needs.
+Five tools offered all three when we checked their sites in November 2026: QuietJar, Donorbox, PayRequest, Ko-fi (on its hosted page, once you connect Stripe) and Stripe Payment Links. In December 2026 we saw iDEAL on Buy Me a Coffee too. Where they really differ is where the payment happens, who may sign up, and how much setup each one needs.
 
 ## Why do Apple Pay, Google Pay and iDEAL matter for a donate button?
 
@@ -56,15 +56,15 @@ You do not need to live in the Netherlands to accept iDEAL. Stripe accounts in 4
 
 ## Which donation tools support all three?
 
-Here is what we found on each tool's own site in November 2026. We checked what each tool lists. We did not test which methods appear inside every embedded widget on a real site.
+Here is what we found on each tool's own site in November 2026. We checked what each tool lists. We did not test which methods appear inside every embedded widget on a real site. For Ko-fi and Buy Me a Coffee, we opened the widget and the hosted page on 23 December 2026, from the Netherlands.
 
 | | Apple Pay | Google Pay | iDEAL | Where people pay | Who can use it |
 | --- | --- | --- | --- | --- | --- |
 | QuietJar | Yes | Yes | Yes, after a short request and review | On your page, or your hosted page | Anyone, but local methods are not available in every country |
 | Donorbox | Yes | Yes | Yes, for Dutch donors on euro forms | Embedded form, pop-up or hosted page | Nonprofits and individuals |
 | PayRequest | Listed | Listed | Listed | Not clear from its pages | Free plan or paid plans |
-| Ko-fi | Yes, with Stripe connected | Yes, with Stripe connected | Listed, with Stripe connected | Ko-fi page, button or tip panel | Anyone |
-| Buy Me a Coffee | Yes | Yes | Not that we found | Buy Me a Coffee page or widget | Creators in 44 countries |
+| Ko-fi | Yes, but not in the widget | Yes, but not in the widget | Listed for the hosted page | Ko-fi page, button or tip panel | Anyone |
+| Buy Me a Coffee | Listed | Listed | Yes, seen for creators who charge in euros | Buy Me a Coffee page or widget | Creators in 44 countries |
 | Givebutter | Yes | Yes | Not that we found | Campaign page or widget | Organizations with a US bank account |
 | Stripe Payment Links | Yes | Yes | Yes, turn it on in the Dashboard | Stripe-hosted page | Anyone with a Stripe account |
 
@@ -86,9 +86,11 @@ We could not tell from its pages where the donation checkout opens, on your site
 
 Ko-fi has a huge creator community and no monthly subscription. Once you connect a Stripe account, its help center lists Apple Pay, Google Pay and iDEAL for supporters, among many others. Apple Pay on Ko-fi works for one-time tips, not for monthly tips or memberships. Which methods a supporter sees depends on their location, currency, browser and device.
 
+The website widget is more limited. Ko-fi's help center says Apple Pay and Google Pay are "not currently possible" [in the widget](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget). We opened the widget forms of three creators who charge in euros, and they offered cards, plus PayPal for two of them. On their hosted pages all three had Bancontact, and one had iDEAL.
+
 ### Buy Me a Coffee
 
-Buy Me a Coffee has the friendliest brand in the space. Its FAQ says supporters can pay with "all major credit and debit cards, Apple Pay, Google Pay, Cash App and other global payment methods". We did not find iDEAL mentioned on its site.
+Buy Me a Coffee has the friendliest brand in the space. Its FAQ says supporters can pay with "all major credit and debit cards, Apple Pay, Google Pay, Cash App and other global payment methods". The FAQ does not mention iDEAL, but it is there: we saw it on the hosted pages of three creators who charge in euros, and inside the website widget of one of them. A page in US dollars did not show it, and iDEAL works in euros only.
 
 ### Givebutter
 
@@ -127,7 +129,7 @@ It depends on who you are and who your visitors are.
 
 - **A charity or cause with EU donors:** Donorbox gives you full donation forms with iDEAL.
 - **A US organization:** Givebutter has wallets on by default, but no iDEAL.
-- **A creator who wants a community, memberships or a shop:** Ko-fi or Buy Me a Coffee. Compare them with QuietJar on our [Ko-fi](/compare/ko-fi/) and [Buy Me a Coffee](/compare/buymeacoffee/) pages.
+- **A creator who wants a community, memberships or a shop:** Ko-fi or Buy Me a Coffee. Compare them with QuietJar on our [Ko-fi](/compare/ko-fi/) and [Buy Me a Coffee](/compare/buymeacoffee/) pages, or read about other [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/).
 - **A developer who is fine with a Stripe-hosted page:** Stripe Payment Links, if your use fits Stripe's rules.
 - **A site owner who wants wallets and iDEAL on the page, tied to a real cost:** QuietJar. Set a goal for this month's hosting, and the button [disappears once the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/).
 

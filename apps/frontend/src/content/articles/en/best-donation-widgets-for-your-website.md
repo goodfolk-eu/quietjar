@@ -40,13 +40,13 @@ Seven things decide whether a widget works for a small site:
 
 ## The comparison
 
-Checked in November 2026 on each tool's own site. Fees change often, so check again before you decide.
+Checked in November 2026 on each tool's own site. We checked the payment methods of Ko-fi and Buy Me a Coffee again on 23 December 2026. Fees change often, so check again before you decide.
 
 | | Who can sign up | Apple Pay and Google Pay | Local EU methods | Platform fee | Processing fees |
 | --- | --- | --- | --- | --- | --- |
 | QuietJar | Individuals and projects with a website | Yes | iDEAL, Bancontact, EPS, BLIK and more, where available | None, optional contribution you choose (2% default) | On top, at Stripe's rate |
-| Ko-fi | Anyone | Yes, with Stripe connected | Bancontact, Przelewy24 and other bank methods, with Stripe | 0% on one-off tips with Standard mode off, otherwise 5% | On top, around 3% + $0.30 |
-| Buy Me a Coffee | Creators in 44 countries | Yes | Not that we found | 5% | On top, 2.9% + $0.30 via Stripe |
+| Ko-fi | Anyone | On the hosted page, not in the widget | On the hosted page, with Stripe. Not seen in the widget | 0% on one-off tips with Standard mode off, otherwise 5% | On top, around 3% + $0.30 |
+| Buy Me a Coffee | Creators in 44 countries | Listed in its FAQ | iDEAL, for creators who charge in euros | 5% | On top, 2.9% + $0.30 via Stripe |
 | Donorbox | Nonprofits, companies and individuals | Yes | SEPA, iDEAL | 2.95% on the free plan | On top |
 | Jotform | Anyone | Yes, through Stripe Checkout | iDEAL and others, through Stripe Checkout | None, but plans limit payments per month | On top |
 | Givebutter | Organizations only | Yes | Not that we found | 0% with donor tips on, 3% with tips off | 2.9% + 30¢ with tips off |
@@ -61,7 +61,7 @@ Sources: [Ko-fi fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does
 
 Ko-fi is the cheapest option on paper. One-off tips carry no Ko-fi fee if you switch off its Standard mode, and the money goes straight into your own Stripe or PayPal account. New creators start with Standard mode on, which charges 5% on tips in exchange for extra features, so check your settings.
 
-Its website widget comes as a floating button or a tip panel, and supporters pay without leaving your site or creating an account. With Stripe connected, Ko-fi shows Apple Pay, Google Pay and local bank methods in several European countries. It also has memberships, a shop and commissions.
+Its website widget comes as a floating button or a tip panel, and supporters pay without leaving your site or creating an account. The widget takes fewer payment methods than the hosted page. With Stripe connected, the page can show Apple Pay, Google Pay and local bank methods. Wallets do not work in the widget yet, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), and the widget forms we opened showed only cards and PayPal. Ko-fi also has memberships, a shop and commissions.
 
 **Best for:** creators who want a hosted page, a shop or memberships next to their tips, and who want the lowest platform fee.
 
@@ -75,7 +75,7 @@ It charges 5% per transaction with no monthly fee. Stripe processing comes on to
 
 **Best for:** creators who like the coffee metaphor and want memberships or a shop on the same account.
 
-We did not find iDEAL or Bancontact. And the coffee cup is part of the deal. Does it fit the rest of your site?
+On a site whose creator charges in euros, the widget also showed iDEAL. We did not see Bancontact. And the coffee cup is part of the deal. Does it fit the rest of your site?
 
 ### Donorbox
 

@@ -22,7 +22,7 @@ Everything unresolved, in one place. Check this before writing anything with a n
 
 ## Facts to verify before publishing
 
-- Whether Buy Me a Coffee's floating widget now supports Apple Pay
+- Whether Buy Me a Coffee's floating widget supports Apple Pay and Google Pay, and in which cases its iDEAL is limited
 - Whether Ko-fi or Buy Me a Coffee can hide their button when a goal is met, or reset goals monthly
 - Fundraise Up and Donorbox EU payment method coverage
 - Polar roadmap for donations or pay-what-you-want

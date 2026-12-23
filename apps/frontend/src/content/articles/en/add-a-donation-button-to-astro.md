@@ -184,7 +184,7 @@ It depends on what you want the button to do. Here is how the common options com
 
 A plain link is the simplest choice. It needs no JavaScript at all, and [Stripe Payment Links](https://docs.stripe.com/payment-links) handle the checkout on a Stripe-hosted page. Supporters do leave your site to pay, though.
 
-Ko-fi and Buy Me a Coffee both have widgets that take payment on your page, and [Buy Me a Coffee says](https://help.buymeacoffee.com/en/articles/10206530-creative-ways-to-share-your-buy-me-a-coffee-page) its widget lets supporters "donate without leaving your site". They also have large communities, memberships and shops. If you need those, they are a good pick. But does your visitor ever see how close you are to covering this month's costs?
+Ko-fi and Buy Me a Coffee both have widgets that take payment on your page, and [Buy Me a Coffee says](https://help.buymeacoffee.com/en/articles/10206530-creative-ways-to-share-your-buy-me-a-coffee-page) its widget lets supporters "donate without leaving your site". They also have large communities, memberships and shops. If you need those, they are a good pick, and we compared more [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/) too. But does your visitor ever see how close you are to covering this month's costs?
 
 QuietJar fits best when you have a real cost to cover and want the ask to end when it is covered. For a wider look, see [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/).
 

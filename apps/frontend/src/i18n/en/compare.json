@@ -25,7 +25,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Supporters pay in two taps, without leaving the page. Ko-fi offers these methods too, after you connect your own Stripe account. It also takes PayPal, and QuietJar does not."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Supporters pay in two taps, without leaving the page. On Ko-fi it depends on where people pay. With Stripe connected, its hosted page can offer wallets, iDEAL and Bancontact. Its website widget cannot take Apple Pay or Google Pay yet, says its help center, and the widget forms we opened on 23 December 2026 offered cards and, for most creators, PayPal. QuietJar does not take PayPal."
         }
       ],
       "table": {
@@ -48,23 +48,28 @@
             "None, Gold plan optional ($12)",
             "No",
             "No",
-            "Yes, with Stripe connected",
-            "Yes, with Stripe connected",
+            "On its hosted page, not in the widget",
+            "On its hosted page, not seen in the widget",
             "No",
             "Anyone",
             "No"
           ]
         ]
       },
+      "related": {
+        "text": "Choosing between the two big tip pages instead? We put their fees and features next to each other.",
+        "label": "Ko-fi vs Buy Me a Coffee",
+        "href": "/articles/ko-fi-vs-buy-me-a-coffee/"
+      },
       "cta": "Add it to your site"
     },
     "buymeacoffee": {
       "meta": {
-        "title": "QuietJar vs Buy Me a Coffee - the Buy Me a Coffee alternative with goals that end",
-        "description": "A Buy Me a Coffee alternative that asks for a real cost, then hides once your supporters cover it. No platform fee, and Google Pay, Apple Pay, and iDEAL built in, right on your site."
+        "title": "QuietJar vs Buy Me a Coffee: fees, goals and checkout compared",
+        "description": "QuietJar vs Buy Me a Coffee, side by side: what you keep from a tip, how goals work, and which payment methods supporters get on your own site."
       },
       "eyebrow": "Compare",
-      "title": "The Buy Me a Coffee alternative with goals that end.",
+      "title": "QuietJar vs Buy Me a Coffee.",
       "intro": "Buy Me a Coffee has the friendliest brand in the space, a huge installed base on blogs and READMEs, and a widget that takes payment on your site. The question is what that widget does all month. It asks every visitor, every day, with a coffee cup that may not fit the rest of your site. QuietJar asks while there is a real cost to cover, then goes quiet.",
       "sections": [
         {
@@ -83,7 +88,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee lists Apple Pay and Google Pay too. We found no iDEAL or Bancontact on its pages."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee lists Apple Pay and Google Pay too. On 23 December 2026 we also saw iDEAL, both on its hosted pages and inside the website widget of a creator who charges in euros. We did not see Bancontact."
         }
       ],
       "table": {
@@ -106,13 +111,18 @@
             "None",
             "No",
             "No",
-            "Yes",
-            "Not that we found",
+            "Listed in its FAQ",
+            "iDEAL yes, in euros. Bancontact not seen",
             "No",
             "Anyone",
             "No"
           ]
         ]
+      },
+      "related": {
+        "text": "Not sure either one fits? We compared nine tools on fees, payment methods and who they suit.",
+        "label": "The best Buy Me a Coffee alternatives",
+        "href": "/articles/best-buy-me-a-coffee-alternatives/"
       },
       "cta": "Add it to your site"
     },

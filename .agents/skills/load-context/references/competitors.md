@@ -19,24 +19,44 @@ The threat is not a direct competitor. It is Ko-fi or Buy Me a Coffee tying thei
 
 - 5% platform fee on tips, memberships, and shop. No monthly plan. Processing on top: 2.9% + $0.30, +1% outside the US, +0.5% on subscriptions, 0.5% on payouts (help.buymeacoffee.com article 8105744)
 - A setting can pass the card fee on to supporters
-- Cards, Apple Pay, Google Pay and Cash App (buymeacoffee.com/faq)
+- Cards, Apple Pay, Google Pay and Cash App (buymeacoffee.com/faq). The FAQ does not say whether that covers the widget
+- iDEAL works for creators who charge in euros, although the help pages do not mention it. See "Hosted page versus website widget"
 - Creators connect their own Stripe account, in 44 countries plus 5 on an older setup. No PayPal found
 - Button links to the hosted page. The floating widget takes payment on the host site, in a Buy Me a Coffee panel (buymeacoffee.com and WordPress plugin docs, checked September 2026)
 - Goals since July 2024: a target and progress bar on the profile page. The button stays up whether the goal is met or not
 - Strength: friendly brand, strong casual conversion, huge installed base on blogs and READMEs
-- Gap: we found no iDEAL or Bancontact, and the button always asks. The coffee metaphor does not fit every site, although creators can change the word
+- Gap: the button always asks, and we have not seen Bancontact. The coffee metaphor does not fit every site, although creators can change the word
 
 ### Ko-fi
 
 - Two free modes. Ko-fi Standard is the default for every new creator and charges 5% on everything, one-off tips included. Ko-fi Free charges 0% on one-off tips and 5% on monthly tips, memberships, shop and commissions. Creators switch in Settings > Payment without a paid plan (help.ko-fi.com articles 360002506494 and 25143210488477)
 - "Contributor" is the old name for Standard. It now only exists as an optional 5% toggle for Gold creators
 - Ko-fi Gold is $12/month for new users, monthly only, and takes every service fee to 0% if the Contributor toggle is off. Existing subscribers keep their old price, which explains the $6 and $8 in older reviews (help.ko-fi.com article 360005506873)
-- With Stripe connected: cards, Apple Pay, Google Pay, Link, iDEAL, Bancontact, EPS, Przelewy24 (help.ko-fi.com article 24482435253661)
+- On the hosted page with Stripe connected: cards, Apple Pay, Google Pay, Link, iDEAL, Bancontact, EPS, Przelewy24 (help.ko-fi.com article 24482435253661). Wallets are for one-time payments only (article 360007522474)
+- In the website widget: cards and PayPal. Apple Pay and Google Pay are "not currently possible" there (article 360018381678). See "Hosted page versus website widget"
 - Ko-fi pays out instantly to the creator's own Stripe or PayPal
 - Buttons, floating button with an on-page tip panel, and a WordPress plugin (help.ko-fi.com, checked September 2026)
 - Goals: shown on the Ko-fi page and as a stream overlay for Twitch or YouTube. No goal bar for websites found in its help center. The creator starts a new goal by hand. The button stays up whether the goal is met or not
 - Strength: fee-free one-off tips on the free plan, once Standard is switched off. Ko-fi self-reports over 1 million creators
-- Gap: wallets and iDEAL need a connected Stripe account, English-only interface, a button that always asks
+- Gap: wallets and iDEAL need a connected Stripe account and are missing from the widget, English-only interface, a button that always asks
+
+### Hosted page versus website widget
+
+Checked on 23 December 2026 from the Netherlands, in a Chromium desktop browser. We stopped before paying. This browser cannot show Apple Pay and may not show Google Pay, so a missing wallet proves nothing.
+
+| Creator, currency | Hosted page | Website widget |
+|---|---|---|
+| Buy Me a Coffee, luxpdf, EUR | iDEAL, card, Link | iDEAL, card (on luxpdf.com) |
+| Buy Me a Coffee, saffronhaas and nickcardoso, EUR | iDEAL, card, Link | payment step not reached |
+| Buy Me a Coffee, landrop, USD | card, Cash App Pay, Link | card, Cash App Pay, Link (on landrop.app) |
+| Ko-fi, michalstefanak, EUR | card, iDEAL, Bancontact, Przelewy24, Link, PayPal | card, PayPal |
+| Ko-fi, fabkit, EUR | card, Bancontact, EPS, Link, PayPal | card, PayPal |
+| Ko-fi, pantaflex44, EUR | card, Bancontact, EPS, Link | card |
+| Ko-fi, shannonturner, USD | card, Cash App Pay, Link, PayPal | card, PayPal |
+
+- Ko-fi's floating button and tip panel load the same form: `ko-fi.com/<name>/?hidefeed=true&widget=true&embed=true`. We opened that form in its own tab for the payment step, not inside the frame on the creator's site
+- "Pay with Card" in the Ko-fi form opens card fields in place. No new tab
+- Marcel's experience is that iDEAL is limited in both widgets because they run in an iframe. That fits what we saw on Ko-fi. On Buy Me a Coffee, iDEAL did show inside the widget on luxpdf.com, but we did not complete a payment. Until someone finds the limit, use "limited in the widget" for Buy Me a Coffee in internal notes only
 
 ### Liberapay
 
@@ -124,8 +144,8 @@ Niche. Not relevant to the goals wedge.
 | | Platform fee | Monthly | On-page checkout | Wallets | EU local methods | Goals | Button hides when goal is met | Steps back after giving | Who can use it | Open source |
 |---|---|---|---|---|---|---|---|---|---|---|
 | QuietJar | 0%, optional contribution (2% default) | none | yes | yes | yes | yes, monthly or one-off | yes, by default | yes, in the browser | anyone | yes, AGPL-3.0 |
-| Buy Me a Coffee | 5% | none | yes, widget | yes | not found | yes, on profile | no | no | anyone | no |
-| Ko-fi | 5% tips by default, 0% on one-off tips with Standard off | Gold optional | yes, tip panel | yes, with Stripe | yes, with Stripe | yes, profile and stream overlay | no | no | anyone | no |
+| Buy Me a Coffee | 5% | none | yes, widget | listed, widget unconfirmed | iDEAL in euros | yes, on profile | no | no | anyone | no |
+| Ko-fi | 5% tips by default, 0% on one-off tips with Standard off | Gold optional | yes, tip panel | hosted page only, with Stripe | hosted page, not seen in the widget | yes, profile and stream overlay | no | no | anyone | no |
 | Liberapay | 0% | none | no | no | no | yes, on profile | no | n/a | anyone | yes |
 | Fundraise Up | 4% | none | yes | yes | partial | yes | no | no | nonprofits | no |
 | Givebutter | 0% (tips on) / 3% | none | partial | yes | no | yes | no | no | nonprofits | no |
@@ -150,7 +170,9 @@ Acknowledge the strength first, then ask the question that exposes the gap. Neve
 
 ## Verify before publishing
 
-- Whether Buy Me a Coffee's website widget shows Apple Pay. Its FAQ lists Apple Pay in general, not per surface
+- Whether Buy Me a Coffee's website widget shows Apple Pay and Google Pay. Its FAQ lists them in general, not per surface. Check in Safari with a card in Apple Wallet
+- Whether an iDEAL payment started in the Buy Me a Coffee widget completes, and whether Bancontact shows for Belgian supporters
+- Whether Ko-fi's widget still leaves out wallets. Its help page says they are looking into it
 - Whether Ko-fi or Buy Me a Coffee can hide their widget or button when a goal is met, or reset goals monthly. Not found in September 2026; recheck before every compare page change
 - Fundraise Up and Donorbox EU payment method coverage
 - Polar roadmap for donations or pay-what-you-want

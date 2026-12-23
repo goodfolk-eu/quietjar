@@ -1,139 +1,191 @@
 ---
-title: The best Buy Me a Coffee alternatives for your own website
-description: Ko-fi is the most common pick, and for good reason. Here is how Ko-fi, QuietJar, Liberapay, GitHub Sponsors, Patreon and Stripe compare on your own site.
+title: 9 best Buy Me a Coffee alternatives, with fees compared
+description: Ko-fi is the best Buy Me a Coffee alternative for most creators. Compare nine options on fees, payment methods and who each one suits.
 publishedDate: 2026-11-16
 updatedDate: 2026-12-23
 pillar: audience
 draft: false
 faq:
-  - question: What is the best alternative to Buy Me a Coffee?
-    answer: For most creators it is Ko-fi, because one-off tips can be free of platform fees and the money goes straight to your PayPal or Stripe account. If you want support to happen on your own website around a real cost, with a goal that ends, QuietJar is built for that.
-  - question: Does Ko-fi charge 0% or 5%?
-    answer: Both, depending on your settings. In Ko-fi Free mode, one-off tips have no service fee and everything else costs 5%. New creators start in Standard mode, which charges 5% on tips too. You can switch it off in Settings, Payment. Processing fees from PayPal or Stripe apply on top either way.
-  - question: Is Buy Me a Coffee's 5% fee including Stripe or on top?
-    answer: On top. Buy Me a Coffee's help center lists its 5% platform fee and then Stripe's processing of 2.9% + $0.30, a 0.5% payout fee, and 1% extra for transactions from outside the US.
-  - question: Which donation platform has no fees?
-    answer: GitHub Sponsors charges nothing on sponsorships from personal accounts, and Liberapay takes no platform cut, though processing fees still apply there. Ko-fi takes no service fee on one-off tips in its Free mode. No option is completely free once you count payment processing.
-  - question: Should I offer more than one way to support me?
-    answer: Usually one is better. Two support links side by side force people to choose. Pick the tool that matches what you ask for, and use a second one only for a different job, like GitHub Sponsors in your repo and a donation goal on your docs site.
+  - question: What is the closest alternative to Buy Me a Coffee?
+    answer: Ko-fi. It has the same mix of one-time tips, memberships, a shop and a button for your website. The main difference is the fee, because Ko-fi takes 0% of one-time tips once you switch off its Standard mode.
+  - question: Is there a free alternative to Buy Me a Coffee?
+    answer: Several have no monthly cost and no platform fee on donations, such as Ko-fi Free for one-time tips, Liberapay and QuietJar. You still pay for payment processing. GitHub Sponsors charges nothing at all on sponsorships from personal accounts.
+  - question: Which Buy Me a Coffee alternative has the lowest fees?
+    answer: GitHub Sponsors, if your supporters have GitHub accounts. For tips by card, Ko-fi Free, QuietJar at a 0% contribution and Stripe Payment Links cost the same, because you only pay your payment processor.
+  - question: Which alternative supports PayPal?
+    answer: Ko-fi and Liberapay both let supporters pay through PayPal. We found no PayPal option on Buy Me a Coffee's own pages, and QuietJar does not offer it either.
+  - question: Can I move my supporters from Buy Me a Coffee to another platform?
+    answer: You can export your supporter list from Buy Me a Coffee at any time. We found no documented way to move running memberships, so plan to ask members to sign up again on the new platform.
 ---
 
-Ko-fi is the best Buy Me a Coffee alternative for most creators. One-off tips can carry no platform fee, the money lands straight in your own PayPal or Stripe account, and its widget takes payment right on your page. If you own a website and want support to happen there, tied to a real cost, QuietJar is the option built for that.
+Ko-fi is the best Buy Me a Coffee alternative for most creators. It offers the same mix of tips, memberships and a shop, and it takes 0% of one-time tips once you switch off its Standard mode. Buy Me a Coffee takes 5% of everything.
 
-The rest depends on what you ask for. GitHub Sponsors suits maintainers, Patreon suits memberships, Liberapay suits recurring donations with no platform cut, and Stripe Payment Links suit people who want to build it themselves. Every fee below was checked on the platform's own site in November 2026.
+Other tools win when you need something specific. Patreon is stronger for memberships, Gumroad for digital products, and GitHub Sponsors for open source. For a real cost on your own website, there is QuietJar, which we make ourselves.
 
-## What are we comparing, exactly?
+## Buy Me a Coffee alternatives compared
 
-This list is for people who own a website: a blog, a docs site, a web app, a portfolio. That changes the question. A profile page you share on social media is one thing. A button that lives on your own site, in front of your own readers, is another.
+We checked every fee on the platform's own pricing or help page. Last checked: 23 December 2026.
 
-So for each option we looked at four things. What it costs, in its own currency. Whether supporters can pay without leaving your page. Which payment methods they get. And what the button does once you have what you need.
+| | Best for | Platform fee | Monthly cost | Processing |
+| --- | --- | --- | --- | --- |
+| Buy Me a Coffee | Simple tips with everything included | 5% | None | 2.9% + $0.30, +1% outside the US, 0.5% on payouts |
+| 1. Ko-fi | Most creators | 0% on one-time tips with Standard off, otherwise 5% | None, Gold is $12 | Your own Stripe or PayPal rate |
+| 2. Patreon | Memberships | 10% for new creators | None | 2.9% + $0.30, or 3.4% + €0.35 for euro payouts |
+| 3. QuietJar | A real cost on your own website | 0%, optional contribution (2% by default) | None | Stripe's rate, 1.5% + €0.25 on standard European cards |
+| 4. Gumroad | Digital products | 10% + $0.50, or 30% through its marketplace | None | 2.9% + $0.30 on direct sales |
+| 5. Fourthwall | Merch | 5% on digital products and memberships | None, Pro is $19 | 2.9% + $0.30 on US cards |
+| 6. Ghost | Newsletters and blogs | 0% | From $18, tips from $29 | Stripe's rate |
+| 7. GitHub Sponsors | Open source maintainers | 0% from personal accounts, up to 6% from organizations | None | Included |
+| 8. Liberapay | Recurring donations | 0% | None | About 3% (Stripe) or 5.1% (PayPal) on average |
+| 9. Stripe Payment Links | Building it yourself | None | None | 1.5% + €0.25 on standard European cards |
 
-## Why do people leave Buy Me a Coffee?
+The Ghost prices are for its hosted plans, billed yearly.
 
-Buy Me a Coffee has the friendliest brand in the space and a floating widget that takes payment on your site. People leave for two reasons: the fees, and the coffee cup.
+## Why do people look for an alternative?
 
-Its help center lists a 5% platform fee per transaction, with Stripe's fees on top: 2.9% + $0.30, then 0.5% for payouts, and 1% more for transactions from outside the US. On a small tip, the $0.30 does the most damage. On a $5 coffee it is 6% on its own.
+Buy Me a Coffee has the friendliest brand in the space, and its floating widget takes payment right on your site. Every feature is included from the start. If that suits you, there is no urgent reason to leave.
 
-The coffee metaphor is the other reason. It fits a blog. Does it fit a developer tool, a podcast, or a community site that needs its server bill paid?
+These are the reasons people do:
 
-## 1. Ko-fi: the best all-round alternative
+- **The fee on tips.** You pay 5% on every tip, and its help center lists processing and payout fees on top. On a $5 tip, that leaves you about $4.28 in the US and $4.23 elsewhere.
+- **The payment methods.** Its pages list cards, Apple Pay, Google Pay and Cash App. For creators who charge in euros, we also saw iDEAL on 23 December 2026, on the hosted page and in the website widget. We found no PayPal or Bancontact.
+- **The country list.** It pays out through Stripe, to creators in [44 countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee) and five more on an older setup.
+- **The coffee cup.** You can change the word, but the brand stays. Does it fit a developer tool, a podcast, or a community site that needs its server bill paid?
 
-Ko-fi is the answer most creators land on, and it earns that spot. In Ko-fi Free mode, one-off tips carry no service fee at all. Everything else, like memberships, monthly tips, commissions and shop sales, costs 5%. Payments go straight into your own PayPal or Stripe account, so there is no waiting for a payout.
+Which of these is yours? The answer points to a different tool below.
 
-For your website, Ko-fi offers a floating button and a tip panel that let supporters tip or join a membership without leaving the page. On Ko-fi, connecting Stripe adds cards, Apple Pay and Google Pay.
+## 1. Ko-fi: the closest alternative
 
-Two things to watch. New creators start in Standard mode, which charges 5% on one-off tips as well. You can switch it off under **Settings > Payment**, which answers the common "does Ko-fi charge 0% or 5%?" question: it depends on that switch. Processing fees from PayPal or Stripe come on top, which Ko-fi puts at "typically around 3% + $0.30". Ko-fi Gold still exists for new users at $12 a month, monthly only.
+Ko-fi does nearly everything Buy Me a Coffee does: one-time tips, monthly tips, memberships, a shop and commissions. Payments go straight into your own PayPal or Stripe account, with no minimum. For your website there is a floating button and a tip panel, and supporters pay without leaving the page.
 
-Ko-fi's goals live on your Ko-fi page, and the button on your site keeps asking whether the goal is met or not. **Best for:** creators who want tips, a shop and memberships in one place, at the lowest platform fee. See [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/) for the two next to each other, or [QuietJar vs Ko-fi](/compare/ko-fi/).
+Once you connect Stripe, your Ko-fi page can offer cards, Apple Pay, Google Pay, iDEAL and Bancontact. Connect PayPal and supporters can use that too. The website widget offers less. Apple Pay and Google Pay do not work there yet ([Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget)), and the widget forms we opened on 23 December 2026 showed only cards and PayPal.
 
-## 2. QuietJar: best for support on your own website
+Watch one setting. New creators start on Ko-fi Standard, which charges 5% on one-time tips as well. Switch it off under **Settings > Payment** and those tips are free of Ko-fi fees. Memberships, shop sales and commissions stay at 5%, unless you pay $12 a month for Ko-fi Gold ([Ko-fi's fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)).
 
-QuietJar is a donation widget, not a profile page. You set a goal for a real cost, like this month's hosting, and the button shows progress as supporters chip in. When the goal is met, the button steps aside until the next month or the next goal.
+**Best for:** creators who want the same thing for less. We put them next to each other in [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/).
 
-That is the one thing no other tool on this list does. TCG Pocket Collection Tracker set a €50 goal for its September 2026 hosting and raised €97 in 12 hours. The same site's Buy Me a Coffee button had averaged about €30 a month.
+**Not for you if:** you mainly sell memberships. The fee is then the same 5%.
 
-Supporters pay on your page with Apple Pay, Google Pay, cards, Link and iDEAL, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. After someone gives, the widget stays hidden for them for 30 days by default and thanks them instead of asking again. The script loads in about 40 ms, causes no layout shift, and sets no cookies. It is also [open source](https://codefloe.com/Goodfolk.eu/quietjar), so you can read every line that runs on your page.
+## 2. Patreon: best for memberships
 
-There is [no platform fee](/pricing/) and no monthly fee. Stripe's processing comes off each donation, at the same rates as Stripe on its own. On top of that, you choose an optional contribution to QuietJar, 2% by default. 0% is a fine choice and you keep every feature. QuietJar is run by the Goodfolk foundation, a non-profit, and those contributions are how it is funded.
+Patreon owns the "support a creator every month" idea. You get tiers, exclusive posts and a community in one place.
 
-QuietJar has no memberships, no shop and no exclusive posts. **Best for:** website owners who want occasional, specific support on their own site, especially with a European audience.
+It costs more. New creators pay 10%, and payment processing, currency conversion and payout fees come on top ([Patreon's fees](https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview)). For a one-time thank-you on your own site, it is the wrong shape.
 
-## 3. Liberapay: best for recurring donations with no platform cut
+**Best for:** creators with regular output that members pay to access.
 
-Liberapay is a non-profit based in France. It takes no cut of donations and funds itself through donations to its own account. You still pay processing: Liberapay reports an average of about 3% through Stripe and 5.1% through PayPal over the past year.
+**Not for you if:** you want occasional tips without giving anything back each month.
 
-It is built for recurring donations. One-time donations "aren't properly supported yet", in its own words. Your website links to your Liberapay page, and giving happens there.
+## 3. QuietJar: best for a real cost on your own website
 
-**Best for:** open source and non-commercial projects with supporters who will give every month. For more European options, see [a European alternative to Buy Me a Coffee and Patreon](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
+QuietJar is our own tool, so read this one with that in mind. It is a donation widget for your site. You set a goal for a real cost, like this month's hosting, and the button shows progress as supporters chip in. When the goal is met, the button [steps aside](/articles/donate-button-that-disappears-when-goal-is-met/) until the next month or the next goal.
 
-## 4. GitHub Sponsors: best for open source maintainers
+TCG Pocket Collection Tracker set a €50 goal for its September 2026 hosting and raised €97 in 12 hours. The same site's Buy Me a Coffee button had averaged about €30 a month. That is one site, and yours may do better or worse.
 
-GitHub Sponsors charges no fees on sponsorships from personal accounts. Sponsorships from organizations cost up to 6%. Sponsors can choose one-time or monthly amounts, and you decide which tiers to offer. A `FUNDING.yml` file puts a Sponsor button on your repository.
+Supporters pay on your page with cards, Apple Pay, Google Pay and iDEAL. There is [no platform fee](/pricing/). Stripe's processing comes off each donation, and you choose an optional contribution to QuietJar: 2% by default, and 0% is fine. The code is [open source](https://codefloe.com/Goodfolk.eu/quietjar).
 
-The gap is reach. Sponsors pay through GitHub, and the button lives on GitHub. How many of your users ever open the repo, compared to how many read your docs?
+**Best for:** site owners and maintainers with a specific cost to cover, especially with European visitors.
 
-**Best for:** maintainers whose supporters are developers with GitHub accounts. If most of your users never see the repo, read [how to add a support button to your docs site](/articles/add-a-support-button-to-your-docs-site/).
+**Not for you if:** you want memberships, a shop, PayPal or a community of creators around you. QuietJar has none of those. The details are in [QuietJar vs Buy Me a Coffee](/compare/buymeacoffee/).
 
-## 5. Patreon: best for memberships
+## 4. Gumroad: best for digital products
 
-Patreon owns the "support a creator every month" idea. New creators pay 10% of their income, plus payment processing, currency conversion and payout fees. It supports more than 16 currencies.
+If people mostly buy something from you, such as an e-book, a template or a course, a tip page is a detour. Gumroad is a shop first, with its own marketplace where new buyers can find you.
 
-In return you get a full membership platform: tiers, exclusive posts, a community. QuietJar does not do memberships, and neither does a simple tip button. If your supporters expect something back every month, Patreon is the stronger choice.
+You pay for that. Direct sales cost 10% + $0.50, with card processing of 2.9% + $0.30 on top. Sales that come through Gumroad's own marketplace cost a flat 30%, processing included ([Gumroad's fees](https://gumroad.com/help/article/66-gumroads-fees)). On a $5 item the two fixed fees alone take $0.80.
 
-**Best for:** creators with a regular output that members pay to access. It is not built to sit on your website as a quick, one-off ask.
+**Best for:** creators who sell files, at prices where a fixed $0.80 does not hurt.
 
-## 6. Stripe Payment Links: best if you want to build it yourself
+**Not for you if:** you want small tips. The fixed fees eat them.
 
-Stripe Payment Links let you create a payment page without code, including one where the customer chooses the amount. Stripe lists "accept a donation" as a use case. You can share the link or embed a buy button on your site. The checkout itself opens on a Stripe-hosted page.
+## 5. Fourthwall: best for merch
 
-There is no platform fee, only Stripe's processing. In Stripe's Irish pricing, that is 1.5% + €0.25 for standard European cards, 2.5% + €0.25 for UK cards, and 3.15% + €0.25 for international cards. That is the lowest price on this list for a one-off card payment.
+Fourthwall makes and ships physical products with your design on them, and adds digital products and memberships. Physical products carry no platform fee. Digital products and memberships cost 5% on the free plan.
 
-What you do not get is everything around it: a goal, a progress bar, a button that hides when the goal is met, or one that leaves recent supporters alone. You can build those, with webhooks, a running total and a monthly reset. The question is how many weekends that takes, and who fixes it when it breaks. Read more in [can you use Stripe to accept donations](/articles/can-you-use-stripe-to-accept-donations/).
+The Pro plan costs $19 a month and removes the fee on digital products, though not on memberships. Processing is 2.9% + $0.30 on domestic US cards ([Fourthwall's fees](https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees)).
+
+**Best for:** creators whose fans want a shirt or a mug.
+
+**Not for you if:** you have nothing to sell and only want a button.
+
+## 6. Ghost: best for newsletters and blogs
+
+Ghost is a publishing platform with paid subscriptions built in. Instead of a cut of your income, you pay for hosting. The cheapest hosted plan is $18 a month when you pay yearly, but you need the $29 Publisher plan to collect tips ([Ghost pricing](https://ghost.org/pricing/)).
+
+**Best for:** writers who want their own site, newsletter and members in one place.
+
+**Not for you if:** you already have a website you like, or your support stays below the monthly cost.
+
+## 7. GitHub Sponsors: best for open source
+
+GitHub Sponsors charges nothing on sponsorships from personal accounts. Organizations pay up to 6%. Sponsors choose one-time or monthly amounts, and a `FUNDING.yml` file puts a Sponsor button on your repository ([GitHub's fees](https://docs.github.com/en/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes)).
+
+The gap is reach, because sponsoring happens on GitHub. How many of your users ever open the repo, compared to how many read your docs?
+
+**Best for:** maintainers whose supporters are developers.
+
+**Not for you if:** your users never see the repo. In that case, [add a support button to your docs site](/articles/add-a-support-button-to-your-docs-site/).
+
+## 8. Liberapay: best for recurring donations
+
+Liberapay is a non-profit based in France, and it is open source. The platform takes no cut and lives off donations to its own account. Processing averaged 3% through Stripe and 5.1% through PayPal over the last year ([Liberapay's FAQ](https://liberapay.com/about/faq)).
+
+It is built for recurring donations, and giving happens on your Liberapay page. For more tools based in Europe, see [European alternatives to Buy Me a Coffee and Patreon](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
+
+**Best for:** open source and non-commercial projects with loyal supporters.
+
+**Not for you if:** most of your visitors would give once.
+
+## 9. Stripe Payment Links: best if you build it yourself
+
+A Stripe Payment Link is a payment page you create without code, including one where the supporter chooses the amount. There is no platform fee. In [Stripe's Dutch pricing](https://stripe.com/en-nl/pricing), a standard European card costs 1.5% + €0.25 and iDEAL €0.29.
+
+What you do not get is everything around it: a goal, a thank-you, or a button that leaves recent supporters alone. You can build those. The question is who fixes them when they break. Stripe also has rules on this, so read [can you use Stripe to accept donations](/articles/can-you-use-stripe-to-accept-donations/) first.
 
 **Best for:** developers who want the lowest fee and do not mind the upkeep.
 
-## The alternatives side by side
+**Not for you if:** you do not want to maintain code.
 
-Checked on each platform's own pricing or help pages in November 2026. Fees are in each platform's published currency. Processing fees apply on top unless the row says otherwise.
+## What do you keep from a 10 dollar or euro tip?
 
-| | Platform fee | Processing | Pays on your page | Goal decides when the button shows | Best for |
-| --- | --- | --- | --- | --- | --- |
-| Buy Me a Coffee | 5% | 2.9% + $0.30, 0.5% payout, +1% outside the US | Yes, floating widget | No, goals live on the profile page | Casual tips with a friendly brand |
-| Ko-fi | 0% on one-off tips in Free mode, 5% on the rest or in Standard mode | Around 3% + $0.30 (PayPal or Stripe) | Yes, floating button and tip panel | No, goals live on the profile page | Tips, shop and memberships in one place |
-| QuietJar | 0%, optional contribution you choose (2% default) | 1.5% + €0.25 (EEA cards) to 3.15% + €0.25 (international), via Stripe | Yes, widget on your page | Yes, hides by default when met | Real costs on your own website |
-| Liberapay | 0% | About 3% (Stripe) or 5.1% (PayPal) on average | No, links to Liberapay | No | Recurring donations, open source |
-| GitHub Sponsors | 0% from personal accounts, up to 6% from organizations | Included in the above | No, on GitHub | No | Open source maintainers |
-| Patreon | 10% for new creators | Processing, conversion and payout fees on top | Not that we found | No | Memberships |
-| Stripe Payment Links | None | 1.5% + €0.25 (EEA cards) to 3.15% + €0.25 (international) | Hosted Stripe page, or buy button | Only if you build it | Developers on a budget |
+The table uses each platform's published rates for one tip of 10, in the currency shown. Real numbers move with the card, the country and the currency.
 
-## What does a €10 donation leave you?
-
-A rough example, using each platform's published rates for a 10-unit tip in its own currency. Real numbers move with the supporter's card, country and currency.
-
-| | Supporter gives | Fees | You keep, roughly |
+| | Tip | Fees | You keep |
 | --- | --- | --- | --- |
-| Ko-fi, Free mode | $10 | About $0.60 processing | $9.40 |
-| Ko-fi, Standard mode | $10 | $0.50 service fee + about $0.60 processing | $8.90 |
-| Buy Me a Coffee | $10 | $0.50 + $0.59 processing, before payout fee | $8.91 |
-| QuietJar, 2% contribution | €10 | €0.40 on a standard EEA card + €0.20 contribution | €9.40 |
-| QuietJar, 0% contribution | €10 | €0.40 on a standard EEA card | €9.60 |
-| Stripe Payment Link | €10 | €0.40 on a standard EEA card | €9.60 |
+| Stripe Payment Link | €10 | €0.40 processing | €9.60 |
+| QuietJar, 0% contribution | €10 | €0.40 processing | €9.60 |
+| Ko-fi Free, own Stripe account | €10 | €0.40 processing | €9.60 |
+| QuietJar, 2% contribution | €10 | €0.40 processing + €0.20 contribution | €9.40 |
+| Ko-fi Standard, own Stripe account | €10 | €0.40 processing + €0.50 service fee | €9.10 |
+| Buy Me a Coffee, US | $10 | $0.59 processing + $0.50 platform fee + $0.04 payout | $8.87 |
+| Buy Me a Coffee, outside the US | $10 | $0.69 processing + $0.50 platform fee + $0.04 payout | $8.77 |
+| Patreon, euro payout | €10 | €0.69 processing + €1.00 platform fee | €8.31, before payout fee |
 
-At a 0% contribution, QuietJar costs the same as Stripe on its own, and the goal, the wallets and local methods, and a button that knows when to stop asking come with it. GitHub Sponsors and Liberapay can be cheaper too. The default 2% is what keeps QuietJar running, and you can change it at any time. For smaller amounts, see [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
+The euro rows assume a standard European card and a Dutch account. The payout fee for Buy Me a Coffee is 0.5%, counted over what is left. For smaller amounts and the full arithmetic, see [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
 
-## Which alternative should you choose?
+## How do you switch from Buy Me a Coffee?
 
-Match the tool to the ask. One clear ask beats three buttons in a row.
+Set up the new tool first and keep your old page open until the links are replaced.
 
-- **You want tips, a shop and memberships on a profile page:** Ko-fi.
-- **You want supporters to cover a real cost on your own site:** QuietJar. See [how to add a donation goal progress bar to your website](/articles/how-to-add-a-donation-goal-progress-bar-to-your-website/).
-- **You maintain open source:** GitHub Sponsors in the repo, plus a goal on your docs site if your users never open GitHub.
-- **You want paying members:** Patreon, or Steady if you prefer a European company.
-- **You want monthly donations with no platform cut:** Liberapay.
-- **You are a developer with spare weekends:** Stripe Payment Links.
+1. **Export your supporters.** Buy Me a Coffee says you can [export your list](https://buymeacoffee.com/faq) at any time.
+2. **Set up the new tool.** Ko-fi lets you connect a Stripe or PayPal account you already have.
+3. **Replace the links.** Check your website, README, newsletter footer, video descriptions and social profiles.
+4. **Tell your members.** We found no documented way to move running memberships, so ask people to sign up again and give them a date.
+5. **Keep the old page up for a while.** Old links keep working, and nobody lands on an error.
 
-For a wider look that includes nonprofit tools, see [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/). For a straight comparison with the tool you are leaving, see [QuietJar vs Buy Me a Coffee](/compare/buymeacoffee/).
+If you only take one-time tips, steps 2 and 3 are all you need.
 
-## The short version
+## Which Buy Me a Coffee alternative should you choose?
 
-Ko-fi is the safe, popular choice, and in Free mode it is very cheap for one-off tips. If your site has a real cost to cover and you would rather ask only while it is open, [add QuietJar to your site](/). It takes a few minutes, with no monthly fee and [no platform fee](/pricing/).
+Match the tool to what you ask for. One clear ask beats three buttons in a row.
+
+- **You want the same thing with lower fees:** Ko-fi, with Standard switched off.
+- **You want paying members:** Patreon.
+- **You sell files:** Gumroad. **You sell merch:** Fourthwall.
+- **You write a newsletter:** Ghost.
+- **You maintain open source:** GitHub Sponsors in the repo.
+- **You want monthly donations without a platform cut:** Liberapay.
+- **You have a real cost to cover on your own site:** QuietJar. Start with [a donation goal progress bar on your website](/articles/how-to-add-a-donation-goal-progress-bar-to-your-website/).
+- **You like building things:** Stripe Payment Links.
+
+If the button on your own site matters most, compare [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/) next.

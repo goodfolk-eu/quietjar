@@ -29,7 +29,7 @@ Proof: TCG Pocket Collection Tracker set a €50 goal for September 2026 hosting
 
 ### 2. Checkout that belongs on your site
 
-Two taps, Apple Pay, Google Pay, iDEAL, Bancontact, no layout shift, and a design that matches the host site. Proof: load time in milliseconds, script size in kilobytes, a live demo, a technical note. Frame this as quality. Never claim competitors redirect.
+Two taps, Apple Pay, Google Pay, iDEAL, Bancontact, no layout shift, and a design that matches the host site. Proof: load time in milliseconds, script size in kilobytes, a live demo, a technical note. Frame this as quality. Never claim competitors redirect. Never claim Buy Me a Coffee lacks iDEAL. For Ko-fi, say whether you mean the hosted page or the widget.
 
 ### 3. Polite to supporters
 

@@ -14,12 +14,12 @@ faq:
   - question: Can supporters pay on my own website?
     answer: Yes, with both. Ko-fi has a floating button and a tip panel you can embed. Buy Me a Coffee has a floating widget. In both cases supporters pay without leaving your site.
   - question: Do Ko-fi and Buy Me a Coffee support Apple Pay and iDEAL?
-    answer: Both list Apple Pay and Google Pay. Ko-fi also lists iDEAL and Bancontact once you connect Stripe. We found no mention of iDEAL or Bancontact on Buy Me a Coffee's own pages.
+    answer: Both list Apple Pay and Google Pay, but Ko-fi's help center says they do not work in its website widget. We saw iDEAL on hosted pages of both platforms on 23 December 2026. Inside the website widget, we saw it on Buy Me a Coffee and not on Ko-fi.
 ---
 
 Ko-fi is the cheaper choice for one-time tips, as long as you switch off Ko-fi Standard, the mode every new creator starts in. Then Ko-fi takes 0% of those tips and Buy Me a Coffee takes 5%. For memberships and shop sales, both take 5% and the choice comes down to features.
 
-Choose Ko-fi for low fees, commissions, PayPal and European payment methods. Choose Buy Me a Coffee for a simple setup where every feature is included from the start.
+Choose Ko-fi for low fees, commissions and PayPal. Choose Buy Me a Coffee for a simple setup where every feature is included from the start.
 
 ## What are the fees side by side?
 
@@ -99,14 +99,16 @@ The basics are the same: tips, memberships, a shop, posts, and a button for your
 | Other word than "coffee" | Yes, on Standard and Gold | Yes |
 | Website button or widget | Floating button and tip panel | Floating widget and buttons |
 | WordPress plugin | Yes | Yes |
-| Cards, Apple Pay and Google Pay | Yes, with Stripe connected | Yes |
+| Cards | Yes | Yes |
+| Apple Pay and Google Pay | Hosted page only, with Stripe | Yes |
 | PayPal | Yes | Not that we found |
-| iDEAL and Bancontact | Yes, with Stripe connected | Not that we found |
+| iDEAL | Hosted page, with Stripe | Hosted page and widget, in euros |
+| Bancontact | Hosted page, with Stripe | Not that we found |
 | Goals | On your Ko-fi page and as a stream overlay | Goal widgets for streams |
 | Page language | English only | English plus five more |
 | Supporters can cover the card fee | Not that we found | Yes, a setting |
 
-"Not that we found" means the platform's own pages do not mention it. It may still exist.
+"Not that we found" means the platform's own pages do not mention it. It may still exist. For iDEAL on Buy Me a Coffee we rely on our own check, explained [further down](#which-one-works-better-on-your-own-website).
 
 Sources: [Ko-fi payment methods](https://help.ko-fi.com/hc/en-us/articles/24482435253661-What-payment-methods-are-available-on-Ko-fi), [Ko-fi widgets](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), [Ko-fi goals](https://help.ko-fi.com/hc/en-us/articles/360004392158-Set-your-Ko-fi-Goal), [Ko-fi languages](https://help.ko-fi.com/hc/en-us/articles/360004083138-Does-Ko-fi-support-other-languages), [how Buy Me a Coffee works](https://help.buymeacoffee.com/en/articles/10182730-what-is-buy-me-a-coffee-and-how-does-it-work), [its widget layouts](https://help.buymeacoffee.com/en/articles/9877493-how-do-you-switch-between-the-two-support-widget-layouts), [its languages](https://help.buymeacoffee.com/en/articles/8698159-how-your-supporters-can-view-your-page-in-their-preferred-language), [its stream goals](https://buymeacoffee.com/blog/earn-while-you-stream-how-to-setup-streamalerts/) and [its FAQ](https://buymeacoffee.com/faq).
 
@@ -122,6 +124,13 @@ Your country can decide it for you. Buy Me a Coffee lists [44 supported countrie
 
 Both take payment on your page, so your visitor does not have to leave. Ko-fi gives you two shapes: a floating button that opens a tip panel, or the panel itself inside a page or sidebar. Buy Me a Coffee has a floating button in the corner that opens its widget, plus plain buttons that link to your page.
 
+The payment methods in the widget can differ from those on the hosted page. We opened both on 23 December 2026, in a desktop browser in the Netherlands, for creators who charge in euros:
+
+- **Ko-fi.** The hosted pages of three creators showed cards and Bancontact, and one of them showed iDEAL too. The widget forms of the same three offered cards, plus PayPal for two of them. Apple Pay and Google Pay are "not currently possible" in the widget, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget).
+- **Buy Me a Coffee.** The hosted pages of three creators showed iDEAL and cards. We opened the website widget of one of them, and it showed the same two.
+
+We stopped before paying, and our browser could not show Apple Pay. What your supporters see depends on their country, device and browser, and on your currency and Stripe settings. So open your own widget and look before you decide.
+
 Pick on fit. The tip panel suits a sidebar or an about page. The floating widget suits a blog where you want the option visible everywhere.
 
 One thing neither does, as far as we found, is tie the website button to a goal. The button keeps asking when the goal is met. If you want an ask that ends, that is what we built QuietJar for, and you can compare it with [Ko-fi](/compare/ko-fi/) and with [Buy Me a Coffee](/compare/buymeacoffee/). It has no memberships or shop, so it does not replace either one for those.
@@ -132,7 +141,7 @@ One thing neither does, as far as we found, is tie the website button to a goal.
 
 - you mostly get one-time tips and want to keep the 5%
 - you take commissions
-- your supporters like to pay with PayPal, iDEAL or Bancontact
+- your supporters like to pay with PayPal, or with Bancontact on your Ko-fi page
 - you sell enough each month for Gold to pay off
 
 **Choose Buy Me a Coffee if:**
