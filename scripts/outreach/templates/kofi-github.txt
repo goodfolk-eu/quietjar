@@ -1,4 +1,4 @@
-Subject: A support button for {{name}} that knows when to stop
+Subject: An open source donation button for {{name}} with 0% platform fees
 
 Hi,
 
@@ -12,6 +12,8 @@ It costs less too:
 - Ko-fi: 5% platform fee by default
 
 Stripe's card fees come off the donation either way. You also get a README badge that shows your live goal progress.
+
+It's open source too, so you can read every line that runs on your page.
 
 See how it works: https://quietjar.com
 

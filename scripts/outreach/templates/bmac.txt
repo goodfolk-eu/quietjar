@@ -1,4 +1,4 @@
-Subject: A support button for {{name}} that knows when to stop
+Subject: An open source donation button for {{name}} with 0% platform fees
 
 Hi,
 
@@ -12,6 +12,8 @@ It costs less too:
 - Buy Me a Coffee: 5% platform fee
 
 Stripe's card fees come off the donation either way. Supporters pay right on your site with Apple Pay, Google Pay, cards or iDEAL.
+
+It's open source too, so you can read every line that runs on your page.
 
 See how it works: https://quietjar.com
 
