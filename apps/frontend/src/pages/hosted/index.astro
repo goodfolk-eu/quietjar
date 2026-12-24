@@ -196,6 +196,7 @@ const copy = dictionary("en").hosted;
         color: string | null;
         site: string;
         currency: string;
+        minAmount: number;
         goalId: string | null;
         monthly: boolean;
         acceptingPayments: boolean;
@@ -302,6 +303,7 @@ const copy = dictionary("en").hosted;
               resolveConfig({
                 site: data.site,
                 currency: data.currency,
+                minAmount: data.minAmount,
                 api: API_ORIGIN,
                 goal: data.goalId ?? undefined,
                 monthly: data.monthly,

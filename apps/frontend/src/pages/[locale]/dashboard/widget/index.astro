@@ -766,7 +766,13 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
     };
     const widgetSrc = root.dataset.widgetSrc ?? "";
 
-    const site = { publicKey: "", currency: "eur", siteUrls: [] as string[], hostedUrl: "" };
+    const site = {
+      publicKey: "",
+      currency: "eur",
+      minAmount: undefined as number | undefined,
+      siteUrls: [] as string[],
+      hostedUrl: "",
+    };
     // The snippet is only worth handing out once the widget can actually take
     // money, which needs a verified Stripe identity.
     let identityDone = false;
@@ -805,6 +811,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
         // site's own one regardless of what the preview shows.
         site: site.publicKey,
         currency: site.currency,
+        minAmount: site.minAmount,
         api: API_ORIGIN,
         labels: {
           headline: state.headline,
@@ -827,8 +834,9 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
         goalReached: "show-with-bar",
       });
 
-    // One config object drives every snippet: the script embeds it verbatim,
-    // the static image encodes it into the URL the backend renders from.
+    // One config object drives every snippet. The static image encodes it into
+    // the URL the backend renders from; the script embeds it and adds the
+    // minimum, which an image has no use for.
     function snippetConfig(): Record<string, unknown> {
       const config = resolved();
       return {
@@ -859,7 +867,8 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
     function snippet(): string {
       // Escaping "<" keeps a headline containing a closing script tag from
       // breaking out of the snippet on the site owner's page.
-      const json = JSON.stringify(snippetConfig()).replace(/</g, "\\u003c");
+      const config = { ...snippetConfig(), minAmount: site.minAmount };
+      const json = JSON.stringify(config).replace(/</g, "\\u003c");
       return `<script>window.QuietJar = ${json};<\/script>\n<script src="${widgetSrc}" async><\/script>`;
     }
 
@@ -938,6 +947,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
       site.publicKey = loaded.publicKey;
       rememberSiteKey(loaded.publicKey);
       site.currency = loaded.currency;
+      site.minAmount = loaded.minAmount;
       site.siteUrls = loaded.siteUrls;
       for (const siteUrl of loaded.siteUrls) {
         const option = document.createElement("option");

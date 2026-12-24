@@ -454,6 +454,12 @@ export function widgetStyles(color: string, labelFontFamily: string): string {
       font-size: 14px;
       line-height: 1.5;
     }
+    .quietjar-panel__notice {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #6b747b;
+    }
     .quietjar-panel__error {
       color: #b91c1c;
     }

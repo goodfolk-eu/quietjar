@@ -23,19 +23,36 @@ export interface DonationStatus {
   monthly: boolean;
 }
 
+export interface MinimumAmount {
+  /** Major units. */
+  minimum: number;
+  currency: string;
+}
+
 export class ApiError extends Error {
-  constructor(readonly code: string) {
+  constructor(
+    readonly code: string,
+    /** Set when the amount was refused for being under the site's minimum. */
+    readonly minimum?: MinimumAmount,
+  ) {
     super(code);
     this.name = "ApiError";
   }
 }
 
-async function errorCode(response: Response): Promise<string> {
+async function apiError(response: Response): Promise<ApiError> {
+  const fallback = `http_${response.status}`;
   try {
-    const body = (await response.json()) as { error?: string };
-    return body.error ?? `http_${response.status}`;
+    const body = (await response.json()) as { error?: string } & Partial<MinimumAmount>;
+    const { minimum, currency } = body;
+    return new ApiError(
+      body.error ?? fallback,
+      typeof minimum === "number" && typeof currency === "string"
+        ? { minimum, currency }
+        : undefined,
+    );
   } catch {
-    return `http_${response.status}`;
+    return new ApiError(fallback);
   }
 }
 
@@ -51,7 +68,7 @@ export async function createSession(input: SessionRequest): Promise<SessionRespo
       ...(input.monthly ? { monthly: true } : {}),
     }),
   });
-  if (!response.ok) throw new ApiError(await errorCode(response));
+  if (!response.ok) throw await apiError(response);
   return (await response.json()) as SessionResponse;
 }
 
@@ -63,7 +80,7 @@ export async function fetchStatus(
   const params = new URLSearchParams({ session: sessionId });
   if (site) params.set("site", site);
   const response = await fetch(`${api}/api/pay/status?${params.toString()}`);
-  if (!response.ok) throw new ApiError(await errorCode(response));
+  if (!response.ok) throw await apiError(response);
   const body = (await response.json()) as { status?: string; monthly?: boolean };
   return { paid: body.status === "paid", monthly: body.monthly === true };
 }

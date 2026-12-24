@@ -2,6 +2,7 @@ import { Elysia, t } from "elysia";
 import { auth } from "../auth";
 import { defaultDisplayName, ensureHostedPage, getHostedPageBySiteId } from "../hosted/store";
 import { businessUrlFor, hostedPageUrl } from "../hosted/url";
+import { isValidAmount } from "../pay/limits";
 import {
   registerWalletDomains,
   stripeConfigFromEnv,
@@ -10,6 +11,7 @@ import {
 } from "../stripe/client";
 import { getConnectionByUserId } from "../stripe/store";
 import {
+  amountBounds,
   type Country,
   DEFAULT_CURRENCY,
   isSupportedCountry,
@@ -22,6 +24,7 @@ import {
   type EntityType,
   getSiteByUserId,
   updateContribution,
+  updateMinAmount,
   updateReceipts,
   updateSite,
 } from "./store";
@@ -67,6 +70,7 @@ export const siteRoutes = new Elysia({ prefix: "/api/sites" })
         entityType: site.entityType,
         contribution: site.contribution,
         receipts: site.receipts,
+        minAmount: site.minAmount,
         connected: connection !== null,
         hostedUrl: hostedPageUrl(page.handle),
         currencies: [...SUPPORTED_CURRENCIES],
@@ -142,6 +146,8 @@ export const siteRoutes = new Elysia({ prefix: "/api/sites" })
           siteUrls,
           country,
           entityType,
+          minAmount:
+            body.currency === site.currency ? site.minAmount : amountBounds(body.currency).min,
           connected: connection !== null,
         },
       };
@@ -210,4 +216,39 @@ export const siteRoutes = new Elysia({ prefix: "/api/sites" })
       return { receipts: body.receipts };
     },
     { body: t.Object({ receipts: t.Boolean() }) },
+  )
+  .put(
+    "/minimum",
+    async ({ request, set, body }) => {
+      const userId = (await sessionUser(request))?.id;
+      if (!userId) {
+        set.status = 401;
+        return { error: "unauthorized" };
+      }
+      const site = await getSiteByUserId(userId);
+      if (!site) {
+        set.status = 400;
+        return { error: "no_site" };
+      }
+      // The amount was typed for the currency the dashboard was showing.
+      if (body.currency !== site.currency) {
+        set.status = 409;
+        return { error: "currency_changed" };
+      }
+      if (!isValidAmount(body.minAmount, site.currency)) {
+        set.status = 400;
+        return { error: "invalid_amount" };
+      }
+      if (!(await updateMinAmount(userId, body.minAmount, site.currency))) {
+        set.status = 409;
+        return { error: "currency_changed" };
+      }
+      return { minAmount: body.minAmount };
+    },
+    {
+      body: t.Object({
+        minAmount: t.Number(),
+        currency: t.String({ minLength: 3, maxLength: 3 }),
+      }),
+    },
   );

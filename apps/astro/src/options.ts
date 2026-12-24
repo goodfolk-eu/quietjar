@@ -10,6 +10,11 @@ export interface QuietJarOptions {
   goalReached?: "hide" | "show" | "show-with-bar";
   /** Up to 4 preset amounts, in major units. */
   amounts?: number[];
+  /**
+   * Smallest donation supporters can choose, in major units. Defaults to the
+   * lowest amount the currency allows.
+   */
+  minAmount?: number;
   /** Offers supporters to make their donation monthly. Defaults to true. */
   monthly?: boolean;
   labels?: {

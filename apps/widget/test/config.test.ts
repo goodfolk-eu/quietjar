@@ -36,6 +36,8 @@ describe("resolveConfig", () => {
       goal: "",
       goalReached: DEFAULT_GOAL_REACHED,
       amounts: amountScale(DEFAULT_CURRENCY).presets,
+      defaultAmount: 5,
+      minAmount: 1,
       monthly: true,
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
@@ -88,6 +90,8 @@ describe("resolveConfig", () => {
       goal: "",
       goalReached: DEFAULT_GOAL_REACHED,
       amounts: [2, 5, 10],
+      defaultAmount: 5,
+      minAmount: 1,
       monthly: false,
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
@@ -169,6 +173,28 @@ describe("resolveConfig", () => {
       amountScale("inr").presets,
     );
     expect(resolveConfig({ currency: "inr", amounts: [250, 900] }).amounts).toEqual([250, 900]);
+  });
+
+  test("hides amounts below the minimum, down to none at all", () => {
+    expect(resolveConfig({ minAmount: 5 }).amounts).toEqual([5, 10]);
+    expect(resolveConfig({ minAmount: 5, amounts: [2, 20] }).amounts).toEqual([20]);
+    expect(resolveConfig({ minAmount: 5, amounts: [2, 3] }).amounts).toEqual([]);
+  });
+
+  test("keeps the usual default while the minimum allows it, then the lowest amount left", () => {
+    expect(resolveConfig({}).defaultAmount).toBe(5);
+    expect(resolveConfig({ minAmount: 4 }).defaultAmount).toBe(5);
+    expect(resolveConfig({ minAmount: 6, amounts: [2, 5, 10, 20] }).defaultAmount).toBe(10);
+    expect(resolveConfig({ amounts: [7] }).defaultAmount).toBe(7);
+    expect(resolveConfig({ minAmount: 20 }).defaultAmount).toBeNaN();
+  });
+
+  test("falls back to the currency's floor for an unusable minimum", () => {
+    for (const minAmount of [0.5, -1, 501, Number.NaN, "5" as unknown as number]) {
+      expect(resolveConfig({ minAmount }).minAmount).toBe(1);
+    }
+    expect(resolveConfig({ minAmount: 5, currency: "idr" }).minAmount).toBe(20_000);
+    expect(resolveConfig({ minAmount: 7.5 }).minAmount).toBe(7.5);
   });
 
   test("falls back to the default scale for an unknown currency", () => {

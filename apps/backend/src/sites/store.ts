@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { libsqlClient } from "../db";
-import type { Country, Currency } from "./currency";
+import { amountBounds, type Country, type Currency, toMinorUnits } from "./currency";
 
 export type EntityType = "individual" | "company";
 
@@ -18,6 +18,8 @@ export interface Site {
   contribution: number;
   /** Whether supporters of a one-off donation get Stripe's receipt by email. */
   receipts: boolean;
+  /** Smallest donation accepted, in major units; the currency's floor until the creator raises it. */
+  minAmount: number;
 }
 
 export const DEFAULT_CONTRIBUTION = 2;
@@ -32,6 +34,8 @@ interface Row {
   entity_type: string | null;
   contribution: number;
   receipts: number;
+  /** Minor units. Null follows the currency's floor. */
+  min_amount: number | null;
 }
 
 function toSite(row: Row): Site {
@@ -45,6 +49,7 @@ function toSite(row: Row): Site {
     entityType: (row.entity_type as EntityType | null) ?? null,
     contribution: row.contribution,
     receipts: row.receipts === 1,
+    minAmount: row.min_amount === null ? amountBounds(row.currency).min : row.min_amount / 100,
   };
 }
 
@@ -92,6 +97,7 @@ export async function createSite(input: { userId: string; currency: Currency }):
     entityType: null,
     contribution: DEFAULT_CONTRIBUTION,
     receipts: true,
+    minAmount: amountBounds(input.currency).min,
   };
   await libsqlClient.execute({
     sql: `INSERT INTO sites
@@ -110,12 +116,15 @@ export interface SiteUpdate {
   entityType: EntityType | null;
 }
 
+/** A new currency drops the custom minimum: the same number means something else in it. */
 export async function updateSite(userId: string, input: SiteUpdate): Promise<void> {
   await libsqlClient.execute({
     sql: `UPDATE sites
-            SET currency = ?, site_urls = ?, country = ?, entity_type = ?, updated_at = ?
+            SET min_amount = CASE WHEN currency = ? THEN min_amount ELSE NULL END,
+                currency = ?, site_urls = ?, country = ?, entity_type = ?, updated_at = ?
           WHERE user_id = ?`,
     args: [
+      input.currency,
       input.currency,
       JSON.stringify(input.siteUrls),
       input.country,
@@ -138,4 +147,17 @@ export async function updateReceipts(userId: string, receipts: boolean): Promise
     sql: "UPDATE sites SET receipts = ?, updated_at = ? WHERE user_id = ?",
     args: [receipts ? 1 : 0, Date.now(), userId],
   });
+}
+
+/** False when the currency changed since the amount was checked against its bounds. */
+export async function updateMinAmount(
+  userId: string,
+  minAmount: number,
+  currency: Currency,
+): Promise<boolean> {
+  const result = await libsqlClient.execute({
+    sql: "UPDATE sites SET min_amount = ?, updated_at = ? WHERE user_id = ? AND currency = ?",
+    args: [toMinorUnits(minAmount), Date.now(), userId, currency],
+  });
+  return result.rowsAffected > 0;
 }

@@ -10,6 +10,7 @@ const INSTANT_CLASS = "quietjar-panel--instant";
 const MODAL_CLASS = "quietjar-panel--modal";
 const BACKDROP_CLASS = "quietjar-backdrop";
 const CONTACT_SLOT = "quietjar-contact";
+const NOTICE_ID = "quietjar-notice";
 const PAYMENT_SLOT = "quietjar-payment";
 const FOOTER_URL = "https://quietjar.com";
 const FOOTER_LABEL = "Powered by QuietJar";
@@ -28,6 +29,7 @@ const MESSAGES: Record<string, string> = {
   payments_not_enabled: "Payments are not set up for this site yet.",
   invalid_return_url: "Payments are not set up for this site yet.",
   invalid_amount: "Choose a different amount.",
+  below_minimum: "Choose a different amount.",
   rate_limited: "Too many attempts. Try again in a minute.",
 };
 const FALLBACK_MESSAGE = "Something went wrong. Please try again.";
@@ -116,9 +118,11 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
 
   let open = false;
   let donated = false;
-  // The middle preset is the default: the first reads as the cheap-out option,
-  // and anchoring one step up nudges the typical tip without forcing it.
-  let amount = config.amounts[1] ?? config.amounts[0];
+  let minimum = config.minAmount;
+  let amounts = config.amounts;
+  let amount = config.defaultAmount;
+  // The server refused the last amount; cleared once the supporter moves on.
+  let refused = false;
   // Kept across the back button, so returning to change the amount does not
   // quietly turn a monthly donation back into a one-off.
   let monthly = false;
@@ -248,8 +252,11 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     options.onVisibilityChange?.(true);
     // The amount is the first decision; the minimize control comes first in
     // the DOM but is not where a supporter wants to land.
-    const first = panel.querySelector<HTMLButtonElement>(".quietjar-panel__amount");
-    (first ?? panel.querySelector<HTMLButtonElement>("button"))?.focus();
+    (firstChoice() ?? panel.querySelector<HTMLButtonElement>("button"))?.focus();
+  }
+
+  function firstChoice(): HTMLElement | null {
+    return panel.querySelector<HTMLElement>(".quietjar-panel__amount, .quietjar-panel__custom");
   }
 
   function close(): void {
@@ -292,26 +299,35 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     const custom = document.createElement("input");
     custom.className = "quietjar-panel__custom";
     custom.type = "number";
-    custom.min = String(scale.min);
+    custom.min = String(minimum);
     custom.max = String(scale.max);
     custom.step = "1";
     custom.placeholder = config.otherLabel;
-    custom.hidden = true;
+    custom.hidden = amounts.length > 0;
+    if (!custom.hidden && Number.isFinite(amount)) custom.value = String(amount);
     custom.setAttribute("aria-label", config.otherLabel);
+
+    const notice = renderMessage(
+      "quietjar-panel__notice",
+      `The minimum is ${formatAmount(minimum, config.currency)}.`,
+    );
+    notice.id = NOTICE_ID;
+    notice.setAttribute("role", "status");
 
     const submit = document.createElement("button");
     submit.type = "button";
     submit.className = "quietjar-panel__submit";
 
     function syncSubmit(): void {
-      const valid = amount >= scale.min && amount <= scale.max;
+      const valid = amount >= minimum && amount <= scale.max;
+      notice.hidden = !refused && !(amount < minimum);
       submit.disabled = !valid;
       submit.textContent = valid
         ? `${config.actionLabel} ${priceLabel(formatAmount(amount, config.currency))}`
         : config.actionLabel;
     }
 
-    const presets = config.amounts.map((value) => {
+    const presets = amounts.map((value) => {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "quietjar-panel__amount";
@@ -319,6 +335,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
       button.setAttribute("aria-pressed", String(value === amount));
       button.addEventListener("click", () => {
         amount = value;
+        refused = false;
         custom.hidden = true;
         custom.value = "";
         updatePressed(value);
@@ -343,6 +360,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     other.addEventListener("click", () => {
       custom.hidden = false;
       amount = Number.NaN;
+      refused = false;
       updatePressed(null);
       syncSubmit();
       custom.focus();
@@ -350,6 +368,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
 
     custom.addEventListener("input", () => {
       amount = custom.value === "" ? Number.NaN : Number(custom.value);
+      refused = false;
       syncSubmit();
     });
 
@@ -359,10 +378,28 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
     });
 
     syncSubmit();
-    body.append(choices, custom);
+    if (presets.length > 0) body.append(choices);
+    body.append(custom, notice);
     if (config.monthly) body.append(monthlyToggle(syncSubmit));
     body.append(submit);
     reposition();
+  }
+
+  /** The snippet can be older than the minimum the creator set since. */
+  function applyMinimum(value: number): void {
+    minimum = value;
+    amounts = config.amounts.filter((option) => option >= value);
+    // The supporter asked for less, so offer the smallest step up.
+    amount = amounts[0] ?? Number.NaN;
+    refused = true;
+    renderAmountStep();
+    if (!open) return;
+    // Rebuilding the step dropped the focus. Describing the focused control
+    // with the notice is what gets it read out: a live region that arrives
+    // with its text already in place is often skipped.
+    const first = firstChoice();
+    first?.setAttribute("aria-describedby", NOTICE_ID);
+    first?.focus();
   }
 
   /** Only a ticked box makes the donation monthly; it never starts ticked. */
@@ -502,6 +539,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
   }
 
   async function startPayment(chosen: number): Promise<void> {
+    refused = false;
     if (config.site === "") {
       renderError(MESSAGES.unknown_site);
       return;
@@ -590,6 +628,14 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
         showThanks(session.sessionId, chosenMonthly);
       });
     } catch (err) {
+      if (
+        err instanceof ApiError &&
+        err.code === "below_minimum" &&
+        err.minimum?.currency === config.currency
+      ) {
+        applyMinimum(err.minimum.minimum);
+        return;
+      }
       renderError(messageFor(err));
     }
   }

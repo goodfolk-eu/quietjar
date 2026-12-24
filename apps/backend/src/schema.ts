@@ -89,6 +89,7 @@ const COLUMN_MIGRATIONS = [
   { table: "sites", name: "contribution", type: "INTEGER NOT NULL DEFAULT 2" },
   { table: "sites", name: "receipts", type: "INTEGER NOT NULL DEFAULT 1" },
   { table: "donations", name: "processing_fee", type: "INTEGER" },
+  { table: "sites", name: "min_amount", type: "INTEGER" },
 ] as const;
 
 /**

@@ -27,6 +27,8 @@ export interface QuietJarConfig {
   goalReached?: GoalReachedMode;
   /** Amounts offered in the payment container, in major units. */
   amounts?: number[];
+  /** Smallest donation supporters can choose, in major units. */
+  minAmount?: number;
   /** Offers supporters to make their donation monthly. On unless set to false. */
   monthly?: boolean;
   labels?: {
@@ -66,7 +68,11 @@ export interface ResolvedConfig {
   goal: string;
   /** What the widget does once the goal is reached. */
   goalReached: GoalReachedMode;
+  /** Empty when every amount sits below the minimum, which leaves only free entry. */
   amounts: number[];
+  /** Selected when the panel opens; NaN leaves the choice to free entry. */
+  defaultAmount: number;
+  minAmount: number;
   /** Whether the amount step offers to make the donation monthly. */
   monthly: boolean;
   /** Shown in the container once a tip succeeds. */
@@ -131,7 +137,7 @@ interface CurrencyScale {
  */
 const SCALES: Record<string, CurrencyScale> = {
   aed: { min: 5, max: 2000, presets: [10, 25, 50] },
-  ars: { min: 1000, max: 500_000, presets: [3000, 5000, 10_000] },
+  ars: { min: 1000, max: 900_000, presets: [3000, 5000, 10_000] },
   aud: { min: 1, max: 800, presets: [5, 10, 20] },
   brl: { min: 5, max: 3000, presets: [20, 30, 60] },
   cad: { min: 1, max: 750, presets: [5, 10, 20] },
@@ -142,14 +148,14 @@ const SCALES: Record<string, CurrencyScale> = {
   eur: { min: 1, max: 500, presets: [3, 5, 10] },
   gbp: { min: 1, max: 400, presets: [3, 5, 10] },
   hkd: { min: 5, max: 4000, presets: [25, 40, 80] },
-  idr: { min: 20_000, max: 8_000_000, presets: [50_000, 100_000, 150_000] },
-  ils: { min: 5, max: 2000, presets: [10, 20, 40] },
-  inr: { min: 100, max: 45_000, presets: [250, 500, 1000] },
+  idr: { min: 20_000, max: 10_000_000, presets: [50_000, 100_000, 150_000] },
+  ils: { min: 5, max: 1750, presets: [10, 20, 40] },
+  inr: { min: 100, max: 55_000, presets: [250, 500, 1000] },
   mxn: { min: 20, max: 10_000, presets: [60, 100, 200] },
   myr: { min: 5, max: 2500, presets: [15, 25, 50] },
   nok: { min: 5, max: 6000, presets: [35, 60, 120] },
   nzd: { min: 2, max: 900, presets: [5, 10, 20] },
-  php: { min: 100, max: 30_000, presets: [200, 300, 600] },
+  php: { min: 100, max: 35_000, presets: [200, 300, 600] },
   pln: { min: 5, max: 2000, presets: [15, 25, 50] },
   ron: { min: 5, max: 2500, presets: [15, 25, 50] },
   sek: { min: 5, max: 6000, presets: [35, 60, 120] },
@@ -200,6 +206,9 @@ export function resolveConfig(input: QuietJarConfig | undefined): ResolvedConfig
 
   // Amounts are bounded per currency, so the currency has to settle first.
   const currency = resolveCurrency(input?.currency);
+  const minAmount = resolveMinAmount(input?.minAmount, currency);
+  const offered = resolveAmounts(input?.amounts, currency);
+  const amounts = offered.filter((amount) => amount >= minAmount);
 
   return {
     site: typeof input?.site === "string" ? input.site.trim() : "",
@@ -209,7 +218,9 @@ export function resolveConfig(input: QuietJarConfig | undefined): ResolvedConfig
     goalReached: GOAL_REACHED_MODES.includes(goalReached as GoalReachedMode)
       ? (goalReached as GoalReachedMode)
       : DEFAULT_GOAL_REACHED,
-    amounts: resolveAmounts(input?.amounts, currency),
+    amounts,
+    defaultAmount: resolveDefaultAmount(offered, amounts),
+    minAmount,
     monthly: input?.monthly !== false,
     thanksLabel: label(input?.labels?.thanks, DEFAULT_THANKS_LABEL),
     otherLabel: label(input?.labels?.other, DEFAULT_OTHER_LABEL),
@@ -259,6 +270,23 @@ function resolveApi(value: unknown): string {
   } catch {
     return DEFAULT_API;
   }
+}
+
+function resolveMinAmount(value: unknown, currency: string): number {
+  const scale = amountScale(currency);
+  if (typeof value !== "number" || !Number.isFinite(value)) return scale.min;
+  const amount = Math.round(value * 100) / 100;
+  return amount >= scale.min && amount <= scale.max ? amount : scale.min;
+}
+
+/**
+ * The middle preset is the default: the first reads as the cheap-out option,
+ * and anchoring one step up nudges the typical tip without forcing it. A
+ * minimum that rules it out moves the default up no further than it has to.
+ */
+function resolveDefaultAmount(offered: number[], allowed: number[]): number {
+  const preferred = offered[1] ?? offered[0];
+  return allowed.includes(preferred) ? preferred : (allowed[0] ?? Number.NaN);
 }
 
 /**

@@ -6,7 +6,7 @@ import { calledWith, json, resetStripe } from "./harness";
 // before any src module loads; static imports would hoist past that setup.
 const { ensureSchema } = await import("../src/schema");
 const { libsqlClient } = await import("../src/db");
-const { createSite, updateContribution, updateSite } = await import("../src/sites/store");
+const { createSite, updateContribution, updateMinAmount, updateSite } = await import("../src/sites/store");
 const { payRoutes } = await import("../src/pay/routes");
 const { createConnection, saveOnboarding } = await import("../src/stripe/store");
 
@@ -34,7 +34,7 @@ beforeEach(async () => {
   });
 });
 
-async function createSession(origin: string) {
+async function createSession(origin: string, overrides: Record<string, unknown> = {}) {
   return json(
     await payRoutes.handle(
       new Request("http://localhost/api/pay/session", {
@@ -45,7 +45,12 @@ async function createSession(origin: string) {
           // A fresh caller per request, so the per-IP limit never trips across tests.
           "x-forwarded-for": randomUUID(),
         },
-        body: JSON.stringify({ site: publicKey, amount: 10, returnUrl: `${origin}/thanks` }),
+        body: JSON.stringify({
+          site: publicKey,
+          amount: 10,
+          returnUrl: `${origin}/thanks`,
+          ...overrides,
+        }),
       }),
     ),
   );
@@ -92,5 +97,30 @@ describe("POST /api/pay/session contribution", () => {
     await updateContribution("user_1", 0);
     await createSession("https://example.com");
     expect(contribution()).toBe(0);
+  });
+});
+
+describe("POST /api/pay/session minimum", () => {
+  test("refuses one-off and monthly donations below the minimum, and says what it is", async () => {
+    await updateMinAmount("user_1", 5, "eur");
+    for (const monthly of [false, true]) {
+      const { status, body } = await createSession("https://example.com", {
+        amount: 4.99,
+        monthly,
+      });
+      expect(status).toBe(400);
+      expect(body).toEqual({ error: "below_minimum", minimum: 5, currency: "eur" });
+    }
+    expect(calledWith("createDonationSession")).toBeUndefined();
+  });
+
+  test("takes a donation of exactly the minimum", async () => {
+    await updateMinAmount("user_1", 5, "eur");
+    expect((await createSession("https://example.com", { amount: 5 })).status).toBe(200);
+  });
+
+  test("holds an account without its own minimum to the floor", async () => {
+    const { body } = await createSession("https://example.com", { amount: 0.5 });
+    expect(body).toEqual({ error: "below_minimum", minimum: 1, currency: "eur" });
   });
 });

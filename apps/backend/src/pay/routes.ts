@@ -81,6 +81,12 @@ export const payRoutes = new Elysia({ prefix: "/api/pay" })
         set.status = 400;
         return { error: "invalid_return_url" };
       }
+      // The widget may run on a snippet older than the current minimum, so the
+      // refusal carries what it needs to correct itself.
+      if (body.amount < site.minAmount) {
+        set.status = 400;
+        return { error: "below_minimum", minimum: site.minAmount, currency: site.currency };
+      }
       if (!isValidAmount(body.amount, site.currency)) {
         set.status = 400;
         return { error: "invalid_amount" };

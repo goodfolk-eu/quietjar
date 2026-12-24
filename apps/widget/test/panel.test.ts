@@ -144,3 +144,104 @@ describe("monthly donations", () => {
     }
   });
 });
+
+describe("minimum amount", () => {
+  function find<T extends HTMLElement>(panel: HTMLElement, selector: string): T {
+    const element = panel.querySelector<T>(selector);
+    if (!element) throw new Error(`${selector} is missing`);
+    return element;
+  }
+
+  function choices(panel: HTMLElement): (string | null)[] {
+    return Array.from(panel.querySelectorAll(".quietjar-panel__amount"), (el) => el.textContent);
+  }
+
+  function enter(panel: HTMLElement, value: string): void {
+    const custom = find<HTMLInputElement>(panel, ".quietjar-panel__custom");
+    custom.value = value;
+    custom.dispatchEvent(new Event("input"));
+  }
+
+  test("shows only the custom field when every preset is below the minimum", () => {
+    const { panel } = mount({ amounts: [2, 4], minAmount: 5 });
+    expect(choices(panel)).toEqual([]);
+    expect(find(panel, ".quietjar-panel__custom").hidden).toBe(false);
+    expect(find<HTMLButtonElement>(panel, ".quietjar-panel__submit").disabled).toBe(true);
+    expect(find(panel, ".quietjar-panel__notice").hidden).toBe(true);
+  });
+
+  test("names the minimum for a lower custom amount, until it is high enough", () => {
+    const { panel } = mount({ amounts: [5, 10], minAmount: 5 });
+    const notice = find(panel, ".quietjar-panel__notice");
+    const submit = find<HTMLButtonElement>(panel, ".quietjar-panel__submit");
+    expect(notice.hidden).toBe(true);
+
+    find(panel, ".quietjar-panel__amount--other").click();
+    enter(panel, "4");
+    expect(notice.hidden).toBe(false);
+    expect(notice.textContent).toBe("The minimum is €5.");
+    expect(submit.disabled).toBe(true);
+
+    enter(panel, "5");
+    expect(notice.hidden).toBe(true);
+    expect(submit.disabled).toBe(false);
+  });
+
+  async function payRefusedWith(body: Record<string, unknown>): Promise<HTMLElement> {
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify(body), { status: 400 })) as unknown as typeof fetch;
+    const stripe = window as unknown as { Stripe?: unknown };
+    stripe.Stripe = () => ({});
+    try {
+      const { panel } = mount({ amounts: [2, 4, 10, 20], currency: "eur" });
+      find(panel, ".quietjar-panel__amount--other").click();
+      enter(panel, "3");
+      find(panel, ".quietjar-panel__submit").click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      return panel;
+    } finally {
+      delete stripe.Stripe;
+    }
+  }
+
+  test("takes over a higher minimum from the server when the snippet is outdated", async () => {
+    const panel = await payRefusedWith({ error: "below_minimum", minimum: 5, currency: "eur" });
+    expect(choices(panel)).toEqual(["€10", "€20", "Other"]);
+    const notice = find(panel, ".quietjar-panel__notice");
+    expect(notice.hidden).toBe(false);
+    expect(notice.textContent).toBe("The minimum is €5.");
+    expect(find(panel, ".quietjar-panel__submit").textContent).toBe("Support €10");
+
+    const focused = (panel.getRootNode() as ShadowRoot).activeElement;
+    expect(focused?.textContent).toBe("€10");
+    expect(focused?.getAttribute("aria-describedby")).toBe(notice.id);
+  });
+
+  test("drops the notice once the supporter goes on with an allowed amount", async () => {
+    const panel = await payRefusedWith({ error: "below_minimum", minimum: 5, currency: "eur" });
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ error: "rate_limited" }), {
+        status: 429,
+      })) as unknown as typeof fetch;
+    const stripe = window as unknown as { Stripe?: unknown };
+    stripe.Stripe = () => ({});
+    try {
+      find(panel, ".quietjar-panel__submit").click();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      find(panel, ".quietjar-panel__submit").click();
+    } finally {
+      delete stripe.Stripe;
+    }
+    expect(find(panel, ".quietjar-panel__submit").textContent).toBe("Support €10");
+    expect(find(panel, ".quietjar-panel__notice").hidden).toBe(true);
+  });
+
+  test("does not show a minimum that is in another currency than the widget's", async () => {
+    const panel = await payRefusedWith({
+      error: "below_minimum",
+      minimum: 20_000,
+      currency: "idr",
+    });
+    expect(find(panel, ".quietjar-panel__error").textContent).toBe("Choose a different amount.");
+  });
+});

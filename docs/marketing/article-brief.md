@@ -46,7 +46,7 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 
 **For READMEs and newsletters.** A dynamic image that shows the widget with live goal progress and links into the donation panel, for places where scripts cannot run.
 
-**Amounts.** In EUR, donations from €1 to €500. Many currencies are supported; amounts and presets follow the currency.
+**Amounts.** In EUR, donations from €1 to €500. Many currencies are supported; amounts and presets follow the currency. The creator can raise the minimum for the account in the dashboard, never lower it below €1.
 
 **Pricing.** No platform fee, no monthly fee, no plans, no minimum. Stripe's processing comes off each donation and varies by payment method (1.5% + €0.25 on a standard European card). The creator chooses an optional contribution to QuietJar, 2% by default, 0% is fine. QuietJar is run by the Goodfolk foundation, a non-profit, and lives off these contributions. Supporters are never surcharged. Link to `/pricing/`.
 

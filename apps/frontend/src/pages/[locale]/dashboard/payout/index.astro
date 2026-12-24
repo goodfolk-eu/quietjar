@@ -247,6 +247,27 @@ const hintClass = "mt-1 text-xs text-gray-500";
       </section>
 
       <section class={cardClass}>
+        <h2 class="text-base font-semibold text-gray-800">{payout.minimum.title}</h2>
+        <div class="mt-4">
+          <label for="qj-minimum" class={labelClass}>{payout.minimum.label}</label>
+          <p id="qj-minimum-hint" class={hintClass}>{payout.minimum.hint}</p>
+          <div class="mt-2 flex items-center gap-2">
+            <input
+              id="qj-minimum"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              disabled
+              aria-describedby="qj-minimum-hint qj-minimum-status"
+              class="w-32 rounded-lg border border-gray-200 px-3 py-1.5 text-sm text-gray-800 focus:border-gray-600 focus:outline-hidden focus:ring-3 focus:ring-gray-100 disabled:opacity-50 aria-[invalid=true]:border-red-400"
+            />
+            <span id="qj-minimum-currency" class="text-sm text-gray-600"></span>
+          </div>
+        </div>
+        <p id="qj-minimum-status" class="mt-3 text-xs text-gray-500" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class={cardClass}>
         <h2 class="text-base font-semibold text-gray-800">{payout.receipts.title}</h2>
         <div class="mt-4 flex items-start justify-between gap-4">
           <div>
@@ -276,7 +297,7 @@ const hintClass = "mt-1 text-xs text-gray-500";
 </DashboardLayout>
 
 <script>
-  import { currencyForCountry } from "@quietjar/backend/currency";
+  import { amountBounds, currencyForCountry, toMinorUnits } from "@quietjar/backend/currency";
   import { MAX_SITE_URLS, normalizeSiteUrls } from "@quietjar/backend/site-urls";
   import { api } from "@/lib/api";
   import { formatMoney } from "@/lib/money";
@@ -319,6 +340,11 @@ const hintClass = "mt-1 text-xs text-gray-500";
       copy: string;
       copied: string;
       copyFailed: string;
+    };
+    minimum: {
+      tooLow: string;
+      tooHigh: string;
+      tooPrecise: string;
     };
     connect: string;
     connecting: string;
@@ -374,6 +400,9 @@ const hintClass = "mt-1 text-xs text-gray-500";
     const badgeSnippet = document.getElementById("qj-badge-snippet") as HTMLInputElement | null;
     const receiptsToggle = document.getElementById("qj-receipts") as HTMLInputElement | null;
     const receiptsStatus = document.getElementById("qj-receipts-status");
+    const minimumInput = document.getElementById("qj-minimum") as HTMLInputElement | null;
+    const minimumCurrency = document.getElementById("qj-minimum-currency");
+    const minimumStatus = document.getElementById("qj-minimum-status");
     const badgeCopy = document.getElementById("qj-badge-copy") as HTMLButtonElement | null;
 
     if (
@@ -508,8 +537,61 @@ const hintClass = "mt-1 text-xs text-gray-500";
       // was typed: that is what payments are checked against.
       showSavedSiteUrls(saved.siteUrls);
       siteStatus.textContent = copy.saved;
+      // The server resets the minimum along with the currency.
+      if (saved.currency !== shownMinimumCurrency) renderMinimum(saved.minAmount, saved.currency);
       renderDetails();
     }
+
+    let minimumTimer: ReturnType<typeof setTimeout> | undefined;
+    let shownMinimumCurrency = "";
+
+    function renderMinimum(value: number, currency: string): void {
+      // An amount typed for the old currency must not be saved in the new one.
+      clearTimeout(minimumTimer);
+      shownMinimumCurrency = currency;
+      if (!(minimumInput && minimumCurrency && minimumStatus)) return;
+      minimumInput.value = String(value);
+      minimumInput.disabled = false;
+      minimumInput.removeAttribute("aria-invalid");
+      minimumCurrency.textContent = currency.toUpperCase();
+      minimumStatus.textContent = "";
+    }
+
+    function minimumProblem(value: number, currency: string): string | null {
+      const { min, max } = amountBounds(currency);
+      const money = (amount: number) => formatMoney(toMinorUnits(amount), currency);
+      if (value < min) return copy.minimum.tooLow.replace("{min}", money(min));
+      if (value > max) return copy.minimum.tooHigh.replace("{max}", money(max));
+      if (toMinorUnits(value) / 100 !== value) return copy.minimum.tooPrecise;
+      return null;
+    }
+
+    async function saveMinimum(value: number, currency: string): Promise<void> {
+      if (!minimumStatus) return;
+      minimumStatus.textContent = copy.saving;
+      const { error } = await api.api.sites.minimum.put({ minAmount: value, currency });
+      // The currency changed meanwhile, and the field already shows its reset.
+      if (currency !== shownMinimumCurrency) return;
+      minimumStatus.textContent = error ? copy.saveFailed : copy.saved;
+    }
+
+    minimumInput?.addEventListener("input", () => {
+      clearTimeout(minimumTimer);
+      if (minimumStatus) minimumStatus.textContent = "";
+      minimumInput.removeAttribute("aria-invalid");
+      if (minimumInput.value === "") return;
+      const value = Number(minimumInput.value);
+      const currency = shownMinimumCurrency;
+      const problem = minimumProblem(value, currency);
+      if (problem) {
+        minimumInput.setAttribute("aria-invalid", "true");
+        if (minimumStatus) minimumStatus.textContent = problem;
+        return;
+      }
+      minimumTimer = setTimeout(() => {
+        void saveMinimum(value, currency);
+      }, 600);
+    });
 
     let saveTimer: ReturnType<typeof setTimeout> | undefined;
     function scheduleSave(): void {
@@ -847,6 +929,7 @@ const hintClass = "mt-1 text-xs text-gray-500";
       details.siteUrls = site.siteUrls;
       connected = site.connected;
       renderContribution(site.contribution);
+      renderMinimum(site.minAmount, site.currency);
       if (receiptsToggle) {
         receiptsToggle.checked = site.receipts;
         receiptsToggle.disabled = false;

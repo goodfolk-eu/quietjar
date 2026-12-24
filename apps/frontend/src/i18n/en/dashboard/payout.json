@@ -22,6 +22,14 @@
       "copied": "Copied",
       "copyFailed": "Copy failed"
     },
+    "minimum": {
+      "title": "Minimum donation",
+      "label": "Smallest amount supporters can give",
+      "hint": "Applies to one-off and new monthly donations. Monthly donations that are already running stay as they are. After a change, copy your widget snippet again so it offers the right amounts.",
+      "tooLow": "The minimum cannot go below {min}. Payment processing fees take most of a smaller donation.",
+      "tooHigh": "The minimum cannot go above {max}, the largest donation we accept.",
+      "tooPrecise": "Use at most two decimals."
+    },
     "receipts": {
       "title": "Receipts",
       "label": "Email supporters a receipt",

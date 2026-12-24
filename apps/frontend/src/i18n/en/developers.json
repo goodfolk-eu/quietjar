@@ -3,7 +3,7 @@
     "eyebrow": "For developers",
     "title": "A support button for your docs site.",
     "sub": "One script tag. No layout shift. Give it a goal and it hides once the goal is met. Fully configurable.",
-    "snippet": "<script>\n  window.QuietJar = {\n    \"site\": \"qj_your_site_id\",\n    \"currency\": \"eur\",\n    \"amounts\": [3, 5, 10],\n    \"labels\": {\n      \"headline\": \"Support this site\",\n      \"body\": \"Enjoying the docs? Buy us a coffee.\",\n      \"action\": \"Tip\"\n    },\n    \"style\": { \"color\": \"#0369a1\", \"font\": \"rounded\" },\n    \"close\": { \"enabled\": true, \"after\": \"session\" },\n    \"position\": { \"corner\": \"bottom-right\" }\n  };\n</script>\n<script src=\"https://quietjar.com/js/latest/quietjar.js\" async></script>",
+    "snippet": "<script>\n  window.QuietJar = {\n    \"site\": \"qj_your_site_id\",\n    \"currency\": \"eur\",\n    \"minAmount\": 1,\n    \"amounts\": [3, 5, 10],\n    \"labels\": {\n      \"headline\": \"Support this site\",\n      \"body\": \"Enjoying the docs? Buy us a coffee.\",\n      \"action\": \"Tip\"\n    },\n    \"style\": { \"color\": \"#0369a1\", \"font\": \"rounded\" },\n    \"close\": { \"enabled\": true, \"after\": \"session\" },\n    \"position\": { \"corner\": \"bottom-right\" }\n  };\n</script>\n<script src=\"https://quietjar.com/js/latest/quietjar.js\" async></script>",
     "install": {
       "title": "Install",
       "steps": [
@@ -78,7 +78,14 @@
           "type": "number[]",
           "required": "no",
           "default": "per-currency presets",
-          "description": "Amounts offered in the checkout, in major units. At most 4 are kept, deduplicated and sorted. Entries that are not finite numbers or sit outside the currency's bounds are dropped; if none survive, the presets are used."
+          "description": "Amounts offered in the checkout, in major units. At most 4 are kept, deduplicated and sorted. Entries that are not finite numbers or sit outside the currency's bounds are dropped; if none survive, the presets are used. Amounts below minAmount are hidden."
+        },
+        {
+          "name": "minAmount",
+          "type": "number",
+          "required": "no",
+          "default": "the currency's lowest amount",
+          "description": "The smallest donation supporters can choose, in major units, one-off or monthly. It defaults to the lowest amount the currency allows, 1 for eur. If every preset is lower, the checkout shows only the custom amount field. Set the minimum for your account under Payout in the dashboard, and the snippet you copy includes it. Payments below the account minimum are refused, so a lower value here has no effect at checkout."
         },
         {
           "name": "labels.headline",
@@ -271,6 +278,10 @@
         {
           "name": "amounts",
           "line": "amounts: [3, 5, 10] offers three preset buttons in the checkout, shown in the site's currency."
+        },
+        {
+          "name": "minAmount",
+          "line": "minAmount: 5 hides preset buttons below 5 and asks supporters for at least that in the custom field."
         },
         {
           "name": "close.after",

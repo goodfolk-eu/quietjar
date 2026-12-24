@@ -335,3 +335,62 @@ describe("PUT /api/sites/receipts", () => {
     expect((await get()).body.site).toMatchObject({ receipts: true });
   });
 });
+
+describe("PUT /api/sites/minimum", () => {
+  async function putMinimum(minAmount: number, currency = "eur") {
+    return json(
+      await siteRoutes.handle(request("PUT", "/api/sites/minimum", { minAmount, currency })),
+    );
+  }
+
+  async function savedMinimum(): Promise<unknown> {
+    return ((await get()).body.site as Record<string, unknown>).minAmount;
+  }
+
+  test("refuses a signed-out caller", async () => {
+    session.user = null;
+    expect((await putMinimum(5)).status).toBe(401);
+  });
+
+  test("starts at the currency's floor and keeps what the creator saves", async () => {
+    expect(await savedMinimum()).toBe(1);
+    expect((await putMinimum(7.5)).status).toBe(200);
+    expect(await savedMinimum()).toBe(7.5);
+  });
+
+  test("refuses an amount below the floor, above the ceiling or finer than a cent", async () => {
+    await get();
+    await putMinimum(5);
+    for (const amount of [0.99, 0, -5, 501, 2.005]) {
+      const { status, body } = await putMinimum(amount);
+      expect(status).toBe(400);
+      expect(body.error).toBe("invalid_amount");
+    }
+    expect(await savedMinimum()).toBe(5);
+  });
+
+  test("refuses an amount typed for a currency the site no longer uses", async () => {
+    await get();
+    await put(payload({ currency: "usd" }));
+    const { status, body } = await putMinimum(10, "eur");
+    expect(status).toBe(409);
+    expect(body.error).toBe("currency_changed");
+    expect(await savedMinimum()).toBe(1);
+  });
+
+  test("survives other changes, and resets to the new floor with the currency", async () => {
+    await get();
+    await put(payload());
+    await putMinimum(5);
+
+    const same = await put(payload({ siteUrls: ["other.example"] }));
+    expect((same.body.site as Record<string, unknown>).minAmount).toBe(5);
+    expect(await savedMinimum()).toBe(5);
+
+    const changed = await put(payload({ currency: "idr" }));
+    expect((changed.body.site as Record<string, unknown>).minAmount).toBe(20_000);
+    expect(await savedMinimum()).toBe(20_000);
+    await put(payload());
+    expect(await savedMinimum()).toBe(1);
+  });
+});

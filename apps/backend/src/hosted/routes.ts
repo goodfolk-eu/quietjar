@@ -277,6 +277,7 @@ export const publicHostedRoutes = new Elysia({ prefix: "/api/hosted" })
           color: page.color,
           site: site.publicKey,
           currency: site.currency,
+          minAmount: site.minAmount,
           goalId: goal?.id ?? null,
           monthly: page.monthly,
           acceptingPayments: connection?.onboarding?.identity === "done",
