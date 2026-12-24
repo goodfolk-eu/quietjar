@@ -2,6 +2,7 @@
 title: "Ko-fi vs Buy Me a Coffee: fees and features side by side"
 description: Ko-fi is cheaper for one-time tips if you switch off Standard mode. For memberships and shops the fees are close. Here is the full, dated comparison.
 publishedDate: 2026-12-23
+updatedDate: 2026-12-24
 pillar: audience
 draft: false
 faq:
@@ -150,6 +151,8 @@ One thing neither does, as far as we found, is tie the website button to a goal.
 - you want yearly or lifetime memberships
 - your supporters read French, Spanish, German, Italian or Ukrainian
 - you want the option to let supporters cover the card fee
+
+Both are established services. If you or your supporters wonder about privacy, refunds or fake pages, read [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
 
 If neither fits, look at [the best Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/). European creators can start with [the European alternatives](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
 

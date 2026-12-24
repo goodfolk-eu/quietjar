@@ -2,7 +2,7 @@
 title: 9 best Buy Me a Coffee alternatives, with fees compared
 description: Ko-fi is the best Buy Me a Coffee alternative for most creators. Compare nine options on fees, payment methods and who each one suits.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-23
+updatedDate: 2026-12-24
 pillar: audience
 draft: false
 faq:
@@ -45,7 +45,9 @@ The Ghost prices are for its hosted plans, billed yearly.
 
 Buy Me a Coffee has the friendliest brand in the space, and its floating widget takes payment right on your site. Every feature is included from the start. If that suits you, there is no urgent reason to leave.
 
-These are the reasons people do:
+Safety does not have to be one either. Buy Me a Coffee is an established service, and we explain how it handles cards, data and refunds in [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
+
+These are the reasons people do leave:
 
 - **The fee on tips.** You pay 5% on every tip, and its help center lists processing and payout fees on top. On a $5 tip, that leaves you about $4.28 in the US and $4.23 elsewhere.
 - **The payment methods.** Its pages list cards, Apple Pay, Google Pay and Cash App. For creators who charge in euros, we also saw iDEAL on 23 December 2026, on the hosted page and in the website widget. We found no PayPal or Bancontact.

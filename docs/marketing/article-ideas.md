@@ -49,7 +49,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | 19 | PayPal donate button: how to set it up, and when to use something else | The full PayPal setup, its limits (personal accounts, no Apple Pay in some places, held funds), and alternatives. | C, P | AC, Q8 | P2 | 3,650 | Next |
 | 20 | How to add a donate button on Webflow and Framer | Embed setup for the two design-led builders. | C | AC | P3 | 10 | To do |
 | 21 | How to add a donate button to a Next.js or React site | Script loading, avoiding hydration issues, and keeping layout stable. | M | AC | P3 | 0 | To do |
-| 22 | Is Ko-fi safe? Is Buy Me a Coffee legit? | What people mean when they ask, what each platform does with payments and personal data, and what visitors see when they pay on your site. Answers "is ko-fi safe" (1,000 a month) and "is buy me a coffee legit" (390). | C, P | Q10 | P2 | 2,040 | Next |
+| 22 | Is Ko-fi safe? Is Buy Me a Coffee legit? | Who processes the card, what the creator sees, refunds, fake pages, and how to check a page before paying. Answers "is ko-fi safe" (1,000 a month) and "is buy me a coffee legit" (390). | C, P | Q10 | P2 | 2,040 | Done |
 
 ## Alternatives and comparisons
 
@@ -73,7 +73,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 33 | Donate buttons with Apple Pay, Google Pay and iDEAL | Which tools support all three, how wallets show up on a page, and why it matters for mobile visitors. | All | P25 | P1 | 10 | Done |
-| 34 | Can you use Stripe to accept donations on a personal website? | Stripe's rules on tips and donations for individuals, why personal tip links get flagged, and safe ways to do it. The engines currently disagree on this. | M, C | P11, Q8 | P1 | 1,820 | Done |
+| 34 | Stripe donations: who can accept them, rules and setup | Stripe's rules on tips, donations and personal fundraising, country limits, setup, fees, and whether a donate.stripe.com link is legit. | M, C | P11, Q8 | P1 | 1,820 | Done |
 | 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Each number comes from that platform's pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Done |
 | 36 | Why small donations lose so much to fees | The fixed per-transaction fee explained with examples, and what that means for €2 and €5 gifts. | All | Q4 | P2 | 30 | To do |
 | 37 | How a visitor donates in two taps, with no account | It covers what slows donors down (forms, accounts, redirects to log in) and what a fast checkout looks like. | All | P26, Q10 | P2 | 0 | To do |
