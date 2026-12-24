@@ -26,7 +26,7 @@ for file in "$@"; do
     apps/frontend/src/i18n/*.json) i18n="$i18n $file" ;;
     apps/frontend/src/content/articles/*.md | apps/frontend/src/*.astro) texts="$texts $file" ;;
     docs/marketing/*.md | .agents/skills/*.md) texts="$texts $file" ;;
-    .opencode/commands/*.md | apps/*/AGENTS.md) texts="$texts $file" ;;
+    .opencode/commands/*.md | apps/*/AGENTS.md | apps/astro/README.md) texts="$texts $file" ;;
     README.md | AGENTS.md | CONTRIBUTING.md | SECURITY.md) texts="$texts $file" ;;
   esac
 done

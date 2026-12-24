@@ -18,7 +18,7 @@ The full code style lives in [AGENTS.md](AGENTS.md).
 
 ## License of contributions
 
-QuietJar is licensed under the [AGPL-3.0](LICENSE). By opening a pull request, you agree that your contribution is licensed under the same terms.
+QuietJar is licensed under the [AGPL-3.0](LICENSE). By opening a pull request, you agree that your contribution is licensed under the same terms. Contributions to `apps/astro` fall under its [MIT license](apps/astro/LICENSE) instead.
 
 ## Security issues
 

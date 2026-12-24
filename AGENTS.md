@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Bun monorepo. Workspaces: `apps/frontend` (Astro) and `apps/backend` (Elysia/BetterAuth).
+Bun monorepo. Workspaces: `apps/frontend` (Astro), `apps/backend` (Elysia/BetterAuth),
+`apps/widget` (the embed script) and `apps/astro` (the Astro integration, packaged for npm).
 
 - Node: 24, pinned in `.nvmrc` (`nvm use`). Astro needs 22.12 or newer; the slopsift
   Claude Code plugin needs 24.
@@ -30,8 +31,8 @@ Bypass a blocking hook with `git commit --no-verify` or `git push --no-verify`.
 The `bun run slop` command checks the written texts with [slopsift](https://slopsift.dev).
 It fails on any warning. `scripts/slop` defines the scope: articles, Astro files, i18n
 strings, `docs/marketing` (minus `research/` and `explainer/`), the root and app
-`AGENTS.md` files, the other root docs, the skills and the OpenCode commands. Legal
-pages are out of scope on purpose. slopsift cannot read JSON, so `scripts/slop-i18n.ts`
+`AGENTS.md` files, the other root docs, the Astro integration README, the skills and the
+OpenCode commands. Legal pages are out of scope on purpose. slopsift cannot read JSON, so `scripts/slop-i18n.ts`
 lints each i18n string on its own and skips two prose rules that misfire on short UI copy.
 
 The pre-commit hook lints the working tree copy of each staged file, so unstaged edits

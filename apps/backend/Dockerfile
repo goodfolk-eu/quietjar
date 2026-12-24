@@ -8,6 +8,7 @@ WORKDIR /app
 COPY package.json bun.lock* ./
 # Copy every workspace manifest so bun sees the full workspace set from the
 # lockfile; otherwise the install fails its frozen-lockfile check and prunes src.
+COPY apps/astro/package.json ./apps/astro/package.json
 COPY apps/backend/package.json ./apps/backend/package.json
 COPY apps/frontend/package.json ./apps/frontend/package.json
 COPY apps/widget/package.json ./apps/widget/package.json
