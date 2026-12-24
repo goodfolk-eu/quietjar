@@ -28,7 +28,7 @@ import { businessUrlFor, hostedPageUrl } from "./url";
 
 export const MAX_DISPLAY_NAME_LENGTH = 60;
 export const MAX_TITLE_LENGTH = 100;
-export const MAX_DESCRIPTION_LENGTH = 500;
+export const MAX_DESCRIPTION_LENGTH = 2000;
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 

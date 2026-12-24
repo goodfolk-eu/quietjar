@@ -198,6 +198,14 @@ describe("PUT /api/hosted/current", () => {
     expect((await put(payload({ handle: "a" }))).body.error).toBe("invalid_handle");
   });
 
+  test("takes a description of up to 2000 characters", async () => {
+    await signIn("user_1", "creator@example.com");
+    const longest = "a".repeat(2000);
+    const { body } = await put(payload({ description: longest }));
+    expect((body.page as Record<string, unknown>).description).toBe(longest);
+    expect((await put(payload({ description: `${longest}a` }))).status).toBe(422);
+  });
+
   test("refuses an empty display name and a malformed colour", async () => {
     await signIn("user_1", "creator@example.com");
     expect((await put(payload({ displayName: " " }))).body.error).toBe("invalid_display_name");

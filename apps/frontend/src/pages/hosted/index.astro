@@ -98,11 +98,11 @@ const copy = dictionary("en").hosted;
             </aside>
           </div>
 
-          <p
+          <div
             id="qj-description"
-            class="qj-about hidden text-base leading-relaxed whitespace-pre-line text-qj-body sm:text-lg"
+            class="qj-about hidden min-w-0 space-y-4 text-base leading-relaxed wrap-anywhere whitespace-pre-line text-qj-body sm:text-lg [&_a]:text-(--qj-page-accent) [&_a]:underline [&_a]:underline-offset-4 [&_ol]:list-decimal [&_ol]:ps-6 [&_ul]:list-disc [&_ul]:ps-6"
           >
-          </p>
+          </div>
         </div>
       </main>
     </div>
@@ -185,6 +185,7 @@ const copy = dictionary("en").hosted;
       import { mountPanel } from "@quietjar/widget/embed";
       import { fetchGoalProgress, meterLabel, meterRatio } from "@quietjar/widget/goal";
       import { API_ORIGIN } from "@/lib/api-origin";
+      import { renderDescription } from "@/lib/description-markdown";
 
       interface PublicPage {
         displayName: string;
@@ -279,7 +280,7 @@ const copy = dictionary("en").hosted;
 
           const description = byId("qj-description");
           if (description && data.description) {
-            description.textContent = data.description;
+            description.replaceChildren(renderDescription(data.description));
             description.classList.remove("hidden");
           }
 

@@ -1,5 +1,6 @@
 ---
 import { DEFAULT_COLOR } from "@quietjar/widget/config";
+import { Icon } from "astro-icon/components";
 import Container from "@/components/container.astro";
 import { dictionary } from "@/i18n/t";
 import DashboardLayout from "@/layouts/DashboardLayout.astro";
@@ -23,6 +24,14 @@ const secondaryButtonClass =
   "rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-800 transition hover:bg-gray-50 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-100 disabled:pointer-events-none disabled:opacity-50";
 const labelClass = "block text-sm font-medium text-gray-700";
 const hintClass = "mt-1 text-xs text-gray-500";
+
+const formats = [
+  { format: "bold", label: hosted.formatBold, icon: "bx:bold" },
+  { format: "italic", label: hosted.formatItalic, icon: "bx:italic" },
+  { format: "link", label: hosted.formatLink, icon: "bx:link" },
+  { format: "bulletList", label: hosted.formatBulletList, icon: "bx:list-ul" },
+  { format: "numberedList", label: hosted.formatNumberedList, icon: "bx:list-ol" },
+];
 
 const images = [
   {
@@ -129,7 +138,23 @@ const images = [
         <div class="mt-4">
           <label for="qj-hosted-description" class={labelClass}>{hosted.description}</label>
           <p class={hintClass}>{hosted.descriptionHint}</p>
-          <textarea id="qj-hosted-description" rows="4" maxlength="500" class={`${fieldClass} resize-y`}></textarea>
+          <div role="group" aria-label={hosted.formatting} class="mt-2 flex gap-1">
+            {
+              formats.map(({ format, label, icon }) => (
+                <button
+                  type="button"
+                  data-format={format}
+                  aria-label={label}
+                  title={label}
+                  class="rounded-lg border border-gray-200 p-2 text-gray-700 transition hover:bg-gray-50 focus:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-200"
+                >
+                  <Icon name={icon} class="size-4" aria-hidden="true" />
+                </button>
+              ))
+            }
+          </div>
+          <textarea id="qj-hosted-description" rows="8" maxlength="2000" class={`${fieldClass} resize-y`}></textarea>
+          <p id="qj-hosted-description-status" class="mt-1 text-xs text-red-700" role="status" aria-live="polite"></p>
         </div>
 
         <div class="mt-4">
@@ -240,6 +265,7 @@ const images = [
 
 <script>
   import { API_ORIGIN, api } from "@/lib/api";
+  import { formatEdit, type MarkdownFormat } from "@/lib/markdown-toolbar";
   import { IMAGE_TARGETS, resizeImage } from "@/lib/resize-image";
 
   interface HostedPage {
@@ -274,6 +300,7 @@ const images = [
   const nameEl = document.getElementById("qj-hosted-name") as HTMLInputElement | null;
   const titleEl = document.getElementById("qj-hosted-title") as HTMLInputElement | null;
   const descriptionEl = document.getElementById("qj-hosted-description") as HTMLTextAreaElement | null;
+  const descriptionStatusEl = document.getElementById("qj-hosted-description-status");
   const goalEl = document.getElementById("qj-hosted-goal") as HTMLSelectElement | null;
   const goalEmptyEl = document.getElementById("qj-hosted-goal-empty");
   const monthlyEl = document.getElementById("qj-hosted-monthly") as HTMLInputElement | null;
@@ -294,6 +321,7 @@ const images = [
     nameEl &&
     titleEl &&
     descriptionEl &&
+    descriptionStatusEl &&
     goalEl &&
     goalEmptyEl &&
     monthlyEl &&
@@ -314,6 +342,7 @@ const images = [
     const nameInput = nameEl;
     const titleInput = titleEl;
     const descriptionInput = descriptionEl;
+    const descriptionStatus = descriptionStatusEl;
     const goalSelect = goalEl;
     const goalEmpty = goalEmptyEl;
     const monthlyToggle = monthlyEl;
@@ -328,6 +357,8 @@ const images = [
       handleStatus: Record<HandleStatus | "checking", string>;
       handleConfirm: string;
       handleSaved: string;
+      formatLinkText: string;
+      descriptionTooLong: string;
       upload: string;
       replace: string;
       uploading: string;
@@ -513,8 +544,33 @@ const images = [
     for (const input of [nameInput, titleInput, descriptionInput]) {
       input.addEventListener("input", scheduleSave);
     }
+    descriptionInput.addEventListener("input", () => {
+      descriptionStatus.textContent = "";
+    });
     goalSelect.addEventListener("change", scheduleSave);
     monthlyToggle.addEventListener("change", scheduleSave);
+
+    function formatDescription(format: MarkdownFormat): void {
+      const { value, selectionStart, selectionEnd, maxLength } = descriptionInput;
+      const edit = formatEdit(format, value, selectionStart, selectionEnd, copy.formatLinkText);
+      descriptionInput.focus();
+      if (value.length - (edit.to - edit.from) + edit.text.length > maxLength) {
+        descriptionStatus.textContent = copy.descriptionTooLong;
+        return;
+      }
+      descriptionInput.setSelectionRange(edit.from, edit.to);
+      // execCommand is deprecated, but it is the only edit that keeps the
+      // browser's undo history. It fires the input event itself.
+      if (!document.execCommand("insertText", false, edit.text)) {
+        descriptionInput.setRangeText(edit.text);
+        descriptionInput.dispatchEvent(new Event("input"));
+      }
+      descriptionInput.setSelectionRange(edit.selectionStart, edit.selectionEnd);
+    }
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-format]")) {
+      button.addEventListener("click", () => formatDescription(button.dataset.format as MarkdownFormat));
+    }
 
     function setColor(value: string, syncHex: boolean): void {
       if (syncHex) hexInput.value = value;
