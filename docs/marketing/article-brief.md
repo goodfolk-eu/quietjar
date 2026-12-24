@@ -26,7 +26,7 @@ Only claim what is on this list. If you need a fact that is not here, check the 
 <script src="https://quietjar.com/js/latest/quietjar.js" async></script>
 ```
 
-Works on any site that lets you paste HTML. The developer page says Astro, Hugo, Docusaurus and VitePress work the same way: the snippet goes in the layout or the page. Payments are only accepted from the site address you registered and your hosted page.
+Works on any site that lets you paste HTML. The developer page says Astro, Hugo, Docusaurus and VitePress work the same way: the snippet goes in the layout or the page. Astro also has a package: `npx astro add @quietjar/astro`, then add the site key in `astro.config.mjs`. Payments are only accepted from the site address you registered and your hosted page.
 
 **No website?** Every account gets a hosted page at `quietjar.com/@yourname` that you can share instead.
 
@@ -40,7 +40,7 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 
 **Payments infrastructure.** Built on Stripe. QuietJar opens the payment account for you during setup; you do not need your own Stripe integration.
 
-**Performance.** The script is 38.6 kB (11.7 kB gzipped) and takes around 40 ms to load on a cold cache. It floats in a fixed corner layer, so it causes no layout shift. Stripe's payment code only loads when someone opens the checkout. The widget does no tracking and sets no cookies, so it needs no cookie banner.
+**Performance.** The script is about 42 kB (13 kB gzipped) and takes around 40 ms to load on a cold cache. It floats in a fixed corner layer, so it causes no layout shift. Stripe's payment code only loads when someone opens the checkout. The widget does no tracking and sets no cookies, so it needs no cookie banner.
 
 **Customization.** A creator can set the position (six corners: bottom or top, left, center or right), accent color, font (system, serif, rounded, mono), icon, headline, body, button label, preset amounts (up to 4), currency and custom CSS. The `mount.target` setting places the widget inline inside an element instead of floating. The function `window.QuietJar.open()` opens the checkout from your own button or link.
 

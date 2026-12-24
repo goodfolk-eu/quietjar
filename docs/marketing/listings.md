@@ -97,7 +97,7 @@ These are where our actual buyers compare tools.
 - [ ] **P1** Creator economy tool maps: Creator Economy Market Map (SignalFire), Creator Wizard, Creator Tools
 - [ ] **P2** Indie web lists: IndieWeb wiki "donation" and "support" pages - https://indieweb.org/
 - [ ] **P2** Ghost integrations directory - https://ghost.org/integrations/
-- [ ] **P2** Astro integrations directory - https://astro.build/integrations/
+- [ ] **P2** Astro integrations directory - requested 2026-12-24, waiting for its weekly update: https://astro.build/integrations/. It picks up `@quietjar/astro` from npm by keyword
 - [ ] **P2** Hugo themes and modules (only once we have a module)
 - [ ] **P2** Eleventy plugins list
 - [ ] **P2** Jekyll plugins list
@@ -137,7 +137,7 @@ Licensed under AGPL-3.0 (OSI-approved), which OpenAlternative, awesome lists and
 - [x] **P2** DEV Community organization page - created 2026-12-23: https://dev.to/quietjar. The launch article now lives under it
 - [x] **P2** Hacker News "Show HN" - posted on launch day, see the launch day section
 - [ ] **P2** Lobsters (needs an invite)
-- [ ] **P2** npm package page (if we ship the embed as a package)
+- [x] **P2** npm package page - published 2026-12-24: https://www.npmjs.com/package/@quietjar/astro (`@quietjar/astro`, the Astro integration, MIT)
 - [ ] **P2** jsDelivr / unpkg (automatic once on npm)
 - [x] **P3** LibHunt - already indexed from GitHub: https://www.libhunt.com/r/quietjar. Suggested name, description and topics on 2026-12-23
 - [ ] **P3** Console.dev (newsletter, pitch)

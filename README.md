@@ -15,7 +15,7 @@ Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar 
 - **Goals that end.** Monthly or one-off goals with a progress bar. Once a goal is met, the button steps aside until the next one starts.
 - **Checkout on your page.** Apple Pay, Google Pay, cards, iDEAL and Bancontact, in two taps, with no layout shift.
 - **Polite to supporters.** After someone gives, the button thanks them and stops asking for a while.
-- **Small and fast.** One script tag, 11.7 kB gzipped, around 40 ms to load.
+- **Small and fast.** One script tag, about 13 kB gzipped, around 40 ms to load.
 - **No platform fee.** The hosted service charges no fee and no monthly fee. Creators pay Stripe's processing and choose an optional contribution to the Goodfolk foundation, 2% by default.
 
 ## Stack

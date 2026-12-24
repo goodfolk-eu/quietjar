@@ -48,6 +48,11 @@ const dev = copy.developers;
           }
         </ol>
         <p class="text-[15.5px] leading-[1.62] text-qj-ink-2">{dev.install.frameworks}</p>
+        <a
+          href={localizedPath(dev.install.astroLink.href, locale)}
+          class="self-start text-[15px] font-semibold text-qj-accent transition hover:text-qj-ink">
+          {dev.install.astroLink.label}
+        </a>
       </section>
       <section class="flex flex-col gap-4">
         <h2 class="font-display text-[26px] font-bold tracking-[-0.028em] text-qj-ink">{dev.settings.title}</h2>

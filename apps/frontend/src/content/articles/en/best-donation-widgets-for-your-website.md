@@ -117,7 +117,7 @@ Givebutter's help center says "individual (personal) fundraising accounts are no
 
 This is the part most comparisons skip. A donation widget is third-party code on every page of your site, so it should cost your readers as little as possible.
 
-The QuietJar script is 38.6 kB, or 11.7 kB gzipped, and loads in around 40 ms on a cold cache. It floats in a fixed corner layer, so it causes zero layout shift. Stripe's payment code only loads when someone opens the checkout, and the widget sets no cookies, so you need no cookie banner for it.
+The QuietJar script is about 42 kB, or 13 kB gzipped, and loads in around 40 ms on a cold cache. It floats in a fixed corner layer, so it causes zero layout shift. Stripe's payment code only loads when someone opens the checkout, and the widget sets no cookies, so you need no cookie banner for it.
 
 We did not measure the other widgets, so we will not quote numbers for them. You can check any widget yourself: run [PageSpeed Insights](https://pagespeed.web.dev/) on your page with and without it, and compare the layout shift score and the total blocking time.
 

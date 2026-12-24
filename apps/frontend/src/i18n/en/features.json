@@ -26,7 +26,7 @@
           "label": "to load, cold cache"
         },
         {
-          "value": "11.7 kB",
+          "value": "13 kB",
           "label": "gzipped over the wire"
         },
         {

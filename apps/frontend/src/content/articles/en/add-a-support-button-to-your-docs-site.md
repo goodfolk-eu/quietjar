@@ -13,7 +13,7 @@ faq:
   - question: Should I use GitHub Sponsors or a donate button on my docs?
     answer: Both. GitHub Sponsors and FUNDING.yml put a Sponsor button on your repo, which suits developers who already have a GitHub account. A button on your docs reaches the much larger group who only read the docs, and lets them pay without an account.
   - question: Will a support widget slow down my docs?
-    answer: The QuietJar script is 11.7 kB gzipped, loads with async, and floats in a fixed corner layer, so it causes no layout shift. Stripe's payment code only loads when someone opens the checkout.
+    answer: The QuietJar script is about 13 kB gzipped, loads with async, and floats in a fixed corner layer, so it causes no layout shift. Stripe's payment code only loads when someone opens the checkout.
 ---
 
 Put the support button on your docs site, not only in your repo. Your users read the docs every day and open the repo rarely. Add a small, quiet button in a corner, tie it to a real cost, and paste one snippet into your framework's head config. Below are tested steps for Docusaurus, VitePress and Starlight.
@@ -171,7 +171,7 @@ VitePress and Docusaurus switch pages in the browser without a full reload. The 
 
 ## Will it slow down your docs?
 
-No, and it will not push your content around. The script is 38.6 kB, or 11.7 kB gzipped, and loads in around 40 ms on a cold cache. The `async` attribute means it never blocks the page from rendering.
+No, and it will not push your content around. The script is about 42 kB, or 13 kB gzipped, and loads in around 40 ms on a cold cache. The `async` attribute means it never blocks the page from rendering.
 
 The widget floats in a fixed corner layer, so it causes zero layout shift. Stripe's payment code only loads when someone opens the checkout. The widget sets no cookies and does no tracking, so your docs do not need a cookie banner because of it. It is also [open source under the AGPL-3.0](https://codefloe.com/Goodfolk.eu/quietjar), so you can read every line before you add it to your docs.
 

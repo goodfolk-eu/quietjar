@@ -15,7 +15,7 @@ faq:
   - question: Should I hardcode my site id in the template?
     answer: You do not have to. Put it under [params.quietjar] in hugo.toml and read it with site.Params.quietjar.site. That keeps all your QuietJar settings in one place, next to the rest of your site config.
   - question: Will a donate button slow down my Hugo site?
-    answer: The QuietJar script is 11.7 kB gzipped and loads in around 40 ms on a cold cache. It loads with async, floats in a fixed corner layer so nothing on your page moves, and Stripe's payment code only loads when someone opens the checkout.
+    answer: The QuietJar script is about 13 kB gzipped and loads in around 40 ms on a cold cache. It loads with async, floats in a fixed corner layer so nothing on your page moves, and Stripe's payment code only loads when someone opens the checkout.
 ---
 
 To add a donation button to a Hugo site, put the QuietJar snippet in a partial and call that partial from your base template, just before `</body>`. Keep your site id in `hugo.toml` so it is not hardcoded in the template. The button then shows on every page, and supporters pay right there with Apple Pay, Google Pay, cards or iDEAL.
@@ -166,7 +166,7 @@ Then write `{{< support-button label="Chip in for hosting" >}}` in any post. Wit
 
 ## Does a donation button slow down your Hugo site?
 
-Barely. People pick Hugo because it is fast, and the button should not change that. The QuietJar script is 38.6 kB, or 11.7 kB gzipped, and loads in around 40 ms on a cold cache, according to our [developer page](/developers/).
+Barely. People pick Hugo because it is fast, and the button should not change that. The QuietJar script is about 42 kB, or 13 kB gzipped, and loads in around 40 ms on a cold cache, according to our [developer page](/developers/).
 
 The `async` attribute means the browser does not wait for the script before showing your page. The button floats in a fixed corner layer, so there is zero layout shift. Stripe's payment code only loads when someone opens the checkout, and the widget sets no cookies, so you do not need a cookie banner for it.
 

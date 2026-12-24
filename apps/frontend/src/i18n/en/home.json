@@ -121,7 +121,7 @@
       {
         "title": "Two-tap checkout",
         "description": "No forms to fill, no account to create. Just tap and it is done.",
-        "perf": "Loads in 40 ms. 11.7 kB gzipped. No layout shift."
+        "perf": "Loads in 40 ms. About 13 kB gzipped. No layout shift."
       },
       {
         "title": "Familiar payment methods",
@@ -211,7 +211,7 @@
         "name": "Will it slow down my site?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The script is 11.7 kB gzipped, loads in about 40 ms and causes no layout shift."
+          "text": "No. The script is about 13 kB gzipped, loads in about 40 ms and causes no layout shift."
         }
       },
       {

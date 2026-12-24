@@ -11,7 +11,11 @@
         "Fill in your site id from the dashboard. If you are logged in on this site, it is already filled in.",
         "Adjust the settings below. Every one of them has a default, so the snippet works as pasted."
       ],
-      "frameworks": "Plain HTML shown here. Astro, Hugo, Docusaurus, and VitePress work the same way: the snippet goes in the layout or in the page.",
+      "frameworks": "Plain HTML shown here. Hugo, Docusaurus, and VitePress work the same way: the snippet goes in the layout or in the page. On Astro, run npx astro add @quietjar/astro and add your site id to the config. It takes the same settings.",
+      "astroLink": {
+        "label": "Read the Astro guide",
+        "href": "/articles/add-a-donation-button-to-astro/"
+      },
       "copy": "Copy",
       "copied": "Copied"
     },
@@ -290,7 +294,7 @@
     },
     "performance": {
       "title": "Performance",
-      "text": "Script size: 38.6 kB (11.7 kB gzipped over the wire). Load time: around 40 ms on a cold cache. The button floats in a fixed corner layer, so it displaces nothing on your page: zero layout shift. Stripe's payment code loads only when someone opens the checkout, not on page load."
+      "text": "Script size: about 42 kB (13 kB gzipped over the wire). Load time: around 40 ms on a cold cache. The button floats in a fixed corner layer, so it displaces nothing on your page: zero layout shift. Stripe's payment code loads only when someone opens the checkout, not on page load."
     },
     "stepsBack": {
       "title": "How it steps back",
