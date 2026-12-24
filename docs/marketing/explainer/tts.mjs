@@ -1,6 +1,8 @@
 // Voices every line with Gemini TTS, then times each word with Speech-to-Text,
 // because Gemini returns no word timings. Writes build/vo/<voice>/<id>.mp3 and
 // <id>.marks.json in the Polly speech-mark format that prep.mjs reads.
+//   node tts.mjs Iapetus        every line
+//   node tts.mjs Iapetus fee    only the named lines
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
@@ -10,7 +12,8 @@ const model = "gemini-2.5-pro-tts";
 const style =
   "Read this like a warm, calm narrator of a short product explainer video. Friendly and understated, with natural pauses between sentences.";
 
-const lines = JSON.parse(readFileSync("lines.json", "utf8"));
+const only = process.argv.slice(3);
+const lines = JSON.parse(readFileSync("lines.json", "utf8")).filter((l) => only.length === 0 || only.includes(l.id));
 const out = `build/vo/${voice}`;
 mkdirSync(out, { recursive: true });
 

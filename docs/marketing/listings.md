@@ -21,8 +21,8 @@ Shared assets for every submission live in `docs/marketing/assets/` (logo, og im
 
 ## Software review sites
 
-- [x] **P1** G2 - profile approved 2026-12-23 (account marcel@quietjar.com, vendor Goodfolk foundation). Publishing to Capterra, GetApp and Software Advice was opted in and is subject to their verification. Later: check the emailed profile link, request admin access from the profile once it is public, and add a LinkedIn company page once there is one
-- [x] **P1** Capterra - submitted together with G2 (also GetApp and Software Advice), pending their verification
+- [x] **P1** G2 - profile approved 2026-12-23 (account marcel@quietjar.com, vendor Goodfolk foundation). Publishing to Capterra, GetApp and Software Advice was opted in and is subject to their verification. Later: check the emailed profile link, request admin access from the profile once it is public, and add a LinkedIn company page once there is one. Edit all four listings at https://my.g2.com/quietjar/product_listing. On 2026-12-24 the software type, pricing (0% platform fee), seller details and seven features were filled in. The 4 open G2 items (CTA button, UTM, featured companies) need the paid Starter plan
+- [x] **P1** Capterra - submitted together with G2 (also GetApp and Software Advice), marked published in my.G2: https://www.capterra.com/p/10322553/QuietJar/, https://www.getapp.com/all-software/a/quietjar/ and https://www.softwareadvice.com/product/830097-QuietJar/. All three are complete since 2026-12-24, with the explainer video https://youtu.be/GIK-PVVoM0A
 - [x] **P2** SaaSHub - live: https://www.saashub.com/quietjar (approved 2026-11, verified). Profile complete: description, 5 features, web platform, pricing, open source link, logo, 2 screenshots, startup details (Amsterdam, 1-9 employees). Listed as competitor to Coindrop, PeachPay, Tipeee. Later: optionally answer the Q&A questions and set a release date
 - [ ] **P2** SourceForge - skipped: listing review costs a one-time $19 fee
 - [ ] **P2** Slashdot software directory - skipped: same backend and $19 fee as SourceForge
@@ -158,7 +158,7 @@ Not listings strictly, but reserve the handles so they all point to the same pla
 - [ ] Mastodon (an EU instance, e.g. mastodon.social or a Dutch instance)
 - [ ] Threads
 - [ ] Instagram
-- [ ] YouTube
+- [x] YouTube - explainer video on Marcel Panse's channel: https://youtu.be/GIK-PVVoM0A
 - [x] Reddit - u/marcelpanse01
 - [x] Hacker News account - neogenix
 - [ ] Medium / Substack (only if we publish there)

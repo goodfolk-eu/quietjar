@@ -61,8 +61,8 @@
       clearPage: E("next") + 0.5,
 
       tagFee: S("fee") - 0.02,
-      tagPct: W("fee", "five") - 0.12,
-      pctCircle: W("fee", "receive") - 0.1,
+      tagPct: W("fee", "zero") - 0.12,
+      pctCircle: W("fee", "platform") - 0.1,
       clearFee: E("fee") + 0.3,
 
       logo: S("name") - 0.45,

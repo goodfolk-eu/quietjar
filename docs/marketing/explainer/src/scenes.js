@@ -350,9 +350,9 @@
           QJ.text(c, "€0", 110, 150, { size: 128, weight: 800, color: C.ink, spacing: -3 });
           QJ.text(c, "a month", 112, 200, { size: 34, weight: 600, color: C.body });
         } else {
-          QJ.text(c, "5%", 110, 150, { size: 128, weight: 800, color: "#fbf8f1", spacing: -3 });
-          QJ.ink(c, QJ.circlePts(176, 102, 104, 56, { turns: 1.12, seed: 7, start: -2.6 }), { w: 5, color: "#fbf8f1", seed: 315, reveal: prog(t, A.pctCircle, A.pctCircle + 0.5), rough: 1.4, alpha: 0.9 });
-          QJ.text(c, "of what you receive", 112, 200, { size: 34, weight: 600, color: "#cfe5d7" });
+          QJ.text(c, "0%", 110, 150, { size: 128, weight: 800, color: "#fbf8f1", spacing: -3 });
+          QJ.ink(c, QJ.circlePts(210, 104, 132, 64, { turns: 1.12, seed: 7, start: -2.6 }), { w: 5, color: "#fbf8f1", seed: 315, reveal: prog(t, A.pctCircle, A.pctCircle + 0.5), rough: 1.4, alpha: 0.9 });
+          QJ.text(c, "platform fee", 112, 200, { size: 34, weight: 600, color: "#cfe5d7" });
         }
       });
     });
