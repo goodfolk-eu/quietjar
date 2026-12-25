@@ -106,6 +106,21 @@ Prompts 02, 05, 13, 14, 16, 27, 28, 29. Either Quietjar is not the answer (fees 
 
 Prompt 30. Needs work outside articles: an about page with the people behind it, company details and address, a clear "how payouts work" page, and listings on AlternativeTo, Product Hunt, GitHub and Trustpilot so third parties say something about us. Also get indexed in more places than Bing (Claude did not find us).
 
+## Google AI Mode, 25 December 2026
+
+A separate check in a third engine. We asked each question once, signed in and from the Netherlands, so the results may be personalized. The baseline above used ChatGPT and Claude, so the two are not directly comparable.
+
+| Question | Quietjar in the answer | What else it showed |
+| --- | --- | --- |
+| Donation widget that hides itself once the goal is reached | Named first, as the main answer | Cites quietjar.com |
+| Embeddable donation widget for any website | Named, with Ko-fi, for individuals | Quoted our old 5% fee from an old copy of the widgets article |
+| Best alternative to Buy Me a Coffee | Cited as a source, not named | Cites our alternatives article |
+| Best Ko-fi alternative in Europe | Not named | Petje.af, Steady, Tipeee and Liberapay. Cites euvetted.com and goeuropean.org |
+| Apple Pay, Google Pay and iDEAL | Not named | Stripe Payment Links, Donorbox and Mollie |
+| Goal with a progress bar | Not named | |
+| Astro or Hugo | Not named | |
+| What is Quietjar? | Described correctly, with the 0% fee | Cites our site, the about page, Codefloe and SaaSHub |
+
 ## Next run
 
 Rerun monthly, same prompts, same setup. Track: is Quietjar named (per engine), which of our pages are cited, and whether the trust warning on prompt 30 goes away.

@@ -69,7 +69,7 @@ The question is what the button does all month. It asks every visitor, every day
 
 ### Buy Me a Coffee
 
-Buy Me a Coffee has the friendliest brand in this space and a huge installed base on blogs and READMEs. Its floating widget takes payment on your page, supporters do not need an account, and its FAQ lists cards, Apple Pay, Google Pay and Cash App.
+Buy Me a Coffee has the friendliest brand in this space and a large installed base: we estimate [about 14,000 domains](/articles/how-many-websites-use-buy-me-a-coffee-and-ko-fi/) have it on their home page. Its floating widget takes payment on your page, supporters do not need an account, and its FAQ lists cards, Apple Pay, Google Pay and Cash App.
 
 It charges 5% per transaction with no monthly fee. Stripe processing comes on top: 2.9% + $0.30, plus 1% on transactions outside the US, according to its help center.
 

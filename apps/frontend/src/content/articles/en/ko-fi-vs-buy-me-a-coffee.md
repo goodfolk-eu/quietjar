@@ -152,7 +152,7 @@ One thing neither does, as far as we found, is tie the website button to a goal.
 - your supporters read French, Spanish, German, Italian or Ukrainian
 - you want the option to let supporters cover the card fee
 
-Both are established services. If you or your supporters wonder about privacy, refunds or fake pages, read [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
+Both are established services, and [about equally common on websites](/articles/how-many-websites-use-buy-me-a-coffee-and-ko-fi/). If you or your supporters wonder about privacy, refunds or fake pages, read [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
 
 If neither fits, look at [the best Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/). European creators can start with [the European alternatives](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
 

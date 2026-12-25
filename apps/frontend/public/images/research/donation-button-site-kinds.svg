@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 466" width="720" height="466" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="title">What kinds of sites have a Buy Me a Coffee or Ko-fi button</title>
+  <desc id="desc">Bar chart, share of 304 home pages. Software, apps and online tools 26.6%; Blogs, guides and online magazines 19.1%; Music, podcasts, radio and film 11.2%; Gaming 9.2%; Art, comics, photography and crafts 9.2%; Authors and poets 8.9%; Communities, causes and education 8.6%; Businesses and services 4.6%; Other or unclear 2.6%.</desc>
+  <rect width="720" height="466" fill="#ffffff"/>
+  <text x="24" y="36" font-size="19" font-weight="700" fill="#171a18">Who has a Buy Me a Coffee or Ko-fi button?</text>
+  <text x="24" y="60" font-size="14" fill="#565e59">Share of 304 home pages with a link or widget, random sample, late 2026</text>
+  <path d="M290 88V398" stroke="#e0dccf"/>
+  <text x="278" y="111" font-size="14" text-anchor="end" fill="#171a18">Software, apps and online tools</text>
+  <path d="M290 96h342.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-342.4z" fill="#0b6b3a"/>
+  <text x="644.4" y="111" font-size="14" fill="#171a18">26.6%</text>
+  <text x="278" y="145" font-size="14" text-anchor="end" fill="#171a18">Blogs, guides and online magazines</text>
+  <path d="M290 130h244.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-244.0z" fill="#0b6b3a"/>
+  <text x="546.0" y="145" font-size="14" fill="#171a18">19.1%</text>
+  <text x="278" y="179" font-size="14" text-anchor="end" fill="#171a18">Music, podcasts, radio and film</text>
+  <path d="M290 164h141.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-141.4z" fill="#0b6b3a"/>
+  <text x="443.4" y="179" font-size="14" fill="#171a18">11.2%</text>
+  <text x="278" y="213" font-size="14" text-anchor="end" fill="#171a18">Gaming</text>
+  <path d="M290 198h115.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-115.7z" fill="#0b6b3a"/>
+  <text x="417.7" y="213" font-size="14" fill="#171a18">9.2%</text>
+  <text x="278" y="247" font-size="14" text-anchor="end" fill="#171a18">Art, comics, photography and crafts</text>
+  <path d="M290 232h115.7a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-115.7z" fill="#0b6b3a"/>
+  <text x="417.7" y="247" font-size="14" fill="#171a18">9.2%</text>
+  <text x="278" y="281" font-size="14" text-anchor="end" fill="#171a18">Authors and poets</text>
+  <path d="M290 266h111.5a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-111.5z" fill="#0b6b3a"/>
+  <text x="414.2" y="281" font-size="14" fill="#171a18">8.9%</text>
+  <text x="278" y="315" font-size="14" text-anchor="end" fill="#171a18">Communities, causes and education</text>
+  <path d="M290 300h107.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-107.2z" fill="#0b6b3a"/>
+  <text x="409.9" y="315" font-size="14" fill="#171a18">8.6%</text>
+  <text x="278" y="349" font-size="14" text-anchor="end" fill="#171a18">Businesses and services</text>
+  <path d="M290 334h55.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-55.9z" fill="#0b6b3a"/>
+  <text x="358.3" y="349" font-size="14" fill="#171a18">4.6%</text>
+  <text x="278" y="383" font-size="14" text-anchor="end" fill="#171a18">Other or unclear</text>
+  <path d="M290 368h30.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-30.2z" fill="#0b6b3a"/>
+  <text x="332.4" y="383" font-size="14" fill="#171a18">2.6%</text>
+  <text x="24" y="438" font-size="12.5" fill="#565e59">Source: quietjar.com, from Common Crawl data, October to December 2026. Margins of about 5 points or less.</text>
+</svg>

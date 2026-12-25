@@ -111,7 +111,7 @@ Tax and VAT topics wait until we have formal advice. They rank well but the risk
 
 AI engines cite first-hand data that exists nowhere else. One study per quarter:
 
-- The number and kind of websites with Buy Me a Coffee and Ko-fi buttons (we already have the HTTP Archive dataset)
+- The number and kind of websites with Buy Me a Coffee and Ko-fi buttons (published December 2026, repeat yearly with `scripts/research/coffee-buttons.py`)
 - Goal results across Quietjar installs: time to fund, amount per goal against the previous monthly average
 - Payment methods by country in our checkout
 

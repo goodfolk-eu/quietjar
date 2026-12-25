@@ -104,7 +104,7 @@ Thought leadership. Engines answer these from memory today, so our numbers get q
 | 50 | Why nobody clicks your donate button | The common reasons (invisible, vague, always there, slow checkout) and the fix for each. | All | P22, Q5 | P1 | 0 | To do |
 | 51 | How to ask for support without annoying your users | Ask when there is a real need, say what it pays for, stop once covered, thank people. | All | P23, Q5 | P1 | 120 | To do |
 | 52 | Ask once: why we stop asking after someone gives | Quiet by design. Why repeat prompts to supporters cost more than they bring in. | All | Pillar 4 | P2 | 0 | To do |
-| 53 | How many websites use Buy Me a Coffee and Ko-fi buttons? | Original research from HTTP Archive data: how many sites, what kind, and where on the page. | All | Original data | P2 | 0 | To do |
+| 53 | How many websites use Buy Me a Coffee and Ko-fi buttons? | Original research from Common Crawl and HTTP Archive data: how many sites, what kind, and how popular they are. | All | Original data | P2 | 0 | Done |
 | 54 | The thank-you is the product | Short essay on what supporters actually get, and why the moment after giving matters. | All | Pillar 4 | P3 | 2,220 | To do |
 | 55 | Why we don't surcharge your supporters | Short essay on who should pay for payment-method differences. | All | Pillar 4 | P3 | 0 | To do |
 
