@@ -18,7 +18,7 @@ faq:
     answer: The QuietJar script is about 13 kB gzipped and loads in around 40 ms on a cold cache. It loads with async, floats in a fixed corner layer so nothing on your page moves, and Stripe's payment code only loads when someone opens the checkout.
 ---
 
-To add a donation button to a Hugo site, put the QuietJar snippet in a partial and call that partial from your base template, just before `</body>`. Keep your site id in `hugo.toml` so it is not hardcoded in the template. The button then shows on every page, and supporters pay right there with Apple Pay, Google Pay, cards or iDEAL.
+To add a donation button to a Hugo site, put the QuietJar snippet in a partial and call that partial from your base template, just before `</body>`. Keep your site id in `hugo.toml` so it is not hardcoded in the template. The button then shows on every page, and supporters pay right there with Apple Pay, Google Pay, cards or iDEAL | Wero.
 
 The usual advice is to link to Ko-fi or a Stripe payment page. A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends, in the template style the [Hugo docs](https://gohugo.io/templates/types/) use today.
 

@@ -26,7 +26,7 @@ It means four different things, and a platform can tick some boxes and miss othe
 
 - **Where the company is.** This decides which laws apply to it and where you go if something goes wrong.
 - **Where the data lives.** A European company can still host your supporters' data outside Europe.
-- **Which payment methods work.** Your supporters in the Netherlands want iDEAL, in Belgium Bancontact, in Germany often SEPA Direct Debit or PayPal. Cards alone lose people.
+- **Which payment methods work.** Your supporters in the Netherlands want iDEAL | Wero, in Belgium Bancontact, in Germany often SEPA Direct Debit or PayPal. Cards alone lose people.
 - **Who can receive payouts.** Some platforms only pay out to creators in certain countries.
 
 Most platforms on this list use a payment company to move the money. Liberapay uses Stripe and PayPal, Petje.af uses Mollie or Stripe, and QuietJar is built on Stripe. So a European company does not mean every part of the chain is European. It does mean you deal with a company under EU rules, in a language and time zone close to yours.
@@ -37,7 +37,7 @@ Both are good products with a huge reach, and that is why they are the default. 
 
 Buy Me a Coffee takes 5% per transaction, and its help center lists Stripe's processing on top: 2.9% + $0.30, a 0.5% payout fee, and 1% extra for transactions from outside the US. Patreon charges new creators 10% of their income, plus processing, currency conversion and payout fees. If your supporters pay in euros and you get paid in euros, it is fair to ask why your money takes a detour through dollar-priced fees.
 
-The other reason is payment methods. A Dutch reader who wants to give €5 reaches for iDEAL, not a credit card.
+The other reason is payment methods. A Dutch reader who wants to give €5 reaches for iDEAL | Wero, not a credit card.
 
 ## The European options, one by one
 
@@ -69,7 +69,7 @@ Steady is a full membership platform, which none of the tip tools on this page a
 
 Petje.af is made by Petje.af B.V. in Wageningen, in the Netherlands. It charges 6% per transaction, plus the transaction fees of Mollie or Stripe. You connect your own Mollie or Stripe account, so the payments and supporter details stay yours.
 
-It offers subscriptions, one-off donations, rewards and exclusive podcasts. With Mollie connected, iDEAL and SEPA Direct Debit are switched on automatically. The site and help pages are in Dutch.
+It offers subscriptions, one-off donations, rewards and exclusive podcasts. With Mollie connected, iDEAL | Wero and SEPA Direct Debit are switched on automatically. The site and help pages are in Dutch.
 
 **Best for:** Dutch podcasters and creators with a Dutch-speaking audience who want memberships.
 
@@ -77,7 +77,7 @@ It offers subscriptions, one-off donations, rewards and exclusive podcasts. With
 
 QuietJar is made by Goodfolk, a non-profit foundation in Amsterdam, and its code is [open source under the AGPL-3.0](https://codefloe.com/Goodfolk.eu/quietjar). It is not a profile page with a button attached. It is a small widget that sits on your own website, where supporters pay in a couple of taps without leaving the page.
 
-Supporters can pay with Apple Pay, Google Pay, cards, Link and iDEAL, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. Payments and data stay on European infrastructure, and the widget sets no cookies, so you need no cookie banner for it. Creators in 49 countries can receive payouts, including most of the EU, the UK, Switzerland and Norway.
+Supporters can pay with Apple Pay, Google Pay, cards, Link and iDEAL | Wero, and where available Bancontact, EPS, Revolut Pay, BLIK, Satispay and Pay by Bank. Payments and data stay on European infrastructure, and the widget sets no cookies, so you need no cookie banner for it. Creators in 49 countries can receive payouts, including most of the EU, the UK, Switzerland and Norway.
 
 There is [no platform fee](/pricing/). Stripe's processing comes off each donation, and you choose an optional contribution to QuietJar, 2% by default, or 0% if you prefer. Those contributions are how the foundation pays for QuietJar. What makes it different is the goal: you set one for a real cost, like this month's hosting, and the button steps aside once it is covered. TCG Pocket Collection Tracker raised €97 in 12 hours on a €50 goal for its September 2026 hosting, against about €30 a month from its old Buy Me a Coffee button.
 
@@ -94,8 +94,8 @@ Checked on each platform's own site in November 2026. Fees change, so check befo
 | Liberapay | France, non-profit | 0%, plus Stripe or PayPal fees | Not properly supported | Recurring donations, no tiers | Links to your Liberapay page | SEPA Direct Debit (euro), cards, PayPal |
 | Tipeee | France | 8% including VAT, supporter pays transaction fees | Yes | Recurring tips with rewards | Embeddable payment module | Cards, PayPal |
 | Steady | Germany (Berlin) | 10%, plus payment fees | Not a native feature | Yes, monthly or annual plans | Yes, or a standalone page | SEPA Direct Debit, PayPal, Apple Pay, cards |
-| Petje.af | Netherlands | 6%, plus Mollie or Stripe fees | Yes | Yes, with rewards | Your Petje.af page | iDEAL, SEPA Direct Debit (via Mollie) |
-| QuietJar | Netherlands (Amsterdam) | 0%, plus Stripe fees and an optional contribution (2% default) | Yes | Optional monthly donations, no memberships or tiers | Yes, a widget on your page | iDEAL, Bancontact, EPS, BLIK, Apple Pay, Google Pay, cards |
+| Petje.af | Netherlands | 6%, plus Mollie or Stripe fees | Yes | Yes, with rewards | Your Petje.af page | iDEAL \| Wero, SEPA Direct Debit (via Mollie) |
+| QuietJar | Netherlands (Amsterdam) | 0%, plus Stripe fees and an optional contribution (2% default) | Yes | Optional monthly donations, no memberships or tiers | Yes, a widget on your page | iDEAL \| Wero, Bancontact, EPS, BLIK, Apple Pay, Google Pay, cards |
 
 Patreon and Buy Me a Coffee are left out of the table because this list is about European options. For comparison: Patreon takes 10% for new creators and Buy Me a Coffee 5%, both with processing on top.
 
@@ -115,7 +115,7 @@ You can also combine them. A newsletter on Steady and a QuietJar goal for your h
 
 This is the part most comparison lists skip, and the part your supporters notice first. A checkout that only takes cards and PayPal asks a Dutch or Belgian supporter to dig out a card they may not use online.
 
-QuietJar has iDEAL built in, and Bancontact, EPS, BLIK and others where your account's country supports them. Local methods need a short request in the dashboard and a review, and cards work in the meantime. For the full picture, see [donate buttons with Apple Pay, Google Pay and iDEAL](/articles/donate-button-apple-pay-google-pay-ideal/).
+QuietJar has iDEAL | Wero built in, and Bancontact, EPS, BLIK and others where your account's country supports them. Local methods need a short request in the dashboard and a review, and cards work in the meantime. For the full picture, see [donate buttons with Apple Pay, Google Pay and iDEAL | Wero](/articles/donate-button-apple-pay-google-pay-ideal/).
 
 ## The short version
 

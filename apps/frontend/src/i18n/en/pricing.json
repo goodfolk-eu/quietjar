@@ -28,7 +28,7 @@
         "Apple Pay",
         "Google Pay",
         "Link",
-        "iDEAL",
+        "iDEAL | Wero",
         "Bancontact",
         "EPS",
         "Revolut Pay",
@@ -47,7 +47,7 @@
         },
         {
           "lead": "Pays the way people already do",
-          "text": "Wallets and local methods like iDEAL are built in, so your supporters use the payment method they already trust."
+          "text": "Wallets and local methods like iDEAL | Wero are built in, so your supporters use the payment method they already trust."
         },
         {
           "lead": "Knows when to stop asking",
@@ -72,7 +72,7 @@
           "name": "Which payment methods can my supporters use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cards, Apple Pay, Google Pay, Link, and local methods like iDEAL, Bancontact, EPS, Revolut Pay and BLIK. Your supporters see the method they already use, not an unfamiliar form."
+            "text": "Cards, Apple Pay, Google Pay, Link, and local methods like iDEAL | Wero, Bancontact, EPS, Revolut Pay and BLIK. Your supporters see the method they already use, not an unfamiliar form."
           }
         },
         {
@@ -134,7 +134,7 @@
           "name": "How is this different from a hosted donation page with a free tier?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Most free tiers give you a button that asks every visitor, every day, whether you need the money or not. QuietJar asks while there is a real cost to cover, and your supporters pay right on your page with Apple Pay, Google Pay or iDEAL."
+            "text": "Most free tiers give you a button that asks every visitor, every day, whether you need the money or not. QuietJar asks while there is a real cost to cover, and your supporters pay right on your page with Apple Pay, Google Pay or iDEAL | Wero."
           },
           "links": [
             {

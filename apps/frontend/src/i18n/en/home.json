@@ -8,7 +8,7 @@
       "Hides itself once the goal is met",
       "No monthly fee",
       "EU-hosted, no cookie banner",
-      "Wallets, iDEAL & cards"
+      "Wallets, iDEAL | Wero & cards"
     ],
     "browserMock": {
       "url": "your-site.com",
@@ -84,7 +84,7 @@
       "Visa",
       "Mastercard",
       "Amex",
-      "iDEAL"
+      "iDEAL | Wero"
     ],
     "moreLabel": "+ Local methods"
   },
@@ -125,7 +125,7 @@
       },
       {
         "title": "Familiar payment methods",
-        "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL, right where your visitors already pay."
+        "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL | Wero, right where your visitors already pay."
       },
       {
         "title": "Goals with a finish line",
@@ -255,7 +255,7 @@
         "name": "What payment methods can my supporters use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Apple Pay, Google Pay, cards, and iDEAL. Your visitors see the method they already use, not a card form."
+          "text": "Apple Pay, Google Pay, cards, and iDEAL | Wero. Your visitors see the method they already use, not a card form."
         }
       },
       {
@@ -271,7 +271,7 @@
         "name": "Will my visitors trust paying on my site?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "They pay through the same regulated rails as any checkout. What they see is Apple Pay, Google Pay, or their own bank's iDEAL screen. They have nothing new to learn and nothing to type."
+          "text": "They pay through the same regulated rails as any checkout. What they see is Apple Pay, Google Pay, or their own bank's iDEAL | Wero screen. They have nothing new to learn and nothing to type."
         }
       },
       {

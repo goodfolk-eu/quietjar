@@ -63,9 +63,9 @@
     "payments": {
       "eyebrow": "Payments",
       "title": "Pay the way people already pay.",
-      "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL, Bancontact, and Revolut Pay, directly on your site. Two taps on desktop, the same on mobile, and a checkout that never shifts or stalls. Donations land in your own Stripe account at Stripe's processing rate, with no platform fee, and you choose what share, if any, goes to QuietJar.",
+      "description": "Apple Pay, Google Pay, cards, and local methods like iDEAL | Wero, Bancontact, and Revolut Pay, directly on your site. Two taps on desktop, the same on mobile, and a checkout that never shifts or stalls. Donations land in your own Stripe account at Stripe's processing rate, with no platform fee, and you choose what share, if any, goes to QuietJar.",
       "mock": {
-        "alt": "The QuietJar checkout on a docs site, offering iDEAL, card, Bancontact, Revolut Pay, and Pay By Bank for a €5 donation",
+        "alt": "The QuietJar checkout on a docs site, offering iDEAL | Wero, card, Bancontact, Revolut Pay, and Pay By Bank for a €5 donation",
         "caption": "Apple Pay and Google Pay appear on devices that support them."
       }
     },

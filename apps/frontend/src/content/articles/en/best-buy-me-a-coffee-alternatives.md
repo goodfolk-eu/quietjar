@@ -50,7 +50,7 @@ Safety does not have to be one either. Buy Me a Coffee is an established service
 These are the reasons people do leave:
 
 - **The fee on tips.** You pay 5% on every tip, and its help center lists processing and payout fees on top. On a $5 tip, that leaves you about $4.28 in the US and $4.23 elsewhere.
-- **The payment methods.** Its pages list cards, Apple Pay, Google Pay and Cash App. For creators who charge in euros, we also saw iDEAL on 23 December 2026, on the hosted page and in the website widget. We found no PayPal or Bancontact.
+- **The payment methods.** Its pages list cards, Apple Pay, Google Pay and Cash App. For creators who charge in euros, we also saw iDEAL | Wero on 23 December 2026, on the hosted page and in the website widget. We found no PayPal or Bancontact.
 - **The country list.** It pays out through Stripe, to creators in [44 countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee) and five more on an older setup.
 - **The coffee cup.** You can change the word, but the brand stays. Does it fit a developer tool, a podcast, or a community site that needs its server bill paid?
 
@@ -60,7 +60,7 @@ Which of these is yours? The answer points to a different tool below.
 
 Ko-fi does nearly everything Buy Me a Coffee does: one-time tips, monthly tips, memberships, a shop and commissions. Payments go straight into your own PayPal or Stripe account, with no minimum. For your website there is a floating button and a tip panel, and supporters pay without leaving the page.
 
-Once you connect Stripe, your Ko-fi page can offer cards, Apple Pay, Google Pay, iDEAL and Bancontact. Connect PayPal and supporters can use that too. The website widget offers less. Apple Pay and Google Pay do not work there yet ([Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget)), and the widget forms we opened on 23 December 2026 showed only cards and PayPal.
+Once you connect Stripe, your Ko-fi page can offer cards, Apple Pay, Google Pay, iDEAL | Wero and Bancontact. Connect PayPal and supporters can use that too. The website widget offers less. Apple Pay and Google Pay do not work there yet ([Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget)), and the widget forms we opened on 23 December 2026 showed only cards and PayPal.
 
 Watch one setting. New creators start on Ko-fi Standard, which charges 5% on one-time tips as well. Switch it off under **Settings > Payment** and those tips are free of Ko-fi fees. Memberships, shop sales and commissions stay at 5%, unless you pay $12 a month for Ko-fi Gold ([Ko-fi's fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)).
 
@@ -84,7 +84,7 @@ QuietJar is our own tool, so read this one with that in mind. It is a donation w
 
 TCG Pocket Collection Tracker set a €50 goal for its September 2026 hosting and raised €97 in 12 hours. The same site's Buy Me a Coffee button had averaged about €30 a month. That is one site, and yours may do better or worse.
 
-Supporters pay on your page with cards, Apple Pay, Google Pay and iDEAL. There is [no platform fee](/pricing/). Stripe's processing comes off each donation, and you choose an optional contribution to QuietJar: 2% by default, and 0% is fine. The code is [open source](https://codefloe.com/Goodfolk.eu/quietjar).
+Supporters pay on your page with cards, Apple Pay, Google Pay and iDEAL | Wero. There is [no platform fee](/pricing/). Stripe's processing comes off each donation, and you choose an optional contribution to QuietJar: 2% by default, and 0% is fine. The code is [open source](https://codefloe.com/Goodfolk.eu/quietjar).
 
 **Best for:** site owners and maintainers with a specific cost to cover, especially with European visitors.
 
@@ -140,7 +140,7 @@ It is built for recurring donations, and giving happens on your Liberapay page. 
 
 ## 9. Stripe Payment Links: best if you build it yourself
 
-A Stripe Payment Link is a payment page you create without code, including one where the supporter chooses the amount. There is no platform fee. In [Stripe's Dutch pricing](https://stripe.com/en-nl/pricing), a standard European card costs 1.5% + €0.25 and iDEAL €0.29.
+A Stripe Payment Link is a payment page you create without code, including one where the supporter chooses the amount. There is no platform fee. In [Stripe's Dutch pricing](https://stripe.com/en-nl/pricing), a standard European card costs 1.5% + €0.25 and iDEAL | Wero €0.29.
 
 What you do not get is everything around it: a goal, a thank-you, or a button that leaves recent supporters alone. You can build those. The question is who fixes them when they break. Stripe also has rules on this, so read [can you use Stripe to accept donations](/articles/can-you-use-stripe-to-accept-donations/) first.
 

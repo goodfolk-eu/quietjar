@@ -1,61 +1,71 @@
 ---
-title: The best donation widgets for your website (if you are not a charity)
-description: Most donation widgets only accept registered nonprofits. These are the ones an individual, creator or small project can use, compared on fees and checkout.
+title: "The best donation widgets for your website: 8 compared"
+description: A donation widget lets visitors give on your own website. Compare 8 for nonprofits, creators and small projects on fees, checkout and how to embed them.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-24
+updatedDate: 2026-12-25
 pillar: audience
 draft: false
 faq:
-  - question: Is there an embeddable donation widget I can put on any website?
-    answer: Yes. QuietJar, Ko-fi, Buy Me a Coffee, Donorbox and Jotform all give you a snippet you paste into your site. The bigger question is whether they accept you. Givebutter, Zeffy and Give Lively only accept organizations, so an individual creator or developer cannot sign up.
-  - question: Can I use Givebutter or Zeffy if I am not a registered nonprofit?
-    answer: No. Givebutter says individual fundraising accounts are not supported, and Zeffy says it is built for organizations, not personal accounts. Give Lively is limited to US 501(c)(3) organizations. Donorbox does accept individual fundraisers.
-  - question: Which donation widget has the lowest fees for individuals?
-    answer: "Ko-fi charges 0% on one-off tips if you keep its Standard mode off, but Stripe or PayPal fees of around 3% + $0.30 still apply. QuietJar charges no platform fee: Stripe processing applies, plus an optional contribution to QuietJar that you choose, 2% by default. Buy Me a Coffee charges 5% plus Stripe processing. Which one costs least depends on your typical amount and how your supporters pay."
+  - question: What is the best donation widget for my website?
+    answer: It depends on who you are. Registered nonprofits in the US, Canada, the UK, Ireland, Australia or Germany should look at Zeffy first, and US organizations at Givebutter or Give Lively too. Creators and small projects can use QuietJar, Ko-fi or Buy Me a Coffee. Donorbox accepts both.
+  - question: How do I embed a donation widget on my site?
+    answer: Create an account, connect your payouts, copy the snippet the tool gives you and paste it into your site's HTML. A floating button usually goes just before the closing body tag, and a form goes where you want it to appear. Then make a small test donation on your phone.
+  - question: What platforms offer embeddable donation widgets?
+    answer: QuietJar, Ko-fi, Buy Me a Coffee, Donorbox, Jotform, Givebutter, Zeffy and Give Lively all do. The last three only accept organizations, so an individual cannot sign up to collect money for themselves.
+  - question: Which donation widget has the lowest fees?
+    answer: "For nonprofits, Zeffy charges no platform or processing fees and asks donors for an optional tip. For individuals, Ko-fi takes 0% on one-off tips once you switch off its Standard mode, and QuietJar has no platform fee, only an optional contribution you choose, 2% by default. With both, payment processing still comes off each donation."
   - question: Do supporters need an account to donate?
     answer: Not with QuietJar, Ko-fi or Buy Me a Coffee. All three let a visitor pay on your page without signing up. Ko-fi offers an optional supporter account for extras like supporter-only posts.
 ---
 
-If you are not a registered charity, your shortlist is shorter than most "best donation widget" lists suggest. Givebutter, Zeffy and Give Lively only accept organizations. For individuals, creators and small projects, the realistic options are QuietJar, Ko-fi, Buy Me a Coffee, Donorbox and a form builder like Jotform.
+The best donation widget depends on who is asking. **Registered nonprofits** should start with Zeffy, Givebutter or Give Lively. **Creators, developers and small projects** cannot use those three, and should compare QuietJar, Ko-fi and Buy Me a Coffee. Donorbox and Jotform accept both.
 
-Which one fits depends on what you want the widget to do. Below we compare them on who can sign up, how supporters pay, what it costs, and how it sits on your page.
+We make QuietJar, so read our view of it with that in mind. Below we compare all eight on who can sign up, how people pay and what it costs, and then show how to embed one.
 
-## Why do most widget lists not apply to you?
+## What is a donation widget?
 
-Because most of them were written for nonprofits. Ask an AI assistant for an embeddable donation widget and you get Donorbox, Givebutter, Give Lively and similar tools. They are good products, built for registered charities with tax receipts, donor databases and US bank accounts.
+A donation widget is a small piece of code you paste into your website so visitors can give money there. It adds a button, a form or a goal bar to your page, and the tool behind it handles the payment.
 
-If you run a blog, a free tool, an open source project or a podcast, many of them will not let you in. We checked each tool's own pricing page and help center, so you do not find out halfway through sign-up.
+You will meet three kinds:
 
-## What should you compare?
+- **A floating button** stays in a corner of every page and opens a small payment panel. It suits blogs, docs and free tools.
+- **An embedded form** sits inside one page, such as `/donate`. It suits nonprofits that ask for a name, an address or a monthly gift.
+- **A goal bar** shows how much has come in. Some tools offer it as a separate widget, while others build it into the button. We explain that kind in [how to add a donation goal widget to your website](/articles/how-to-add-a-donation-goal-progress-bar-to-your-website/).
 
-Seven things decide whether a widget works for a small site:
+Some widgets are only a button. [Elfsight's](https://elfsight.com/donation-form-widget/), for example, opens your own Stripe or PayPal page to take the payment. That works, but your visitor leaves your site to pay.
 
-- **Who can sign up.** Individual, or registered nonprofit only.
-- **Wallets.** Apple Pay and Google Pay turn a donation into two taps on a phone.
-- **Local methods.** In the Netherlands, many people expect iDEAL. In Belgium, Bancontact.
-- **No donor account.** Every extra form field loses people.
-- **Design fit.** Does it look like part of your site, or like someone else's brand?
-- **Layout shift and load.** A widget that pushes your content down or slows the page costs you readers.
-- **Fees.** The platform fee, plus the payment processing that often comes on top.
+## Which donation widgets can you embed?
 
-## The comparison
-
-Checked in November 2026 on each tool's own site. We checked the payment methods of Ko-fi and Buy Me a Coffee again on 23 December 2026. Fees change often, so check again before you decide.
+We checked fees, eligibility and payment methods on each tool's own site on 25 December 2026. Where we say "seen", we opened the widget or page ourselves on 23 December. Fees change often, so check again before you decide.
 
 | | Who can sign up | Apple Pay and Google Pay | Local EU methods | Platform fee | Processing fees |
 | --- | --- | --- | --- | --- | --- |
-| QuietJar | Individuals and projects with a website | Yes | iDEAL, Bancontact, EPS, BLIK and more, where available | None, optional contribution you choose (2% default) | On top, at Stripe's rate |
+| **For creators and projects** | | | | | |
+| QuietJar | Individuals and projects | Yes | iDEAL \| Wero, Bancontact, EPS, BLIK and more, where available | None, optional contribution you choose (2% default) | On top, at Stripe's rate |
 | Ko-fi | Anyone | On the hosted page, not in the widget | On the hosted page, with Stripe. Not seen in the widget | 0% on one-off tips with Standard mode off, otherwise 5% | On top, around 3% + $0.30 |
-| Buy Me a Coffee | Creators in 44 countries | Listed in its FAQ | iDEAL, for creators who charge in euros | 5% | On top, 2.9% + $0.30 via Stripe |
-| Donorbox | Nonprofits, companies and individuals | Yes | SEPA, iDEAL | 2.95% on the free plan | On top |
-| Jotform | Anyone | Yes, through Stripe Checkout | iDEAL and others, through Stripe Checkout | None, but plans limit payments per month | On top |
-| Givebutter | Organizations only | Yes | Not that we found | 0% with donor tips on, 3% with tips off | 2.9% + 30¢ with tips off |
-| Zeffy | Registered nonprofits in six countries | Yes | Not that we found | 0%, funded by donor tips | Covered by Zeffy |
-| Give Lively | US 501(c)(3) organizations | Unconfirmed | Unconfirmed | 0% | On top |
+| Buy Me a Coffee | Creators in 44 countries | Listed in its FAQ | iDEAL \| Wero seen, for creators who charge in euros | 5% | On top, 2.9% + $0.30 via Stripe |
+| **For both** | | | | | |
+| Donorbox | Nonprofits, companies and individuals | Yes | SEPA, iDEAL \| Wero | From 2.95% on the free plan | On top |
+| Jotform | Anyone | Yes, through Stripe Checkout | iDEAL \| Wero and others, through Stripe Checkout | None, but plans limit payments per month | On top |
+| **For nonprofits** | | | | | |
+| Zeffy | Nonprofit organizations in six countries | Yes | Not that we found | 0%, funded by donor tips | Covered by Zeffy |
+| Givebutter | Organizations with a US bank account | Yes, Apple Pay after you register your domain | Not that we found | 0% with donor tips on, 3% with tips off | 2.9% + 30¢ on cards with tips off |
+| Give Lively | US 501(c)(3) organizations | Yes | Not that we found | 0% | On top |
 
-Sources: [Ko-fi fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee), [Ko-fi payment methods](https://help.ko-fi.com/hc/en-us/articles/24482435253661-What-payment-methods-are-available-on-Ko-fi), [Buy Me a Coffee FAQ](https://buymeacoffee.com/faq), [Buy Me a Coffee charges](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment), [Donorbox pricing](https://donorbox.org/pricing), [Donorbox Europe](https://donorbox.org/europe), [Jotform pricing](https://www.jotform.com/pricing/), [Jotform Stripe FAQ](https://www.jotform.com/stripe/faq/), [Givebutter pricing](https://givebutter.com/pricing), [Givebutter eligibility](https://help.givebutter.com/en/articles/1726576-who-can-use-givebutter-and-what-can-i-raise-money-for), [Zeffy eligibility](https://support.zeffy.com/who-can-use-zeffy), [Give Lively membership](https://www.givelively.org/faqs/what-is-a-give-lively-nonprofit-membership-account).
+Sources: [Ko-fi fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee), [Ko-fi widget](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), [Ko-fi payment methods](https://help.ko-fi.com/hc/en-us/articles/24482435253661-What-payment-methods-are-available-on-Ko-fi), [Buy Me a Coffee FAQ](https://buymeacoffee.com/faq), [Buy Me a Coffee charges](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment), [Donorbox pricing](https://donorbox.org/plans/pricing), [Donorbox eligibility](https://donorbox.org/product/fundraising-for-nonprofits), [Donorbox Europe](https://donorbox.org/explore/europe), [Jotform pricing](https://www.jotform.com/pricing/), [Jotform Stripe FAQ](https://www.jotform.com/stripe/faq/), [Givebutter pricing](https://givebutter.com/pricing), [Givebutter eligibility](https://help.givebutter.com/en/articles/1726576-who-can-use-givebutter-and-what-can-i-raise-money-for), [Givebutter payment methods](https://help.givebutter.com/en/articles/1726573-how-to-configure-payment-methods-on-givebutter), [Givebutter countries](https://help.givebutter.com/en/articles/1726542-supported-countries-and-currencies-on-givebutter), [Zeffy eligibility](https://support.zeffy.com/is-my-organization-eligible-to-use-zeffy-8m24r), [Zeffy pricing](https://www.zeffy.com/home/free-online-fundraising-platform), [Give Lively widgets](https://www.givelively.org/donation-widgets), [Give Lively pricing](https://www.givelively.org/pricing), [Give Lively membership](https://www.givelively.org/faqs/what-is-a-give-lively-nonprofit-membership-account).
 
-## The options for individuals, one by one
+## Which donation widget is best for a nonprofit?
+
+A tool built for nonprofits, not ours. Donor records and fundraising events are normal there, and QuietJar has neither.
+
+- **Zeffy** is free. It covers the card fees too and lives off optional tips from donors. It accepts nonprofits in the US, Canada, the UK, Ireland, Australia and Germany. Groups without a charity registration can often join as well, if the bank account is in the organization's name. You can embed donation forms and a fundraising thermometer.
+- **Givebutter** has the widest set of widgets here: forms, buttons, goal bars and thermometers, next to events, auctions and a donor database. It is free while optional donor tips are on. You need a US bank account.
+- **Give Lively** offers unlimited free widgets to US 501(c)(3) organizations. Donors can pay with Apple Pay, Google Pay, PayPal and Venmo.
+- **Donorbox** is the one to check if your nonprofit is elsewhere in Europe, because it lists SEPA and iDEAL | Wero.
+
+Larger organizations often look at [Fundraise Up](https://fundraiseup.com/pricing/) as well. It has no setup or subscription fee and keeps a share of each donation, and its pricing page does not name the exact rate.
+
+## Which donation widget is best for a creator or small project?
 
 ### Ko-fi
 
@@ -75,13 +85,13 @@ It charges 5% per transaction with no monthly fee. Stripe processing comes on to
 
 **Best for:** creators who like the coffee metaphor and want memberships or a shop on the same account.
 
-On a site whose creator charges in euros, the widget also showed iDEAL. We did not see Bancontact. And the coffee cup is part of the deal. Does it fit the rest of your site?
+On a site whose creator charges in euros, the widget also showed iDEAL | Wero. We did not see Bancontact. And the coffee cup is part of the deal. Does it fit the rest of your site?
 
 ### Donorbox
 
-Donorbox is the strongest of the nonprofit tools that also accepts individuals. Its FAQ says nonprofits, for-profit organizations and individual fundraisers can create donation pages. You get embedded forms, popup forms and a sticky donate button.
+Donorbox is the strongest of the nonprofit tools that also accepts individuals. Its site says nonprofits, for-profit organizations and individual fundraisers can create donation pages. You get embedded forms, popup forms and a sticky donate button.
 
-Donorbox lists cards, Apple Pay, Google Pay, SEPA, iDEAL and PayPal for European donors. The free Standard plan charges a 2.95% platform fee on donation forms, with Stripe or PayPal fees on top. Pro costs $150 a month.
+Donorbox lists cards, Apple Pay, Google Pay, SEPA, iDEAL | Wero and PayPal for European donors. The free Standard plan charges a platform fee of 2.95% to 3.95%, depending on the feature, with Stripe or PayPal fees on top. Pro costs $150 a month.
 
 **Best for:** a small organization or club that wants donor management, recurring giving and reports.
 
@@ -89,15 +99,15 @@ For a personal site, it is a lot of machinery. The forms are built for campaigns
 
 ### Jotform
 
-Jotform is a form builder with a donation template. It does not take a transaction fee, and with its Stripe Checkout integration supporters can pay with Apple Pay, Google Pay, iDEAL and more.
+Jotform is a form builder with a donation template. It does not take a transaction fee, and with its Stripe Checkout integration supporters can pay with Apple Pay, Google Pay, iDEAL | Wero and more.
 
-The catch is the plan limits. The free Starter plan allows 10 payment submissions a month. Bronze costs $39 a month for 100.
+The catch is the plan limits. The free Starter plan allows 10 payment submissions a month. Bronze allows 100 and cost €39 a month when we checked from the Netherlands.
 
 **Best for:** people who already use Jotform for other forms and get a handful of donations a month.
 
 ### QuietJar
 
-QuietJar is a small donation widget for your own website. You sign up as yourself, no nonprofit status needed. Supporters pay right on your page with Apple Pay, Google Pay, cards, Link or iDEAL, and where available Bancontact, EPS, BLIK and others. Local methods need a short request in the dashboard first, and cards work while you wait.
+QuietJar is a small donation widget for your own website. You sign up as yourself and need no nonprofit status. Supporters pay right on your page with Apple Pay, Google Pay, cards, Link or iDEAL | Wero, and where available Bancontact, EPS, BLIK and others. Local methods need a short request in the dashboard first, and cards work while you wait.
 
 What makes it different is the goal. You set a goal for a real cost, like this month's hosting, and the button shows progress. When supporters cover it, the button hides itself until the next month. We wrote more about [why a button that disappears works](/articles/donate-button-that-disappears-when-goal-is-met/). The widget is [open source under the AGPL-3.0](https://codefloe.com/Goodfolk.eu/quietjar), so you can check what it adds to your page before you add it.
 
@@ -105,13 +115,28 @@ What makes it different is the goal. You set a goal for a real cost, like this m
 
 QuietJar has no memberships, no shop and no WordPress plugin. If you need those, Ko-fi or Buy Me a Coffee is the better choice.
 
-### Not for individuals: Givebutter, Zeffy and Give Lively
+## How do you embed a donation widget on your website?
 
-These three are excellent if you qualify, and you probably do not.
+The steps are nearly the same for every tool:
 
-Givebutter's help center says "individual (personal) fundraising accounts are not supported", and organizations outside the US need a US bank account. Zeffy is free for nonprofits, but only registered ones in the US, Canada, the UK, Ireland, Australia and Germany. Give Lively is for US 501(c)(3) organizations.
+1. **Create an account and connect your payouts.** Expect to share a bank account and proof of who you are.
+2. **Choose the widget.** Set the amounts, the text and the color.
+3. **Copy the snippet.** It is a few lines of HTML.
+4. **Paste it into your site.** A floating button usually goes just before `</body>`, so it loads on every page. A form goes in the page where people should see it.
+5. **Test it on a phone.** Make a small donation and check that the wallets show up.
 
-**Best for:** registered nonprofits. If that is you, Zeffy's free model is hard to beat.
+This is the whole QuietJar snippet:
+
+```html
+<script>
+  window.QuietJar = { site: "qj_your_site_id" };
+</script>
+<script src="https://quietjar.com/js/latest/quietjar.js" async></script>
+```
+
+Three things often go wrong. Some site builders block custom code: Givebutter says its widgets [cannot be embedded on Canva sites](https://help.givebutter.com/en/articles/6464859-how-to-use-givebutter-widgets-on-your-website). Apple Pay can stay hidden until you register your domain with the tool. And some widgets, including QuietJar, only take payments on the site address you registered.
+
+Do you use a static site generator? We have step-by-step guides for [Astro](/articles/add-a-donation-button-to-astro/) and [Hugo](/articles/add-a-donation-button-to-hugo/).
 
 ## How does the widget affect your page?
 
@@ -135,7 +160,7 @@ Pick based on what you need the widget to do:
 
 - **Memberships, a shop or a hosted creator page:** Ko-fi or Buy Me a Coffee. See [how those two compare](/articles/ko-fi-vs-buy-me-a-coffee/).
 - **Donor management for a small organization:** Donorbox.
-- **A registered nonprofit in the US, Canada or the UK:** Zeffy or Givebutter.
+- **A nonprofit in one of Zeffy's six countries:** Zeffy. In the US, compare Givebutter and Give Lively too.
 - **A few donations a month on a form you already have:** Jotform.
 - **Only a payment link, without a widget:** Stripe. Check [Stripe's rules for donations](/articles/can-you-use-stripe-to-accept-donations/) first.
 - **A quiet, fast widget on your own site, tied to a real cost:** QuietJar.

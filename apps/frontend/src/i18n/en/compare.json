@@ -3,7 +3,7 @@
     "ko-fi": {
       "meta": {
         "title": "QuietJar vs Ko-fi - the Ko-fi alternative with goals that end",
-        "description": "Looking for a Ko-fi alternative? QuietJar asks for a real cost, then hides once your supporters cover it. Google Pay, Apple Pay, and iDEAL built in, right on your site."
+        "description": "Looking for a Ko-fi alternative? QuietJar asks for a real cost, then hides once your supporters cover it. Google Pay, Apple Pay, and iDEAL | Wero built in, right on your site."
       },
       "eyebrow": "Compare",
       "title": "The Ko-fi alternative with goals that end.",
@@ -25,7 +25,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Supporters pay in two taps, without leaving the page. On Ko-fi it depends on where people pay. With Stripe connected, its hosted page can offer wallets, iDEAL and Bancontact. Its website widget cannot take Apple Pay or Google Pay yet, says its help center, and the widget forms we opened on 23 December 2026 offered cards and, for most creators, PayPal. QuietJar does not take PayPal."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL | Wero and Bancontact directly on your page. Supporters pay in two taps, without leaving the page. On Ko-fi it depends on where people pay. With Stripe connected, its hosted page can offer wallets, iDEAL | Wero and Bancontact. Its website widget cannot take Apple Pay or Google Pay yet, says its help center, and the widget forms we opened on 23 December 2026 offered cards and, for most creators, PayPal. QuietJar does not take PayPal."
         }
       ],
       "table": {
@@ -88,7 +88,7 @@
         },
         {
           "name": "Google Pay and Apple Pay, on your site",
-          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee lists Apple Pay and Google Pay too. On 23 December 2026 we also saw iDEAL, both on its hosted pages and inside the website widget of a creator who charges in euros. We did not see Bancontact."
+          "text": "QuietJar puts Google Pay, Apple Pay, cards, and local methods like iDEAL | Wero and Bancontact directly on your page. Two taps on desktop, the same on mobile, and the checkout never shifts or stalls. Buy Me a Coffee lists Apple Pay and Google Pay too. On 23 December 2026 we also saw iDEAL | Wero, both on its hosted pages and inside the website widget of a creator who charges in euros. We did not see Bancontact."
         }
       ],
       "table": {
@@ -112,7 +112,7 @@
             "No",
             "No",
             "Listed in its FAQ",
-            "iDEAL yes, in euros. Bancontact not seen",
+            "iDEAL | Wero in euros. Bancontact not seen",
             "No",
             "Anyone",
             "No"
@@ -133,7 +133,7 @@
       "Button hides when the goal is met",
       "Monthly goals",
       "Google Pay and Apple Pay",
-      "iDEAL and Bancontact",
+      "iDEAL | Wero and Bancontact",
       "Steps back after giving",
       "Who can use it",
       "Open source"

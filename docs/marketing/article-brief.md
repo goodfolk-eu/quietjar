@@ -85,6 +85,7 @@ Works on any site that lets you paste HTML. The developer page says Astro, Hugo,
 - Euros for our figures; competitor prices in their own published currency.
 - Banned: `delve`, `tapestry`, `testament`, `moreover`, `leverage`, `seamless`, `robust`, `game-changer`, `unlock`, `elevate`, `in today's`, `it's worth noting`.
 - Write "QuietJar" (capital J) in article text.
+- Write "iDEAL | Wero", the official name since January 2026, and use it for every mention on a page. iDEAL's [brand manual](https://ideal.nl/media/Documents/202511_iDEAL-Brand-Manual_v2_ENG_inc-in-Text.pdf) asks for one name per page. Plain "iDEAL" is fine only when you explain the change itself. Inside a Markdown table, escape the bar: `iDEAL \| Wero`.
 
 ## Front matter
 

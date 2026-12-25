@@ -10,7 +10,7 @@
   "browserRequirements": "Requires JavaScript",
   "featureList": [
     "Monthly or one-off goals with a progress bar that hide the button once met",
-    "On-page checkout with wallet payments (Apple Pay, Google Pay), cards, and iDEAL",
+    "On-page checkout with wallet payments (Apple Pay, Google Pay), cards, and iDEAL | Wero",
     "Steps back for a while after someone donates, so supporters are not asked again",
     "Dynamic images for READMEs and newsletters that follow goal progress",
     "Open source under the AGPL-3.0 license"

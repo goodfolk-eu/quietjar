@@ -51,7 +51,7 @@ You also may not accept donations on behalf of someone else. And you have to fol
 
 Not for tips on your own work. Stripe's [FAQ on restricted businesses](https://support.stripe.com/questions/prohibited-and-restricted-businesses-list-faqs) says that someone who creates content and is paid directly, "for example, on my own website", does not need pre-approval. Stripe can still monitor your account.
 
-One exception is iDEAL. Stripe has [extra limits](https://docs.stripe.com/payments/ideal) on it for donation-based crowdfunding and for creator businesses, so check those if you want Dutch supporters to pay that way.
+One exception is iDEAL | Wero. Stripe has [extra limits](https://docs.stripe.com/payments/ideal) on it for donation-based crowdfunding and for creator businesses, so check those if you want Dutch supporters to pay that way.
 
 Fundraising is different. It is on Stripe's [restricted list](https://stripe.com/gb/legal/restricted-businesses), which covers charities, nonprofits, political organizations and crowdfunding platforms. Restricted means that Stripe checks you first and may say no.
 

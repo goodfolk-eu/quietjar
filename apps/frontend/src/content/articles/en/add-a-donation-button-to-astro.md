@@ -18,7 +18,7 @@ faq:
     answer: The QuietJar script is about 13 kB gzipped and loads in around 40 ms on a cold cache. It floats in a fixed corner layer, so it causes no layout shift, and Stripe's payment code only loads when someone opens the checkout.
 ---
 
-To add a donation button to an Astro site, run `npx astro add @quietjar/astro` and put your site key in `astro.config.mjs`. The button then shows up on every page. Supporters pay right on your page, with Apple Pay, Google Pay, cards or iDEAL.
+To add a donation button to an Astro site, run `npx astro add @quietjar/astro` and put your site key in `astro.config.mjs`. The button then shows up on every page. Supporters pay right on your page, with Apple Pay, Google Pay, cards or iDEAL | Wero.
 
 The usual advice is to link to Ko-fi or a Stripe payment page. A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends. We ran every step on a fresh Astro 7.5 site in December 2026.
 

@@ -14,8 +14,8 @@ faq:
     answer: Ko-fi Gold costs $12 a month for new users, and there is no annual plan anymore. It removes the 5% fee on memberships, shop sales and commissions too. Creators who already had Gold keep the price they were paying.
   - question: Can supporters pay on my own website?
     answer: Yes, with both. Ko-fi has a floating button and a tip panel you can embed. Buy Me a Coffee has a floating widget. In both cases supporters pay without leaving your site.
-  - question: Do Ko-fi and Buy Me a Coffee support Apple Pay and iDEAL?
-    answer: Both list Apple Pay and Google Pay, but Ko-fi's help center says they do not work in its website widget. We saw iDEAL on hosted pages of both platforms on 23 December 2026. Inside the website widget, we saw it on Buy Me a Coffee and not on Ko-fi.
+  - question: Do Ko-fi and Buy Me a Coffee support Apple Pay and iDEAL | Wero?
+    answer: Both list Apple Pay and Google Pay, but Ko-fi's help center says they do not work in its website widget. We saw iDEAL | Wero on hosted pages of both platforms on 23 December 2026. Inside the website widget, we saw it on Buy Me a Coffee and not on Ko-fi.
 ---
 
 Ko-fi is the cheaper choice for one-time tips, as long as you switch off Ko-fi Standard, the mode every new creator starts in. Then Ko-fi takes 0% of those tips and Buy Me a Coffee takes 5%. For memberships and shop sales, both take 5% and the choice comes down to features.
@@ -103,13 +103,13 @@ The basics are the same: tips, memberships, a shop, posts, and a button for your
 | Cards | Yes | Yes |
 | Apple Pay and Google Pay | Hosted page only, with Stripe | Yes |
 | PayPal | Yes | Not that we found |
-| iDEAL | Hosted page, with Stripe | Hosted page and widget, in euros |
+| iDEAL \| Wero | Hosted page, with Stripe | Hosted page and widget, in euros |
 | Bancontact | Hosted page, with Stripe | Not that we found |
 | Goals | On your Ko-fi page and as a stream overlay | Goal widgets for streams |
 | Page language | English only | English plus five more |
 | Supporters can cover the card fee | Not that we found | Yes, a setting |
 
-"Not that we found" means the platform's own pages do not mention it. It may still exist. For iDEAL on Buy Me a Coffee we rely on our own check, explained [further down](#which-one-works-better-on-your-own-website).
+"Not that we found" means the platform's own pages do not mention it. It may still exist. For iDEAL | Wero on Buy Me a Coffee we rely on our own check, explained [further down](#which-one-works-better-on-your-own-website).
 
 Sources: [Ko-fi payment methods](https://help.ko-fi.com/hc/en-us/articles/24482435253661-What-payment-methods-are-available-on-Ko-fi), [Ko-fi widgets](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), [Ko-fi goals](https://help.ko-fi.com/hc/en-us/articles/360004392158-Set-your-Ko-fi-Goal), [Ko-fi languages](https://help.ko-fi.com/hc/en-us/articles/360004083138-Does-Ko-fi-support-other-languages), [how Buy Me a Coffee works](https://help.buymeacoffee.com/en/articles/10182730-what-is-buy-me-a-coffee-and-how-does-it-work), [its widget layouts](https://help.buymeacoffee.com/en/articles/9877493-how-do-you-switch-between-the-two-support-widget-layouts), [its languages](https://help.buymeacoffee.com/en/articles/8698159-how-your-supporters-can-view-your-page-in-their-preferred-language), [its stream goals](https://buymeacoffee.com/blog/earn-while-you-stream-how-to-setup-streamalerts/) and [its FAQ](https://buymeacoffee.com/faq).
 
@@ -127,8 +127,8 @@ Both take payment on your page, so your visitor does not have to leave. Ko-fi gi
 
 The payment methods in the widget can differ from those on the hosted page. We opened both on 23 December 2026, in a desktop browser in the Netherlands, for creators who charge in euros:
 
-- **Ko-fi.** The hosted pages of three creators showed cards and Bancontact, and one of them showed iDEAL too. The widget forms of the same three offered cards, plus PayPal for two of them. Apple Pay and Google Pay are "not currently possible" in the widget, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget).
-- **Buy Me a Coffee.** The hosted pages of three creators showed iDEAL and cards. We opened the website widget of one of them, and it showed the same two.
+- **Ko-fi.** The hosted pages of three creators showed cards and Bancontact, and one of them showed iDEAL | Wero too. The widget forms of the same three offered cards, plus PayPal for two of them. Apple Pay and Google Pay are "not currently possible" in the widget, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget).
+- **Buy Me a Coffee.** The hosted pages of three creators showed iDEAL | Wero and cards. We opened the website widget of one of them, and it showed the same two.
 
 We stopped before paying, and our browser could not show Apple Pay. What your supporters see depends on their country, device and browser, and on your currency and Stripe settings. So open your own widget and look before you decide.
 

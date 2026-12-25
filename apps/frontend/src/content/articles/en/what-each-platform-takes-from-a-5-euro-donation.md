@@ -12,7 +12,7 @@ faq:
   - question: What are Patreon's fees on a €5 payment?
     answer: About €1.02 for a creator on the standard plan who is paid out in euros. That is the 10% platform fee (€0.50) plus processing of 3.4% + €0.35 (€0.52). Payout fees come on top, per payout.
   - question: Which donation platform takes the least?
-    answer: GitHub Sponsors, which charges nothing on sponsorships from personal accounts. For a donation on your own website, the lowest cost is a tool without a platform fee, where you only pay for processing. Stripe's processing is €0.29 for iDEAL or €0.33 for a standard European card on €5.
+    answer: GitHub Sponsors, which charges nothing on sponsorships from personal accounts. For a donation on your own website, the lowest cost is a tool without a platform fee, where you only pay for processing. Stripe's processing is €0.29 for iDEAL | Wero or €0.33 for a standard European card on €5.
   - question: Why do small donations lose so much to fees?
     answer: Because most processors charge a fixed amount per payment. With Stripe's €0.25 fixed fee, a €5 donation loses 5% before any percentage is counted. On €50 the same €0.25 is only 0.5%.
 ---
@@ -29,7 +29,7 @@ We read every fee on the platform's own pricing or help page. Last checked: 23 D
 | --- | --- | --- | --- |
 | GitHub Sponsors, personal account ($5) | $0 | $0 | $5.00 |
 | Liberapay, through Stripe | €0 | About €0.15, on average | About €4.85 |
-| Stripe on its own, iDEAL | €0 | €0.29 | €4.71 |
+| Stripe on its own, iDEAL \| Wero | €0 | €0.29 | €4.71 |
 | Stripe on its own, card | €0 | €0.33 | €4.67 |
 | Ko-fi Free, card through Stripe | €0 | €0.33 | €4.67 |
 | QuietJar, 0% contribution, card | €0 | €0.33 | €4.67 |
@@ -56,10 +56,10 @@ Change one of these and the result moves. A UK card on Stripe costs €0.38 inst
 
 ## What does Stripe charge on €5?
 
-Stripe has no platform fee, so its processing price is the floor for most tools in this list. In the Netherlands, a standard EEA card costs 1.5% + €0.25 and iDEAL costs a flat €0.29.
+Stripe has no platform fee, so its processing price is the floor for most tools in this list. In the Netherlands, a standard EEA card costs 1.5% + €0.25 and iDEAL | Wero costs a flat €0.29.
 
 - Card: €5 × 1.5% = €0.075, plus €0.25 = €0.325. You keep €4.67.
-- iDEAL: €0.29 flat. You keep €4.71.
+- iDEAL | Wero: €0.29 flat. You keep €4.71.
 - UK card: €5 × 2.5% + €0.25 = €0.375. You keep €4.62.
 - International card: €5 × 3.15% + €0.25 = €0.41. You keep €4.59.
 
@@ -150,7 +150,7 @@ QuietJar is our own tool, so check this one as strictly as the rest. There is [n
 
 - Default 2%: €0.33 + €0.10 = €0.43. You keep €4.57
 - 0%: €0.33. You keep €4.67
-- 2%, paid with iDEAL: €0.29 + €0.10 = €0.39. You keep €4.61
+- 2%, paid with iDEAL | Wero: €0.29 + €0.10 = €0.39. You keep €4.61
 
 The contribution is always rounded down to the cent, in your favor. On a €3 donation, 2% is €0.06. You can check that in [the source code](https://codefloe.com/Goodfolk.eu/quietjar).
 
@@ -163,7 +163,7 @@ The fixed one. Of the €0.33 that Stripe takes from €5, €0.25 is there befo
 That leads to three practical choices:
 
 - **Suggest €5 rather than €2.** On €2, a standard card fee is €0.28, which is 14%.
-- **Offer iDEAL to Dutch supporters.** It is a little cheaper than a card on €5, and the gap grows with the amount.
+- **Offer iDEAL | Wero to Dutch supporters.** It is a little cheaper than a card on €5, and the gap grows with the amount.
 - **Check your Ko-fi mode.** If you only take one-time tips and do not need the Standard features, switching it off saves 5%.
 
 ## Which platform should you pick?

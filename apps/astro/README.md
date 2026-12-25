@@ -1,6 +1,6 @@
 # @quietjar/astro
 
-Adds the [QuietJar](https://quietjar.com) support button to every page of your Astro site. Visitors pay on your page with Apple Pay, Google Pay, cards or iDEAL. Give the button a goal and it hides once the goal is met.
+Adds the [QuietJar](https://quietjar.com) support button to every page of your Astro site. Visitors pay on your page with Apple Pay, Google Pay, cards or iDEAL | Wero. Give the button a goal and it hides once the goal is met.
 
 ## Install
 
