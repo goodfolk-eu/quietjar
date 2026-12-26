@@ -1,0 +1,14 @@
+---
+import { dictionary } from "@/i18n/t";
+import AnswerLayout from "@/layouts/AnswerLayout.astro";
+import { ORGANIZATION_REF } from "@/lib/schema-refs";
+
+export { getStaticPaths } from "@/lib/locale-paths";
+
+const copy = dictionary(Astro.currentLocale ?? "en");
+---
+
+<AnswerLayout
+  page={copy.pressPage}
+  webPage={{ about: ORGANIZATION_REF }}
+/>

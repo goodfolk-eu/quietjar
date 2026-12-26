@@ -75,6 +75,7 @@
         ],
         "links": [
           { "label": "Email hello@quietjar.com", "href": "mailto:hello@quietjar.com" },
+          { "label": "Press page with facts and logos", "href": "/press/" },
           { "label": "Read the imprint", "href": "/legal/imprint/" }
         ]
       }

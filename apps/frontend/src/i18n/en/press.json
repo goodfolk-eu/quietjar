@@ -1,0 +1,167 @@
+{
+  "pressPage": {
+    "meta": {
+      "title": "QuietJar press page - Facts, story angles and logos",
+      "description": "Writing about QuietJar? Find key facts to quote, three story angles with sources, who is behind it, logos, screenshots and a contact address."
+    },
+    "eyebrow": "Press",
+    "title": "Writing about QuietJar?",
+    "intro": "Here are the facts, the story angles and the files. If something is missing, email hello@quietjar.com.",
+    "sections": [
+      {
+        "name": "What is QuietJar?",
+        "paragraphs": [
+          "In one sentence: QuietJar is a support button for your own website that goes quiet once your goal is met.",
+          "In one paragraph: QuietJar is for people who run their own website, such as open source developers, writers and musicians. They set a goal for a real cost, like this month's hosting, and a button with a progress bar appears on their site. Visitors pay on the page with a card, Apple Pay, Google Pay or a local method like iDEAL | Wero. When the goal is met, the button hides until the next one starts. QuietJar is open source, has no platform fee, and is a product of the non-profit Goodfolk foundation in Amsterdam."
+        ]
+      },
+      {
+        "name": "Three facts to quote",
+        "paragraphs": [],
+        "items": [
+          {
+            "lead": "About 28,000 websites have a Buy Me a Coffee or Ko-fi button or link on their home page",
+            "text": "This is our estimate from public web crawls of October to December 2026. The 95% margin is 25,400 to 30,500."
+          },
+          {
+            "lead": "QuietJar has a 0% platform fee and no monthly fee",
+            "text": "Site owners pay Stripe's processing costs. They can also give QuietJar a share of each payment. It starts at 2%, and they can set it to 0%."
+          },
+          {
+            "lead": "One site raised €97 in 12 hours on a €50 goal",
+            "text": "TCG Pocket Collection Tracker did this in September 2026. Marcel Panse, a QuietJar board member, runs that site."
+          }
+        ]
+      },
+      {
+        "name": "Story angle: 28,000 websites ask for support",
+        "paragraphs": [
+          "We counted how many websites have a Buy Me a Coffee or Ko-fi button or link on their home page. The two are level, at about 14,000 each. Software and online tools are the largest group with 27%, followed by blogs and online magazines with 19%.",
+          "The article explains the method and its limits, and the analysis script is public. You can reuse the numbers and the chart with a link to the article. The chart is in the downloads below."
+        ],
+        "links": [
+          {
+            "label": "Read the research",
+            "href": "/articles/how-many-websites-use-buy-me-a-coffee-and-ko-fi/"
+          }
+        ]
+      },
+      {
+        "name": "Story angle: a small non-profit without a platform fee",
+        "paragraphs": [
+          "QuietJar runs on optional contributions from site owners. It has no investors, no paid plans and no monthly fee.",
+          "The code of the button, the dashboard and the API is public under the AGPL-3.0 license. Anyone can read it or run their own copy."
+        ],
+        "links": [
+          { "label": "How QuietJar is funded", "href": "/pricing/#funded" },
+          { "label": "Read the source on Codefloe", "href": "https://codefloe.com/Goodfolk.eu/quietjar" }
+        ]
+      },
+      {
+        "name": "Story angle: a button that hides when it has enough",
+        "paragraphs": [
+          "TCG Pocket Collection Tracker is a fan site for a trading card game. Its Buy Me a Coffee button brought in about €30 a month. In September 2026 the site set a €50 goal in QuietJar for that month's hosting. It raised €97 in 12 hours, and then the button went quiet until October.",
+          "Please mention the connection if you use this example: Marcel Panse, a QuietJar board member, runs the site. It is one site, so it does not show what others will raise."
+        ],
+        "links": [
+          { "label": "Visit TCG Pocket Collection Tracker", "href": "https://tcgpocketcollectiontracker.com/" },
+          { "label": "How the button hides", "href": "/articles/donate-button-that-disappears-when-goal-is-met/" }
+        ]
+      },
+      {
+        "name": "Comparing QuietJar with Ko-fi or Buy Me a Coffee",
+        "paragraphs": ["We compete with both, so here is what they do well too. We checked the fees in December 2026."],
+        "items": [
+          {
+            "lead": "Paying on the site",
+            "text": "Both have a website widget that takes the payment on the creator's own page. Visitors are not redirected."
+          },
+          {
+            "lead": "Ko-fi fees",
+            "text": "Ko-fi takes 0% of one-off tips when a creator switches off its Standard mode, which is free to do. Standard is on by default and takes 5%."
+          },
+          {
+            "lead": "Buy Me a Coffee fees",
+            "text": "Buy Me a Coffee takes 5% and has no monthly fee."
+          },
+          {
+            "lead": "Goals",
+            "text": "Both let creators show a goal on their profile page. When we checked in November 2026, we found no way to hide their website buttons once the goal is met."
+          }
+        ],
+        "after": "Payment processing costs come on top for all three.",
+        "links": [
+          { "label": "QuietJar vs Ko-fi", "href": "/compare/ko-fi/" },
+          { "label": "QuietJar vs Buy Me a Coffee", "href": "/compare/buymeacoffee/" }
+        ]
+      },
+      {
+        "name": "Who is behind QuietJar?",
+        "paragraphs": [
+          "QuietJar is a product of Goodfolk, a non-profit foundation in Amsterdam. Its board is Marcel Panse and Sander Nagtegaal. We registered quietjar.com in August 2026.",
+          "The foundation is still being established. Until that is done, two companies operate QuietJar on its behalf. The imprint names them."
+        ],
+        "links": [
+          { "label": "About QuietJar", "href": "/about/" },
+          { "label": "Read the imprint", "href": "/legal/imprint/" },
+          { "label": "Visit goodfolk.eu", "href": "https://goodfolk.eu/" }
+        ]
+      },
+      {
+        "name": "Logos, screenshots and chart",
+        "paragraphs": [
+          "You can use these files in stories about QuietJar. In text, write QuietJar as one word with a capital Q and J."
+        ],
+        "downloads": [
+          {
+            "name": "Logo for light backgrounds",
+            "preview": { "src": "/press/quietjar-logo.svg", "width": 211, "height": 63 },
+            "files": [
+              { "label": "PNG, 1024 × 306, 24 kB", "href": "/press/quietjar-logo.png" },
+              { "label": "SVG, 6 kB", "href": "/press/quietjar-logo.svg" }
+            ]
+          },
+          {
+            "name": "Logo for dark backgrounds",
+            "dark": true,
+            "preview": { "src": "/press/quietjar-logo-white.svg", "width": 211, "height": 63 },
+            "files": [
+              { "label": "PNG, 512 × 153, 8 kB", "href": "/press/quietjar-logo-white.png" },
+              { "label": "SVG, 6 kB", "href": "/press/quietjar-logo-white.svg" }
+            ]
+          },
+          {
+            "name": "Logo mark",
+            "preview": { "src": "/press/quietjar-mark.svg", "width": 76, "height": 76 },
+            "files": [
+              { "label": "PNG, 512 × 512, 13 kB", "href": "/press/quietjar-mark.png" },
+              { "label": "SVG, 1 kB", "href": "/press/quietjar-mark.svg" }
+            ]
+          },
+          {
+            "name": "Chart: kinds of sites with a button",
+            "preview": { "src": "/images/research/donation-button-site-kinds.svg", "width": 720, "height": 466 },
+            "files": [
+              { "label": "SVG, 720 × 466, 3 kB", "href": "/images/research/donation-button-site-kinds.svg" }
+            ]
+          },
+          {
+            "name": "Screenshot: homepage with the button",
+            "preview": { "src": "/press/quietjar-homepage-preview.webp", "width": 720, "height": 450 },
+            "files": [{ "label": "PNG, 2880 × 1800, 488 kB", "href": "/press/quietjar-homepage.png" }]
+          },
+          {
+            "name": "Screenshot: the button opened",
+            "preview": { "src": "/press/quietjar-button-open-preview.webp", "width": 720, "height": 450 },
+            "files": [{ "label": "PNG, 1440 × 900, 209 kB", "href": "/press/quietjar-button-open.png" }]
+          }
+        ]
+      },
+      {
+        "name": "Press contact",
+        "paragraphs": ["Email hello@quietjar.com with questions, or to ask for an interview or another image."],
+        "links": [{ "label": "Email hello@quietjar.com", "href": "mailto:hello@quietjar.com" }]
+      }
+    ]
+  }
+}

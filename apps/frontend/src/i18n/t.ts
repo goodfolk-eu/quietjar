@@ -15,6 +15,7 @@ import enHome from "./en/home.json";
 import enHosted from "./en/hosted.json";
 import enLegal from "./en/legal.json";
 import enPayouts from "./en/payouts.json";
+import enPress from "./en/press.json";
 import enPricing from "./en/pricing.json";
 import enShared from "./en/shared.json";
 
@@ -39,6 +40,7 @@ const dictionaries = {
     ...enArticles,
     ...enAbout,
     ...enPayouts,
+    ...enPress,
   },
 } as const;
 

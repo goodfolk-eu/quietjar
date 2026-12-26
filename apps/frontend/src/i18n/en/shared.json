@@ -56,6 +56,10 @@
       {
         "title": "About",
         "path": "/about/"
+      },
+      {
+        "title": "Press",
+        "path": "/press/"
       }
     ],
     "compareHeading": "Compare",
