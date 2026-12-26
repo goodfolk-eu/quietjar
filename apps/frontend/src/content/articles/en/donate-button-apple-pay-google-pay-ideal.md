@@ -162,7 +162,7 @@ It depends on who you are and who your visitors are.
 - **A developer who is fine with a Stripe-hosted page:** Stripe Payment Links, if your use fits Stripe's rules.
 - **A site owner who wants wallets and iDEAL | Wero on the page, tied to a real cost:** QuietJar. Set a goal for this month's hosting, and the button [disappears once the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/).
 
-If you want to compare more widgets side by side, read [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/). For Europe in particular, see [a European alternative to Buy Me a Coffee and Patreon](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
+PayPal is not in this table. Our guide to the [PayPal donate button](/articles/paypal-donate-button/) shows what donors see there. If you want to compare more widgets side by side, read [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/). For Europe in particular, see [a European alternative to Buy Me a Coffee and Patreon](/articles/european-alternative-to-buy-me-a-coffee-and-patreon/).
 
 ## The short version
 

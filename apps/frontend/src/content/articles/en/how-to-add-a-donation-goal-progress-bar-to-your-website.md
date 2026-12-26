@@ -1,8 +1,8 @@
 ---
-title: How to add a donation goal widget with a progress bar to your website
+title: "Donation goal widget: add a progress bar to your website"
 description: A donation goal widget shows how much you raised against a target. Compare the options for a website and set up a bar that updates by itself.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-25
+updatedDate: 2026-12-26
 pillar: goals
 draft: false
 faq:

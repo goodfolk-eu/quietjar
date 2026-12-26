@@ -142,7 +142,7 @@ PayPal's Dutch fee page lists 3.40% plus a fixed fee for donations, and the fixe
 
 - €5 × 3.4% = €0.17, plus €0.35 = €0.52. You keep €4.48
 
-Supporters inside the EEA cost nothing extra. PayPal adds 1.29% for the UK and 1.99% for other markets. The page was last updated on 4 November 2026, and rates differ per country, so open the page for yours. Source: [PayPal business fees, Netherlands](https://www.paypal.com/nl/business/paypal-business-fees).
+Supporters inside the EEA cost nothing extra. PayPal adds 1.29% for the UK and 1.99% for other markets. The page was last updated on 4 November 2026, and rates differ per country, so open the page for yours. For the setup, the US rates and common problems, read our guide to the [PayPal donate button](/articles/paypal-donate-button/). Source: [PayPal business fees, Netherlands](https://www.paypal.com/nl/business/paypal-business-fees).
 
 ## What does QuietJar take from €5?
 

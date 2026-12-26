@@ -1,6 +1,6 @@
 ---
 title: "Cookie policy"
-description: "The cookies and similar technologies used on the QuietJar website and in the donation checkout: strictly necessary cookies only, cookieless analytics, no advertising."
+description: "Cookies and similar technologies on the QuietJar website and in the checkout: strictly necessary cookies only, cookieless analytics, no advertising."
 lastUpdated: 2026-12-04
 order: 2
 ---

@@ -171,6 +171,8 @@ A platform does not take you outside the rules. Platforms that use Stripe have t
 
 For more options, see [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/). Developers who want to build their own can read [our open source code](https://codefloe.com/Goodfolk.eu/quietjar) for a working example.
 
+Do your supporters prefer PayPal? Then see how to [set up a PayPal donate button](/articles/paypal-donate-button/).
+
 ## The short version
 
 Stripe allows tips for your work and donations for a specific charitable purpose. It does not allow personal transfers, and several countries have extra limits.

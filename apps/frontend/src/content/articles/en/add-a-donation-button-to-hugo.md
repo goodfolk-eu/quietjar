@@ -1,6 +1,6 @@
 ---
 title: How to add a donation button to a Hugo site
-description: Put the snippet in a partial, read your site id from hugo.toml, and call the partial from baseof.html just before </body>. Here is the full setup.
+description: Put the snippet in a partial, read your site id from hugo.toml, and call the partial from baseof.html at the end of the body. Here is the full setup.
 publishedDate: 2026-11-16
 updatedDate: 2026-12-14
 pillar: audience

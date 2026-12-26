@@ -2,7 +2,7 @@
   "payoutsPage": {
     "meta": {
       "title": "How QuietJar payouts work - From donation to your bank",
-      "description": "Donations go straight into your own Stripe account, and Stripe pays them out to your bank. See the schedule, what comes off, and how refunds and disputes work."
+      "description": "Donations go straight into your own Stripe account, and Stripe pays them out to your bank. See the schedule, the costs, and how refunds and disputes work."
     },
     "eyebrow": "Payouts",
     "title": "How do QuietJar payouts work?",

@@ -162,7 +162,7 @@ Pick based on what you need the widget to do:
 - **Donor management for a small organization:** Donorbox.
 - **A nonprofit in one of Zeffy's six countries:** Zeffy. In the US, compare Givebutter and Give Lively too.
 - **A few donations a month on a form you already have:** Jotform.
-- **Only a payment link, without a widget:** Stripe. Check [Stripe's rules for donations](/articles/can-you-use-stripe-to-accept-donations/) first.
+- **Only a payment link, without a widget:** Stripe. Check [Stripe's rules for donations](/articles/can-you-use-stripe-to-accept-donations/) first. If your supporters use PayPal, set up a [PayPal donate button](/articles/paypal-donate-button/).
 - **A quiet, fast widget on your own site, tied to a real cost:** QuietJar.
 
 If you are a developer, read our guide to [adding a support button to your docs site](/articles/add-a-support-button-to-your-docs-site/). If you came from Buy Me a Coffee, see the [full comparison](/compare/buymeacoffee/) or our list of [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/).

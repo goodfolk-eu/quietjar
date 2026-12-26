@@ -2,7 +2,7 @@
   "pricingPage": {
     "meta": {
       "title": "QuietJar pricing - 0% platform fee, optional contribution",
-      "description": "QuietJar is free to use, with a 0% platform fee and no monthly fee. Stripe's processing costs come off each donation, and you choose what, if anything, goes to QuietJar."
+      "description": "QuietJar has no platform fee and no monthly fee. Stripe's processing costs come off each donation, and you choose what, if anything, goes to QuietJar."
     },
     "hero": {
       "eyebrow": "Pricing",

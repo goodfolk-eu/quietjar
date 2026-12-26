@@ -119,7 +119,7 @@ Ko-fi never holds your money. Each payment goes straight into your own PayPal or
 
 Buy Me a Coffee pays out through Stripe. Its help center says you can request a payout from $10, and that a person reviews your account before the first one. That first payout typically takes 7 to 14 days. Creators on the newer Stripe setup see their balance and payout schedule in their own Stripe dashboard.
 
-Your country can decide it for you. Buy Me a Coffee lists [44 supported countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee) on its main Stripe setup, and five more on an older one. Ko-fi needs a PayPal or Stripe account, so PayPal is a way in where Stripe does not operate.
+Your country can decide it for you. Buy Me a Coffee lists [44 supported countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee) on its main Stripe setup, and five more on an older one. Ko-fi needs a PayPal or Stripe account, so PayPal is a way in where Stripe does not operate. You can also use a [PayPal donate button](/articles/paypal-donate-button/) without either platform.
 
 ## Which one works better on your own website?
 

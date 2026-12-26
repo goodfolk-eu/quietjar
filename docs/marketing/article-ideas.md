@@ -46,7 +46,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | 16 | How to add a donate button on Squarespace | Code block setup, placement, and testing on mobile. | C | AC | P2 | 80 | To do |
 | 17 | How to add a donate button on Wix | Embed setup and what to check in Wix's editor. | C | AC | P2 | 30 | To do |
 | 18 | Donate button HTML: a copy-paste snippet for any website | For people who search for the code itself. One snippet, explained line by line. | C, P | AC | P2 | 40 | To do |
-| 19 | PayPal donate button: how to set it up, and when to use something else | The full PayPal setup, its limits (personal accounts, no Apple Pay in some places, held funds), and alternatives. | C, P | AC, Q8 | P2 | 3,650 | Next |
+| 19 | PayPal donate button: how to set it up, and alternatives | Who can use it, the four setup steps, the HTML code, the link, fees on 5 and 10, what donors see, common problems (removed code, held funds, limits), and fair alternatives. | C, P | AC, Q8 | P2 | 3,650 | Done |
 | 20 | How to add a donate button on Webflow and Framer | Embed setup for the two design-led builders. | C | AC | P3 | 10 | To do |
 | 21 | How to add a donate button to a Next.js or React site | Script loading, avoiding hydration issues, and keeping layout stable. | M | AC | P3 | 0 | To do |
 | 22 | Is Ko-fi safe? Is Buy Me a Coffee legit? | Who processes the card, what the creator sees, refunds, fake pages, and how to check a page before paying. Answers "is ko-fi safe" (1,000 a month) and "is buy me a coffee legit" (390). | C, P | Q10 | P2 | 2,040 | Done |

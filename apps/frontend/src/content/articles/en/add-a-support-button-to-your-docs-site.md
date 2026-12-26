@@ -1,8 +1,8 @@
 ---
-title: "Add a support button to your docs site: Docusaurus, VitePress and Starlight"
+title: Add a support button to Docusaurus, VitePress or Starlight
 description: Your users read your docs far more often than your repo. Here is where a support button belongs on a docs site, with tested config for three frameworks.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-14
+updatedDate: 2026-12-26
 pillar: audience
 draft: false
 faq:
