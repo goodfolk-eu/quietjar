@@ -18,7 +18,7 @@ export type GoalReachedMode = "hide" | "show" | "show-with-bar";
 export interface QuietJarConfig {
   /** Public site key from the dashboard; without it the widget cannot collect. */
   site?: string;
-  /** Overrides the QuietJar API origin. Only the widget dev server sets this. */
+  /** Overrides the QuietJar API origin, for a self-hosted copy and the widget dev server. */
   api?: string;
   currency?: string;
   /** Goal id from the dashboard; renders the progress meter on the card. */

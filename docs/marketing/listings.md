@@ -33,7 +33,7 @@ Shared assets for every submission live in `docs/marketing/assets/` (logo, og im
 - [ ] **P3** SaaSworthy - skipped: the "free listing" leads to a sponsored listing sales page with no free form
 - [ ] **P3** Featured Customers - later: it is built around customer testimonials, so wait until there are a few customer stories
 - [ ] **P3** StackShare - form filled (signed in with GitHub), but submitting fails with "categorization service temporarily unavailable". Later: retry from the open Orca tab
-- [x] **P3** Toolradar - submitted 2026-12-23 (signed in with Google) and the domain is verified
+- [x] **P3** Toolradar - submitted 2026-12-23 (signed in with Google) and the domain is verified. On 2026-12-26 it had six verified competitors with a published note: Buy Me a Coffee, Donorbox, Donately, FundraiseUp, Zeffy and Givebutter. Their check refused Ko-fi. Our alternatives page there reaches search engines from 8 competitors, so we need 2 more
 - [ ] **P3** Talks.co (has a Buy Me a Coffee alternatives roundup, ask for inclusion)
 
 ## European alternatives directories
@@ -130,8 +130,8 @@ Licensed under AGPL-3.0 (OSI-approved), which OpenAlternative, awesome lists and
 - [x] **P1** AlternativeTo: tagged as open source (AGPL-3.0) and self-hosted, see the AlternativeTo entry above
 - [x] **P2** Open Source Alternative.To - submitted 2026-12-23 to the free waitlist (6+ months) as an alternative to Buy Me a Coffee: https://opensourcealternative.to/project/quietjar
 - [ ] **P2** OPEN_SRC.ME - skipped: the domain no longer resolves
-- [ ] **P2** awesome-selfhosted (only if self-hosting is documented and supported) - PR to https://github.com/awesome-selfhosted/awesome-selfhosted-data
-- [ ] **P2** selfh.st apps directory (if self-hostable)
+- [ ] **P2** awesome-selfhosted - PR to https://github.com/awesome-selfhosted/awesome-selfhosted-data. The guide is in `docs/self-hosting.md`. Not eligible yet (rules checked 2026-12-27): they count 4 months from the first tagged release and we have none. Later: tag a release, wait 4 months, then a person has to write and submit the entry, because they ban entries made by AI. Email only through Scaleway may also be a problem, since they refuse software that depends on one cloud provider
+- [ ] **P2** selfh.st apps directory - the guide is in `docs/self-hosting.md`. Later: check their rules and submit
 - [ ] **P2** European Open Source / OSOR (EU Commission open source observatory) and the EU OSS catalogue
 - [ ] **P2** Forgejo / Codeberg "awesome" lists (e.g. awesome-codeberg)
 - [ ] **P3** Libreselfhosted, AlternativeOSS, OSSAlternatives (smaller OSS directories)

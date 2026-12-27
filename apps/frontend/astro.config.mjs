@@ -12,6 +12,7 @@ import {
   authoredLastmod,
   buildChunkLastmods,
 } from "./src/lib/sitemap-lastmod.js";
+import { ANALYTICS_ORIGIN, reportsToAnalytics } from "./src/lib/analytics.ts";
 import { defaultLocale, locales } from "./src/i18n/config.ts";
 import { localizeLinks } from "./src/lib/localize-links.ts";
 
@@ -27,6 +28,8 @@ const site = process.env.PUBLIC_FRONTEND_URL ?? "https://quietjar.com";
 // Origin the browser talks to for /api calls. Cross-origin in production
 // (api.quietjar.com), same-origin in dev via the apiProxy.
 const apiOrigin = process.env.PUBLIC_API_URL ?? "https://api.quietjar.com";
+
+const analyticsSources = reportsToAnalytics(site) ? [ANALYTICS_ORIGIN] : [];
 
 // Minimal Vite plugin that forwards /api requests to the backend during dev.
 const apiProxy = () => ({
@@ -195,14 +198,14 @@ export default defineConfig({
         resources: [{ resource: "'unsafe-inline'", kind: "attribute" }],
       },
       scriptDirective: {
-        resources: ["'self'", "https://js.stripe.com", "https://*.js.stripe.com", "https://umami.quietjar.com"],
+        resources: ["'self'", "https://js.stripe.com", "https://*.js.stripe.com", ...analyticsSources],
       },
       directives: [
         "default-src 'none'",
         // The API origin serves uploaded hosted page images.
         "img-src 'self' data: " + apiOrigin + " https://*.stripe.com",
         "font-src 'self'",
-        "connect-src 'self' " + apiOrigin + " https://api.stripe.com https://umami.quietjar.com",
+        ["connect-src 'self'", apiOrigin, "https://api.stripe.com", ...analyticsSources].join(" "),
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",

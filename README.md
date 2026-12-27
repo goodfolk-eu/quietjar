@@ -45,6 +45,10 @@ Useful commands:
 - `bun run test` runs every workspace's tests
 - `bun run build` builds the backend, widget and frontend
 
+## Self-hosting
+
+You can run the button, the dashboard and the API on your own server with Docker. The [self-hosting guide](docs/self-hosting.md) covers the setup, updates, backups and what is not supported.
+
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start. To report a security issue, follow [SECURITY.md](SECURITY.md) instead of opening a public issue.

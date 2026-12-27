@@ -20,7 +20,8 @@ COPY apps/backend/src ./apps/backend/src
 # --linker=hoisted keeps every dependency in /app/node_modules (Bun >=1.4
 # defaults workspaces to the isolated linker, which scatters them into
 # apps/*/node_modules symlinks that the runtime stage never copies).
-RUN bun install --filter @quietjar/backend --production --os=linux --cpu=x64 --linker=hoisted
+ARG TARGETARCH
+RUN bun install --filter @quietjar/backend --production --os=linux --cpu=$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64) --linker=hoisted
 
 # The static image feature renders the real widget in a headless browser, so
 # the bundle ships inside the image, version-locked to the deploy.
@@ -41,6 +42,10 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 ENV BUN_CHROME_PATH=/usr/bin/chromium
 ENV WIDGET_BUNDLE_PATH=/app/widget-bundle/quietjar.js
+
+# Home for a database file. A named volume mounted here inherits the owner, so
+# the unprivileged user can write to it.
+RUN mkdir -p /data && chown bun:bun /data
 USER bun
 
 COPY --from=build --chown=bun:bun /app/node_modules ./node_modules

@@ -22,6 +22,7 @@ import { dictionary } from "@/i18n/t";
 import DashboardLayout from "@/layouts/DashboardLayout.astro";
 import { localizedPath } from "@/lib/links";
 import { presetColors } from "@/lib/preset-colors";
+import { EMBED_SRC } from "@/lib/widget-src";
 
 export { getStaticPaths } from "@/lib/locale-paths";
 
@@ -30,9 +31,6 @@ const copy = dictionary(locale);
 const widget = copy.widget;
 const goalsPath = localizedPath("/dashboard/goals/", locale);
 const developersPath = localizedPath("/developers/", locale);
-// The snippet is pasted into a live site, so it points at the deployed bundle
-// rather than the origin serving the dashboard, which is localhost in dev.
-const widgetSrc = import.meta.env.PUBLIC_WIDGET_URL ?? "https://quietjar.com/js/latest/quietjar.js";
 
 // Laid out as a 3-column grid, so the order matches the on-page positions.
 const corners = [
@@ -76,7 +74,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
     <div
       id="qj-widget-settings"
       class="mt-5 grid gap-6 lg:grid-cols-5"
-      data-widget-src={widgetSrc}
+      data-widget-src={EMBED_SRC}
       data-i18n={JSON.stringify({
         copy: widget.copy,
         copied: widget.copied,
@@ -674,6 +672,7 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
   } from "@quietjar/widget/config";
   import {
     DEFAULT_ACTION_LABEL,
+    DEFAULT_API,
     DEFAULT_CLOSE_ENABLED,
     DEFAULT_CLOSE_AFTER,
     DEFAULT_COLOR,
@@ -867,7 +866,13 @@ const cardClass = "rounded-xl border border-gray-200 bg-white p-5";
     function snippet(): string {
       // Escaping "<" keeps a headline containing a closing script tag from
       // breaking out of the snippet on the site owner's page.
-      const config = { ...snippetConfig(), minAmount: site.minAmount };
+      const config = {
+        ...snippetConfig(),
+        // Without it the button talks to quietjar.com, which does not know a
+        // site key from a self-hosted copy.
+        ...(API_ORIGIN === DEFAULT_API ? {} : { api: API_ORIGIN }),
+        minAmount: site.minAmount,
+      };
       const json = JSON.stringify(config).replace(/</g, "\\u003c");
       return `<script>window.QuietJar = ${json};<\/script>\n<script src="${widgetSrc}" async><\/script>`;
     }
