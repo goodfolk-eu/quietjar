@@ -130,8 +130,9 @@ Licensed under AGPL-3.0 (OSI-approved), which OpenAlternative, awesome lists and
 - [x] **P1** AlternativeTo: tagged as open source (AGPL-3.0) and self-hosted, see the AlternativeTo entry above
 - [x] **P2** Open Source Alternative.To - submitted 2026-12-23 to the free waitlist (6+ months) as an alternative to Buy Me a Coffee: https://opensourcealternative.to/project/quietjar
 - [ ] **P2** OPEN_SRC.ME - skipped: the domain no longer resolves
-- [ ] **P2** awesome-selfhosted - PR to https://github.com/awesome-selfhosted/awesome-selfhosted-data. The guide is in `docs/self-hosting.md`. Not eligible yet (rules checked 2026-12-27): they count 4 months from the first tagged release and we have none. Later: tag a release, wait 4 months, then a person has to write and submit the entry, because they ban entries made by AI. Email only through Scaleway may also be a problem, since they refuse software that depends on one cloud provider
-- [ ] **P2** selfh.st apps directory - the guide is in `docs/self-hosting.md`. Later: check their rules and submit
+- [ ] **P2** awesome-selfhosted - PR to https://github.com/awesome-selfhosted/awesome-selfhosted-data. The guide is in `docs/self-hosting.md`. Not eligible yet (rules checked 2026-12-27): they count 4 months from the first tagged release, and v1.0.0 was tagged on 2026-12-27. Later: from 2027-04-27, a person has to write and submit the entry, because they ban entries made by AI. Email only through Scaleway may also be a problem, since they refuse software that depends on one cloud provider
+- [x] **P2** selfh.st apps directory - submitted 2026-12-27: https://selfh.st/submit/. They read every submission and feature some of them. Later: check whether it is listed
+- [x] **P2** OSS.Fund - submitted 2026-12-27: https://www.oss.fund/. In review. Later: check it is live
 - [ ] **P2** European Open Source / OSOR (EU Commission open source observatory) and the EU OSS catalogue
 - [ ] **P2** Forgejo / Codeberg "awesome" lists (e.g. awesome-codeberg)
 - [ ] **P3** Libreselfhosted, AlternativeOSS, OSSAlternatives (smaller OSS directories)

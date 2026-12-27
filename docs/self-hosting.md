@@ -26,7 +26,10 @@ There are three parts:
 ```bash
 git clone https://codefloe.com/Goodfolk.eu/quietjar.git
 cd quietjar
+git checkout v1.0.0
 ```
+
+`v1.0.0` is the first tagged version. Git says you are in "detached HEAD" state after the checkout, which is fine here. The `main` branch has the newest code, which may not be part of a tagged version yet.
 
 ## 2. Set up Stripe
 
@@ -175,10 +178,17 @@ Website, in `apps/frontend/.env`. Build again after a change.
 
 ## Updating
 
-There are no versioned releases yet, so you follow the `main` branch. Make a backup first.
+Make a [backup](#backups) first. Then get the list of versions, newest first:
 
 ```bash
-git pull
+git fetch --tags
+git tag --sort=-v:refname
+```
+
+If there is a version newer than yours, switch to it and build again. Replace `<version>` with its name from the list:
+
+```bash
+git checkout <version>
 bun install --frozen-lockfile
 bun run build:frontend
 docker compose up -d --build
