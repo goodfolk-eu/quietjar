@@ -63,7 +63,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | 26 | Stripe Payment Links vs Ko-fi for small donations | Fees on a €5 gift, setup effort, what the donor sees, and Stripe's rules for personal tips. | M, C | P12, Q2 | P1 | 140 | To do |
 | 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Done |
 | 28 | GitHub Sponsors vs a donate button on your docs site | Where each one works, who can give (GitHub account or not), and why many projects use both. | M | P05, Q7 | P2 | 30 | To do |
-| 29 | The best Ko-fi alternatives with Apple Pay and iDEAL | For European creators whose readers pay with local methods. | C | AC, Q3 | P2 | 480 | Next |
+| 29 | 10 best Ko-fi alternatives, by your reason for leaving | Starts with the reasons people leave Ko-fi and which ones a setting fixes, then who each option suits. Apple Pay and iDEAL are one of the reasons. | C | AC, Q3 | P2 | 480 | Done |
 | 30 | Liberapay, Open Collective and Polar: which fits your project | Recurring donations, fiscal hosting and paid issues compared. | M | P05, Q7 | P3 | 10 | To do |
 | 31 | Patreon or a tip jar on your own site: which suits a writer | Memberships with perks against simple support on your own domain. When each makes sense. | C | P28, Q2 | P3 | 1,270 | Next |
 | 32 | Should you offer more than one way to support you? | Choice can lower conversion. When two options help and when they split your audience. | All | Q2 | P3 | 0 | To do |

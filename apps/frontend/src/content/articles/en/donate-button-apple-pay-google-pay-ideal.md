@@ -158,7 +158,7 @@ It depends on who you are and who your visitors are.
 
 - **A charity or cause with EU donors:** Donorbox gives you full donation forms with iDEAL | Wero.
 - **A US organization:** Givebutter has wallets on by default, but no iDEAL | Wero.
-- **A creator who wants a community, memberships or a shop:** Ko-fi or Buy Me a Coffee. Compare them with QuietJar on our [Ko-fi](/compare/ko-fi/) and [Buy Me a Coffee](/compare/buymeacoffee/) pages, or read about other [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/).
+- **A creator who wants a community, memberships or a shop:** Ko-fi or Buy Me a Coffee. Compare them with QuietJar on our [Ko-fi](/compare/ko-fi/) and [Buy Me a Coffee](/compare/buymeacoffee/) pages, or read about other [Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/) and [Ko-fi alternatives](/articles/ko-fi-alternatives/).
 - **A developer who is fine with a Stripe-hosted page:** Stripe Payment Links, if your use fits Stripe's rules.
 - **A site owner who wants wallets and iDEAL | Wero on the page, tied to a real cost:** QuietJar. Set a goal for this month's hosting, and the button [disappears once the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/).
 

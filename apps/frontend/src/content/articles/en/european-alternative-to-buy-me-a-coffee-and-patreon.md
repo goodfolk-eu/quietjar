@@ -121,6 +121,6 @@ QuietJar has iDEAL | Wero built in, and Bancontact, EPS, BLIK and others where y
 
 If you want memberships, Steady is the strongest European choice, with Petje.af and Tipeee close behind for Dutch and French audiences. If you want no platform fee and monthly donations, use Liberapay. If you own a website and want support to happen there, with European payment methods and a goal that ends, try QuietJar.
 
-Still comparing the big names? See [the best Buy Me a Coffee alternatives for your own website](/articles/best-buy-me-a-coffee-alternatives/), or how QuietJar stacks up against [Buy Me a Coffee](/compare/buymeacoffee/) and [Ko-fi](/compare/ko-fi/).
+Leaving Ko-fi? Start with [the Ko-fi alternatives, by reason for leaving](/articles/ko-fi-alternatives/). Still comparing the big names? See [the best Buy Me a Coffee alternatives for your own website](/articles/best-buy-me-a-coffee-alternatives/), or how QuietJar stacks up against [Buy Me a Coffee](/compare/buymeacoffee/) and [Ko-fi](/compare/ko-fi/).
 
 You can [add QuietJar to your site](/) in a few minutes. There is no monthly fee and [no platform fee](/pricing/).

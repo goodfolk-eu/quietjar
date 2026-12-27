@@ -64,7 +64,7 @@ Once you connect Stripe, your Ko-fi page can offer cards, Apple Pay, Google Pay,
 
 Watch one setting. New creators start on Ko-fi Standard, which charges 5% on one-time tips as well. Switch it off under **Settings > Payment** and those tips are free of Ko-fi fees. Memberships, shop sales and commissions stay at 5%, unless you pay $12 a month for Ko-fi Gold ([Ko-fi's fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)).
 
-**Best for:** creators who want the same thing for less. We put them next to each other in [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/).
+**Best for:** creators who want the same thing for less. We put them next to each other in [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/). Already on Ko-fi? See [the Ko-fi alternatives](/articles/ko-fi-alternatives/).
 
 **Not for you if:** you mainly sell memberships. The fee is then the same 5%.
 

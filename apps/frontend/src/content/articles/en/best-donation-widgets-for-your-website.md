@@ -158,7 +158,7 @@ Ko-fi with Standard mode off works much the same way for one-off tips, because y
 
 Pick based on what you need the widget to do:
 
-- **Memberships, a shop or a hosted creator page:** Ko-fi or Buy Me a Coffee. See [how those two compare](/articles/ko-fi-vs-buy-me-a-coffee/).
+- **Memberships, a shop or a hosted creator page:** Ko-fi or Buy Me a Coffee. See [how those two compare](/articles/ko-fi-vs-buy-me-a-coffee/), or [other tools like Ko-fi](/articles/ko-fi-alternatives/).
 - **Donor management for a small organization:** Donorbox.
 - **A nonprofit in one of Zeffy's six countries:** Zeffy. In the US, compare Givebutter and Give Lively too.
 - **A few donations a month on a form you already have:** Jotform.
