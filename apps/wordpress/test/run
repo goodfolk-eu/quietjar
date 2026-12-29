@@ -1,0 +1,29 @@
+#!/bin/sh
+# Installs the built zip in throwaway copies of WordPress and runs checks.php there.
+# Usage: test/run [wordpress-version php-version]
+
+set -e
+cd "$(dirname "$0")/.."
+./build >/dev/null
+
+check() {
+  results=$(mktemp -d)
+  npx --yes @wp-playground/cli@3.1.72 run-blueprint --wp="$1" --php="$2" --verbosity=quiet \
+    --blueprint=test/blueprint.json --blueprint-may-read-adjacent-files \
+    --mount="$PWD/dist:/dist" --mount="$PWD/test:/checks" --mount="$results:/results" 2>/dev/null || true
+  cat "$results/output" 2>/dev/null || echo "The checks did not finish on WordPress $1."
+  test "$(cat "$results/exit" 2>/dev/null)" = 0
+}
+
+if [ $# -eq 2 ]; then
+  check "$1" "$2"
+else
+  check 6.3 7.4 &
+  oldest=$!
+  check latest 8.4 &
+  newest=$!
+  status=0
+  wait $oldest || status=1
+  wait $newest || status=1
+  exit $status
+fi

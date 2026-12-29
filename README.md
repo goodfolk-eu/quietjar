@@ -6,7 +6,7 @@ Set a goal for a real cost, like this month's hosting or the next release. The b
 
 A button that is always there turns into wallpaper. A goal with a finish line gives people a reason to act now. TCG Pocket Collection Tracker set a €50 goal for its September 2026 hosting and raised €97 in 12 hours. Its Buy Me a Coffee button averaged €30 a month.
 
-Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar is open source under the [AGPL-3.0](LICENSE) license, except the Astro integration, which is [MIT](apps/astro/LICENSE).
+Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar is open source under the [AGPL-3.0](LICENSE) license, except the Astro integration, which is [MIT](apps/astro/LICENSE), and the WordPress plugin, which is [GPL-2.0-or-later](apps/wordpress/LICENSE).
 
 <a href="https://quietjar.com?qj_open=1"><img src="https://api.quietjar.com/api/widget/image/eyJzaXRlIjoicWpfOWJkYTAzODU2MTY0ZTkzZjhiNzE1MDMwIiwiY3VycmVuY3kiOiJldXIiLCJsYWJlbHMiOnsiaGVhZGxpbmUiOiJTdXBwb3J0IHRoaXMgcHJvamVjdCIsImJvZHkiOiIiLCJhY3Rpb24iOiJTdXBwb3J0IiwiaWNvbiI6InBpZ2d5In0sInN0eWxlIjp7ImNvbG9yIjoiIzAzNjlhMSIsImZvbnQiOiJyb3VuZGVkIn0sImNsb3NlIjp7ImVuYWJsZWQiOnRydWUsImFmdGVyIjoic2Vzc2lvbiIsImRheXMiOjd9LCJkb25hdGlvbiI6eyJoaWRlRGF5cyI6MzB9LCJwb3NpdGlvbiI6eyJjb3JuZXIiOiJib3R0b20tcmlnaHQifSwiZ29hbCI6InFnXzQ4YTg1NGY4MDYyZjUyZDAiLCJnb2FsUmVhY2hlZCI6ImhpZGUifQ.png" alt="Support this project" width="384"></a>
 
@@ -24,6 +24,7 @@ Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar 
 - **Frontend:** Astro and Tailwind CSS v4 (static), in `apps/frontend`
 - **Widget:** the embeddable script, in `apps/widget`
 - **Astro integration:** adds the widget to an Astro site, in `apps/astro`
+- **WordPress plugin:** adds the widget to a WordPress site, in `apps/wordpress`
 - **Backend:** Elysia, BetterAuth with email codes, libsql and Stripe, in `apps/backend`
 
 ## Getting started
@@ -59,7 +60,7 @@ Copyright © the Goodfolk foundation
 
 QuietJar is free software: you can redistribute it and modify it under the terms of the GNU Affero General Public License, version 3. If you run a modified version as a network service, you must offer its source code to the people who use it. See [LICENSE](LICENSE) for the full text.
 
-The Astro integration in `apps/astro` is the one exception. It is released under the [MIT license](apps/astro/LICENSE).
+There are two exceptions. The Astro integration in `apps/astro` has an [MIT license](apps/astro/LICENSE), and the WordPress plugin in `apps/wordpress` uses the [GPL, version 2 or later](apps/wordpress/LICENSE).
 
 The QuietJar name and logo are not covered by the license. Please do not use them for a fork or a competing service.
 

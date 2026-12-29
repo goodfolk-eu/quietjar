@@ -1,0 +1,26 @@
+#!/bin/sh
+# Builds dist/quietjar.zip, the file to upload to WordPress.
+
+set -e
+cd "$(dirname "$0")"
+
+version=$(sed -n 's/^ \* Version: *//p' quietjar/quietjar.php)
+for found in \
+  "$(sed -n "s/^const QUIETJAR_VERSION = '\(.*\)';/\1/p" quietjar/quietjar.php)" \
+  "$(sed -n 's/^Stable tag: *//p' quietjar/readme.txt)" \
+  "$(sed -n 's/^  "version": "\(.*\)",/\1/p' quietjar/block/block.json)" \
+  "$(sed -n 's/^  "version": "\(.*\)",/\1/p' package.json)" \
+  "$(sed -n "s/^.*'version' *=> '\(.*\)',/\1/p" quietjar/block/editor.asset.php)"; do
+  if [ "$found" != "$version" ]; then
+    echo "Version mismatch: quietjar.php says $version, another file says '$found'." >&2
+    exit 1
+  fi
+done
+
+rm -rf dist
+mkdir dist
+cp -R quietjar dist/quietjar
+cp LICENSE dist/quietjar/license.txt
+(cd dist && zip -qrX quietjar.zip quietjar -x '*/.*')
+rm -rf dist/quietjar
+unzip -l dist/quietjar.zip

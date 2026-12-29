@@ -80,6 +80,10 @@
         "bun-types": "latest",
       },
     },
+    "apps/wordpress": {
+      "name": "@quietjar/wordpress",
+      "version": "1.0.0",
+    },
   },
   "overrides": {
     "@libsql/client": "0.8.1",
@@ -408,6 +412,8 @@
     "@quietjar/frontend": ["@quietjar/frontend@workspace:apps/frontend"],
 
     "@quietjar/widget": ["@quietjar/widget@workspace:apps/widget"],
+
+    "@quietjar/wordpress": ["@quietjar/wordpress@workspace:apps/wordpress"],
 
     "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.2.6", "", { "os": "android", "cpu": "arm" }, "sha512-b+jTcARdTiFLI6jB4a5XjTm0RWd6KcRfQj/I2356fxUZemiho9zQLxo0RtCuMDAyKcLo6cEltkgbQp6d1+sjjQ=="],
 

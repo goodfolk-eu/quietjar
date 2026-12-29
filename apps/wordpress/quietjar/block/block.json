@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "quietjar/button",
+  "version": "1.0.0",
+  "title": "QuietJar",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "A support button with a goal.",
+  "keywords": ["donation", "donate", "support"],
+  "textdomain": "quietjar",
+  "attributes": {
+    "goal": { "type": "string", "default": "" },
+    "headline": { "type": "string", "default": "" },
+    "body": { "type": "string", "default": "" },
+    "action": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "spacing": { "margin": true }
+  },
+  "editorScript": "file:./editor.js"
+}

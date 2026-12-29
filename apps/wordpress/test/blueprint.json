@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": { "resource": "vfs", "path": "/dist/quietjar.zip" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php ob_start(); register_shutdown_function( function () { file_put_contents( '/results/output', ob_get_clean() ); } ); require '/checks/checks.php';"
+    }
+  ]
+}
