@@ -47,6 +47,7 @@ Our EU domicile, EU payments and EU hosting qualify us for all of these.
 - [x] **P2** Buy-European.net - suggestion submitted 2026-12-23
 - [x] **P2** European Purpose - suggestion sent through their contact form 2026-12-23
 - [x] **P2** EuroAlternative - entry created 2026-12-23 (Google). They only offer paid plans (€79 one-off or €99 a month), so the free entry may never be reviewed
+- [x] **P2** SwitchEU - https://www.switcheu.eu/suggest - submitted 2026-12-28, reviewed by a person before it goes live
 - [ ] **P2** EU-Startups database - needs an EU-Startups member account (CLUB). Later: decide whether it is worth joining
 - [ ] **P2** Euro Stack / EuroStack directory
 - [ ] **P2** Switching.software - has a strict no-LLM contribution policy. Later: suggest it yourself via codeberg.org/swiso/website
@@ -96,6 +97,7 @@ Batch submission helpers if we want to cover the long tail fast: Submission.dire
 These are where our actual buyers compare tools.
 
 - [ ] **P1** Creator economy tool maps: Creator Economy Market Map (SignalFire), Creator Wizard, Creator Tools
+- [ ] **P2** Creator Economy Tools - https://creatoreconomytools.com - skipped: free submissions are paused because of spam, only paid is open
 - [ ] **P2** Indie web lists: IndieWeb wiki "donation" and "support" pages - https://indieweb.org/
 - [ ] **P2** Ghost integrations directory - https://ghost.org/integrations/
 - [ ] **P2** Astro integrations directory - requested 2026-12-24, waiting for its weekly update: https://astro.build/integrations/. It picks up `@quietjar/astro` from npm by keyword

@@ -1,8 +1,8 @@
 ---
-title: "Stripe donations: who can accept them, rules and setup"
-description: You can accept donations with Stripe for a specific charitable purpose, or tips for your work. See the rules, country limits, fees and setup steps.
+title: "Stripe donations: rules, fees and whether a link is legit"
+description: Yes, Stripe allows donations and tips, and donate.stripe.com is its real address. See who can use it, what it costs, how to set it up and how to check a link.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-24
+updatedDate: 2026-12-28
 pillar: audience
 draft: false
 faq:
@@ -16,13 +16,17 @@ faq:
     answer: Stripe charges its normal processing fee. In the Netherlands that is 1.5% + €0.25 for a standard European card, and in the United States 2.9% + $0.30 for a domestic card. Registered nonprofits in some countries can apply for a lower rate.
   - question: Can I set up monthly donations with Stripe?
     answer: Yes, with a fixed amount. You create a recurring product and a payment link for it. A link where donors choose their own amount works for one-time payments only.
+  - question: Can donors cover the Stripe fee?
+    answer: Stripe has an option for this, but in December 2026 it is a private preview for eligible US nonprofits, for one-time donations only. Everyone else can suggest a slightly higher amount instead.
 ---
 
 Yes, you can accept donations with Stripe, if they are for a specific charitable purpose that you commit to. If people pay you for your work, such as articles, videos or free software, Stripe calls that a tip, and that is allowed too. What Stripe does not support is sending money between people for personal reasons.
 
 The quickest setup is a Stripe Payment Link, which needs no code. Some countries have stricter rules, so check those first.
 
-We checked every rule and fee here on Stripe's own pages on 24 December 2026. This is a summary and not legal advice.
+**Did someone send you a donate.stripe.com link?** That address really belongs to Stripe, but it does not prove who gets the money. Here is [how to check the link before you pay](#is-a-donatestripecom-link-legit).
+
+We checked every rule and fee here on Stripe's own pages on 28 December 2026. This is a summary and not legal advice.
 
 ## Can you accept donations with Stripe in your situation?
 
@@ -123,9 +127,23 @@ Stripe charges its normal processing fee, without a monthly cost for standard pa
 
 Sources: Stripe's prices for [the Netherlands](https://stripe.com/en-nl/pricing) and [the United States](https://stripe.com/us/pricing). The fixed part hurts most on small amounts. We worked that out for nine platforms in [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
 
-### Is there a discount for charities?
+### Is there a discount for nonprofits?
 
-Yes, for registered nonprofits in [selected countries](https://support.stripe.com/questions/nonprofit-pricing-program). At least 80% of your Stripe volume must come from tax-deductible donations. Ticket sales, membership fees and tuition do not count. You apply through Stripe support, and Stripe does not publish the rate on that page.
+Yes, for registered nonprofits in [selected countries](https://support.stripe.com/questions/nonprofit-pricing-program). At least 80% of your Stripe volume must come from tax-deductible donations. Ticket sales, membership fees and tuition do not count.
+
+You do not get the lower rate automatically. Open your Stripe account first, then apply through the contact form on that page. Stripe asks for:
+
+- your account ID and the email address of the account
+- a statement that over 80% of your volume is tax-deductible donations
+- your tax registration details and proof of your nonprofit status
+
+Stripe does not publish the rate on that page, so ask for it when you apply.
+
+### Can donors cover the Stripe fee?
+
+Only some US nonprofits can offer this today. Stripe is testing [an option that lets donors add the card fee](https://docs.stripe.com/payments/checkout/fee-coverage) to a one-time donation. It is a private preview, so you have to request access, and it does not work for monthly gifts.
+
+Everyone else can set a slightly higher suggested amount. On a standard European card in the Netherlands, a €5.35 donation leaves you with €5.02.
 
 ## Is a donate.stripe.com link legit?
 
@@ -137,7 +155,13 @@ That tells you the payment page belongs to Stripe. It does not tell you who gets
 - **Start from the source.** Open the charity's or creator's own website and use the link there.
 - **Check the name on the page.** It should match who you want to support.
 
-If something goes wrong, contact the organization first. [Stripe cannot refund you](https://support.stripe.com/questions/faq-for-customers-of-businesses-using-stripe) on its behalf. If you get no answer or suspect fraud, go to your bank. The same checks work on other platforms, see [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
+The same checks work on other platforms, see [is Ko-fi safe, and is Buy Me a Coffee legit](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
+
+### What if you already paid?
+
+Contact the organization first, also to stop a monthly donation. Stripe says it [cannot refund you or cancel a subscription](https://support.stripe.com/questions/faq-for-customers-of-businesses-using-stripe) on its behalf. If you get no answer or suspect fraud, go to your bank.
+
+Do you see "STRIPE" on your bank statement and not know why? Stripe's [charge lookup](https://support.stripe.com/charge-lookup) can tell you which business charged you.
 
 ## Why does Stripe flag some donation links?
 

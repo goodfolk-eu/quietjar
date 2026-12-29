@@ -37,7 +37,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 9 | How to add a donate button to your website | The hub. The four ways to do it (PayPal button, payment link, hosted page, embedded widget), the trade-offs, and step-by-step setup. | All | P06, Q1 | P1 | 270 | Next |
-| 10 | The best donation widgets for your website (if you are not a charity) | Most widget lists are written for registered nonprofits. A ranked list for individuals and small projects, judged on wallets, no account, design fit and layout shift. | All | P10 | P1 | 230 | Done |
+| 10 | Donation widgets for your website: the 8 best compared | Eight embeddable widgets for nonprofits, creators and small projects, compared on who can sign up, fees, payment methods, monthly gifts and which site builders allow them. | All | P10 | P1 | 230 | Done |
 | 11 | How to add a donation button to an Astro site | Install, configure a goal, and keep zero layout shift. With the actual snippet. | M | P09 | P1 | 0 | Done |
 | 12 | How to add a donation button to a Hugo site | Partial or shortcode, goal setup, and testing. With the actual snippet. | M | P09 | P1 | 0 | Done |
 | 13 | Add a support button to your docs site: Docusaurus, VitePress, Starlight | Where the ask works on a docs site (not the footer), and setup for the three most common docs frameworks. | M | P17, Q7 | P1 | 0 | Done |
@@ -63,7 +63,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | 26 | Stripe Payment Links vs Ko-fi for small donations | Fees on a €5 gift, setup effort, what the donor sees, and Stripe's rules for personal tips. | M, C | P12, Q2 | P1 | 140 | To do |
 | 27 | Ko-fi vs Buy Me a Coffee: fees and features side by side | Neutral comparison with a dated fee table. Quietjar is not in the headline. | C | P02, Q2 | P2 | 1,030 | Done |
 | 28 | GitHub Sponsors vs a donate button on your docs site | Where each one works, who can give (GitHub account or not), and why many projects use both. | M | P05, Q7 | P2 | 30 | To do |
-| 29 | 10 best Ko-fi alternatives, by your reason for leaving | Starts with the reasons people leave Ko-fi and which ones a setting fixes, then who each option suits. Apple Pay and iDEAL are one of the reasons. | C | AC, Q3 | P2 | 480 | Done |
+| 29 | 10 best Ko-fi alternatives, by your reason for leaving | Starts with the reasons people leave Ko-fi and which ones a setting fixes. It also says who each option suits. Apple Pay and iDEAL are one of the reasons. | C | AC, Q3 | P2 | 480 | Done |
 | 30 | Liberapay, Open Collective and Polar: which fits your project | Recurring donations, fiscal hosting and paid issues compared. | M | P05, Q7 | P3 | 10 | To do |
 | 31 | Patreon or a tip jar on your own site: which suits a writer | Memberships with perks against simple support on your own domain. When each makes sense. | C | P28, Q2 | P3 | 1,270 | Next |
 | 32 | Should you offer more than one way to support you? | Choice can lower conversion. When two options help and when they split your audience. | All | Q2 | P3 | 0 | To do |
@@ -73,7 +73,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 33 | Donate buttons with Apple Pay, Google Pay and iDEAL | Which tools support all three, how wallets show up on a page, and why it matters for mobile visitors. | All | P25 | P1 | 10 | Done |
-| 34 | Stripe donations: who can accept them, rules and setup | Stripe's rules on tips, donations and personal fundraising, country limits, setup, fees, and whether a donate.stripe.com link is legit. | M, C | P11, Q8 | P1 | 1,820 | Done |
+| 34 | Stripe donations: rules, fees and whether a link is legit | Stripe's rules on tips, donations and personal fundraising, country limits, setup, fees, and whether a donate.stripe.com link is legit. | M, C | P11, Q8 | P1 | 1,820 | Done |
 | 35 | What each platform takes from a €5 donation | A dated table: Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal, Stripe, Quietjar. Each number comes from that platform's pricing page. | All | P13, P14, Q4 | P1 | 2,960 | Done |
 | 36 | Why small donations lose so much to fees | The fixed per-transaction fee explained with examples, and what that means for €2 and €5 gifts. | All | Q4 | P2 | 30 | To do |
 | 37 | How a visitor donates in two taps, with no account | It covers what slows donors down (forms, accounts, redirects to log in) and what a fast checkout looks like. | All | P26, Q10 | P2 | 0 | To do |
@@ -127,9 +127,46 @@ Needs the manual Reddit pass and a creator case study before writing.
 | 59 | How musicians can accept tips on their own website | Tips next to music, shows and merch, without sending fans elsewhere. | C | P27, Q11 | P3 | 110 | To do |
 | 60 | Make money from a blog without ads | Reader support that works for small blogs, with honest expectations. | C, P | P29, AC | P3 | 20 | To do |
 
+## Article updates to measure
+
+Numbers from Search Console, all countries and devices. Compare them with the same report four weeks later.
+
+### 28 December 2026: Stripe donations (34) and donation widgets (10)
+
+| Article | Impressions | Clicks | Average position |
+| --- | --- | --- | --- |
+| `can-you-use-stripe-to-accept-donations` | 367 | 2 | 11.4 |
+| `best-donation-widgets-for-your-website` | 370 | 1 | 16.6 |
+
+These are the 28 days up to 28 December. We also reworked the Stripe article on 24 December and the widgets article on 25 December, so the numbers mostly describe the older versions. **Compare again on 25 January 2027.** The effect of the December updates cannot be separated.
+
+| Article | Query | Impressions | Position |
+| --- | --- | --- | --- |
+| Stripe | stripe my | 23 | 9 |
+| Stripe | donate stripe | 8 | 16.5 |
+| Stripe | stripe donate | 8 | 28 |
+| Stripe | stripe donations | 7 | 12.3 |
+| Stripe | is donate stripe legit | 5 | 6.2 |
+| Stripe | stripe charity donations | 4 | 15.8 |
+| Stripe | stripe accept donations | 3 | 53 |
+| Stripe | stripe nonprofit, stripe for nonprofits | 3 | 74 to 89 |
+| Stripe | donate.stripe | 2 | 5 |
+| Stripe | stripe donation platform | 2 | 14 |
+| Widgets | donation widget | 60 | 29.3 |
+| Widgets | donation widget for website | 7 | 7.3 |
+| Widgets | best embeddable donation widgets for nonprofits | 2 | 7 |
+| Widgets | what platforms offer embeddable donation widgets | 2 | 10 |
+| Widgets | givebutter widgets | 2 | 13.5 |
+
+In the Stripe article, the title and description now cover fees and whether a link is legit. The opening points donors to the link check. We added what to do after paying, how nonprofits apply for the discount, and whether donors can cover the fee.
+
+In the widgets article, the title now starts with "Donation widgets" and the opening sorts the tools by reader. We added monthly gifts and which site builders allow a widget.
+
+We did not write for "stripe my". Google shows Stripe's own login pages there, so those people are looking for their account. Leave that query out when you judge the click rate.
+
 ## Not articles, but needed
 
-The panel showed ChatGPT already describes Quietjar, then warns that the domain is young and cites ScamAdviser. These pages and listings matter before any of the articles above:
+The panel showed that ChatGPT already describes Quietjar. It also warns that the domain is young and cites ScamAdviser. These pages and listings matter before any of the articles above:
 
 - An about page with the people behind Quietjar, registration details and address
 - A "how payouts work" page
