@@ -87,7 +87,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 41 | How to pay for your open source project's hosting | Add up the costs, pick the channel, and set a monthly goal that matches the bill. | M | P15, Q7 | P1 | 0 | To do |
 | 42 | GitHub Sponsors: setup, countries, payouts and limits | A practical guide, including the waiting times, payout holds and excluded countries people run into. | M | P16, Q7 | P2 | 3,620 | To do |
-| 43 | FUNDING.yml explained, and what it misses | What the sponsor button shows, the four-link limit, the scheme gotcha, and why your docs site needs its own ask. | M | Q7 | P2 | 470 | Next |
+| 43 | FUNDING.yml explained, and what it misses | What the sponsor button shows, the four-link limit, the scheme gotcha, and why your docs site needs its own ask. | M | Q7 | P2 | 470 | Done |
 | 44 | Your docs site gets more visitors than your repo | Why the ask belongs where your users actually read, with traffic comparisons. | M | Q7 | P2 | 0 | To do |
 | 45 | How open source projects get funded in 2026 | Grants, sponsors, donations, paid support. Real numbers and sources for each. | M | Q7, AC | P2 | 230 | To do |
 | 46 | Is GitHub Sponsors worth it for a small project? | An honest answer with real numbers from small maintainers. | M | P16 | P3 | 0 | To do |

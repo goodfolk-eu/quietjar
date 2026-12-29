@@ -188,7 +188,7 @@ github: your-username
 custom: ["https://quietjar.com/@yourname"]
 ```
 
-Every QuietJar account gets a hosted page at `quietjar.com/@yourname`, so the Sponsor button can link straight to it.
+Every QuietJar account gets a hosted page at `quietjar.com/@yourname`, so the Sponsor button can link straight to it. If the button does not show up, our [FUNDING.yml guide](/articles/funding-yml-explained/) lists the causes and fixes.
 
 ## And for your README?
 

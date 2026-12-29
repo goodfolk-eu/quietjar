@@ -111,7 +111,7 @@ Nothing, if the sponsor uses a personal account. GitHub says 100% of those spons
 
 Sponsorships from an organization cost up to 6%, half for the card and half for GitHub. On $5 that is at most $0.30. Sources: [GitHub on sponsorship fees](https://docs.github.com/en/sponsors/sponsoring-open-source-contributors/about-sponsorships-fees-and-taxes) and [sponsorship tiers](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/managing-your-sponsorship-tiers).
 
-The catch is reach. Sponsoring happens on GitHub, so it works best when your supporters already have an account there.
+The catch is reach. Sponsoring happens on GitHub, so it works best when your supporters already have an account there. To put the Sponsor button on your repository, see [how FUNDING.yml works](/articles/funding-yml-explained/).
 
 ## What does Open Collective take from €5?
 
