@@ -62,3 +62,5 @@ QuietJar is free software: you can redistribute it and modify it under the terms
 The Astro integration in `apps/astro` is the one exception. It is released under the [MIT license](apps/astro/LICENSE).
 
 The QuietJar name and logo are not covered by the license. Please do not use them for a fork or a competing service.
+
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)

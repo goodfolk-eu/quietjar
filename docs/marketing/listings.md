@@ -124,7 +124,8 @@ Licensed under AGPL-3.0 (OSI-approved), which OpenAlternative, awesome lists and
   - [ ] `awesome-oss-funding` / `awesome-open-source-funding` lists
   - [ ] `awesome-sustainability` (open source sustainability, e.g. nayafia/lemonade-stand)
   - [x] `awesome-creator-tools` - PR #105 (2026-12-23): https://github.com/lucky-verma/awesome-creator-tools/pull/105. `awesome-donations` skipped because it has been inactive since 2024
-  - [ ] `awesome-astro`, `awesome-hugo`, `awesome-eleventy`, `awesome-jamstack`
+  - [x] `awesome-astro` - PR #248 (2026-12-29): https://github.com/one-aalam/awesome-astro/pull/248. They merge in batches, the last one in July
+  - [ ] `awesome-hugo`, `awesome-eleventy`, `awesome-jamstack`
   - [ ] `awesome-indie` - skipped: inactive since 2024 and has no section for tools like ours
   - [ ] `awesome-privacy` - skipped: both big lists (pluja, Lissy93) tell readers to avoid card and PayPal payments, which a Stripe-based tool contradicts
 - [ ] **P1** nayafia/lemonade-stand - skipped: it is a guide to funding models with case studies, not a tool directory, and rarely merges. Later: add a QuietJar case study once a maintainer uses it
@@ -135,9 +136,15 @@ Licensed under AGPL-3.0 (OSI-approved), which OpenAlternative, awesome lists and
 - [ ] **P2** awesome-selfhosted - PR to https://github.com/awesome-selfhosted/awesome-selfhosted-data. The guide is in `docs/self-hosting.md`. Not eligible yet (rules checked 2026-12-27): they count 4 months from the first tagged release, and v1.0.0 was tagged on 2026-12-27. Later: from 2027-04-27, a person has to write and submit the entry, because they ban entries made by AI. Email only through Scaleway may also be a problem, since they refuse software that depends on one cloud provider
 - [x] **P2** selfh.st apps directory - submitted 2026-12-27: https://selfh.st/submit/. They read every submission and feature some of them. Later: check whether it is listed
 - [x] **P2** OSS.Fund - submitted 2026-12-27: https://www.oss.fund/. In review. Later: check it is live
-- [ ] **P2** European Open Source / OSOR (EU Commission open source observatory) and the EU OSS catalogue
+- [x] **P2** opensourcealternatives.to - submitted 2026-12-29 for a free listing: https://www.opensourcealternatives.to. It needs their badge in our README, and they review within 72 hours of the badge going up. Later: check it is live
+- [x] **P2** SelfHostedWorld - submitted 2026-12-29: https://selfhostedworld.com/submit. In review. They prefer mature projects. Later: check it is live
+- [x] **P2** OpenListing by AltFTool - submitted 2026-12-29, email confirmed: https://www.altftool.com/project-listing/submit. Later: check it is live
+- [ ] **P2** European Open Source / OSOR (EU Commission open source observatory)
+- [ ] **P2** EU OSS catalogue - skipped 2026-12-29: it mostly lists software of public administrations
 - [ ] **P2** Forgejo / Codeberg "awesome" lists (e.g. awesome-codeberg)
-- [ ] **P3** Libreselfhosted, AlternativeOSS, OSSAlternatives (smaller OSS directories)
+- [ ] **P3** AlternativeOSS - skipped 2026-12-29: the domain is for sale
+- [ ] **P3** Libreselfhosted - skipped 2026-12-29: the site does not load
+- [ ] **P3** OSSAlternatives (smaller OSS directory)
 - [x] **P2** DEV Community organization page - created 2026-12-23: https://dev.to/quietjar. The launch article now lives under it
 - [x] **P2** Hacker News "Show HN" - posted on launch day, see the launch day section
 - [ ] **P2** Lobsters (needs an invite)
