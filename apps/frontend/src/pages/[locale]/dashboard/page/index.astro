@@ -560,8 +560,10 @@ const images = [
       }
       descriptionInput.setSelectionRange(edit.from, edit.to);
       // execCommand is deprecated, but it is the only edit that keeps the
-      // browser's undo history. It fires the input event itself.
-      if (!document.execCommand("insertText", false, edit.text)) {
+      // browser's undo history. It fires the input event itself. The narrow type
+      // avoids the deprecation warning, which ts-ignore does not suppress.
+      const editor: { execCommand(command: string, showUI: boolean, value: string): boolean } = document;
+      if (!editor.execCommand("insertText", false, edit.text)) {
         descriptionInput.setRangeText(edit.text);
         descriptionInput.dispatchEvent(new Event("input"));
       }
