@@ -304,7 +304,12 @@ const hintClass = "mt-1 text-xs text-gray-500";
   import { rememberSiteKey } from "@/lib/session";
   type StepKey = "identity" | "localMethods" | "payouts";
   type StepState = "todo" | "pending" | "done" | "unavailable";
-  type StepIssue = "verificationFailed" | "invalidInformation" | "needsAttention";
+  type StepBadge = StepState | "actionRequired";
+  type StepIssue =
+    | "verificationFailed"
+    | "invalidInformation"
+    | "needsAttention"
+    | "actionRequired";
   type Onboarding = Record<StepKey, StepState> & {
     issues?: Partial<Record<StepKey, StepIssue>>;
   };
@@ -357,7 +362,8 @@ const hintClass = "mt-1 text-xs text-gray-500";
     saving: string;
     saved: string;
     saveFailed: string;
-    state: Record<StepState, string>;
+    state: Record<StepBadge, string>;
+    resolveIssue: string;
     issues: Record<StepIssue, string>;
     steps: Record<StepKey | "details", StepCopy>;
     bannerReturn: string;
@@ -435,7 +441,8 @@ const hintClass = "mt-1 text-xs text-gray-500";
     const detailsSummary = detailsSummaryField;
     const detailsLine = detailsLineField;
 
-    const badgeStyles: Record<StepState, string> = {
+    const badgeStyles: Record<StepBadge, string> = {
+      actionRequired: "bg-red-100 text-red-800",
       todo: "bg-gray-100 text-gray-700",
       pending: "bg-amber-100 text-amber-800",
       done: "bg-green-100 text-green-800",
@@ -482,7 +489,7 @@ const hintClass = "mt-1 text-xs text-gray-500";
         : "rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800";
     }
 
-    function setBadge(item: HTMLElement | null, state: StepState): void {
+    function setBadge(item: HTMLElement | null, state: StepBadge): void {
       const badge = item?.querySelector<HTMLElement>("[data-badge]");
       if (!badge) return;
       badge.textContent = copy.state[state];
@@ -739,16 +746,18 @@ const hintClass = "mt-1 text-xs text-gray-500";
         if (!item) continue;
         const state = onboarding[key];
         const stepCopy = copy.steps[key];
+        const issue = onboarding.issues?.[key];
 
-        setBadge(item, state);
+        setBadge(item, issue ? "actionRequired" : state);
 
         const description = item.querySelector<HTMLElement>("[data-description]");
         if (description) {
           description.textContent =
             state === "unavailable" ? (stepCopy.unavailable ?? "") : stepCopy[state];
+          // "In review" copy tells the creator to wait, which an issue contradicts.
+          show(description, !(issue && state === "pending"));
         }
 
-        const issue = onboarding.issues?.[key];
         const issueLine = item.querySelector<HTMLElement>("[data-issue]");
         if (issueLine) {
           issueLine.textContent = issue ? copy.issues[issue] : "";
@@ -758,8 +767,11 @@ const hintClass = "mt-1 text-xs text-gray-500";
         // Shown but inert until the payment account exists: every one of these
         // calls /onboarding-link, which has nothing to link to before then.
         const action = item.querySelector<HTMLButtonElement>("[data-action]");
-        show(action, state === "todo");
-        if (action) action.disabled = !connected;
+        show(action, state === "todo" || Boolean(issue));
+        if (action) {
+          action.disabled = !connected;
+          action.textContent = issue ? copy.resolveIssue : stepCopy.action;
+        }
       }
 
       show(dashboardLink, onboarding.identity === "done");

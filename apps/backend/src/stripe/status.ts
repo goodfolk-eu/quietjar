@@ -14,7 +14,11 @@ export type StepState = "todo" | "pending" | "done" | "unavailable";
  * Why a step still needs the creator. Stripe reports dozens of specific error
  * codes; they collapse to the handful of things a creator can actually act on.
  */
-export type StepIssue = "verificationFailed" | "invalidInformation" | "needsAttention";
+export type StepIssue =
+  | "verificationFailed"
+  | "invalidInformation"
+  | "needsAttention"
+  | "actionRequired";
 
 export type StepKey = "identity" | "localMethods" | "payouts";
 
@@ -64,18 +68,39 @@ function stepForCapability(capability: string): StepKey | null {
 }
 
 /**
- * A submitted step that Stripe rejected still reads as `todo`, which on its own
- * looks like the creator never started it. Surfacing the reason is what tells
- * them to go back in.
+ * What Stripe is waiting on the creator for, per step. The capability status
+ * alone hides this: it stays `pending` or `active` while Stripe asks for, say,
+ * a photo ID.
+ *
+ * A requirement without an error only counts once its step is past `todo`,
+ * because an account that never started onboarding has plenty of those.
  */
-function collectIssues(account: V2Account): Partial<Record<StepKey, StepIssue>> {
+function collectIssues(
+  account: V2Account,
+  states: Record<StepKey, StepState>,
+): Partial<Record<StepKey, StepIssue>> {
   const issues: Partial<Record<StepKey, StepIssue>> = {};
   for (const entry of account.requirements?.entries ?? []) {
+    if (entry.awaiting_action_from === "stripe") continue;
     const [error] = entry.errors ?? [];
-    if (!error) continue;
-    for (const restriction of entry.impact?.restricts_capabilities ?? []) {
-      const step = stepForCapability(restriction.capability);
-      if (step && !issues[step]) issues[step] = toIssue(error.code);
+    const restrictions = entry.impact?.restricts_capabilities ?? [];
+    const affected = restrictions.flatMap(({ capability, deadline }) => {
+      const step = stepForCapability(capability);
+      return step ? [{ step, status: deadline?.status }] : [];
+    });
+    // Some requirements touch none of the capabilities we show. The creator
+    // still has to act on them, so they land on the main step.
+    if (affected.length === 0) {
+      affected.push({ step: "identity", status: entry.minimum_deadline?.status });
+    }
+    for (const { step, status } of affected) {
+      if (states[step] === "unavailable") continue;
+      if (error) {
+        if (!issues[step] || issues[step] === "actionRequired") issues[step] = toIssue(error.code);
+        continue;
+      }
+      const isDue = status === "currently_due" || status === "past_due";
+      if (isDue && states[step] !== "todo") issues[step] ??= "actionRequired";
     }
   }
   return issues;
@@ -117,10 +142,10 @@ export function deriveOnboarding(
   const capabilities = account.configuration?.merchant?.capabilities as
     | MerchantCapabilities
     | undefined;
-  return {
+  const states = {
     identity: toStepState(capabilities?.card_payments),
     localMethods: localMethodsState(capabilities, options.eligibleCapabilities),
     payouts: toStepState(capabilities?.stripe_balance?.payouts),
-    issues: collectIssues(account),
   };
+  return { ...states, issues: collectIssues(account, states) };
 }

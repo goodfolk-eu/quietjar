@@ -63,12 +63,15 @@
       "todo": "To do",
       "pending": "In review",
       "done": "Done",
-      "unavailable": "Not available"
+      "unavailable": "Not available",
+      "actionRequired": "Action required"
     },
+    "resolveIssue": "Continue on Stripe",
     "issues": {
       "verificationFailed": "These details could not be verified. Check them for typos and try again, or upload a document when asked.",
       "invalidInformation": "Some of these details were not accepted. Check them and try again.",
-      "needsAttention": "This needs another look before it can be approved."
+      "needsAttention": "This needs another look before it can be approved.",
+      "actionRequired": "Stripe needs something from you. Continue on Stripe to see what is missing."
     },
     "steps": {
       "details": {

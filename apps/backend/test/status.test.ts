@@ -150,9 +150,72 @@ describe("deriveOnboarding", () => {
     expect(other.issues.identity).toBe("needsAttention");
   });
 
-  test("requirements without errors are not issues", () => {
-    const result = deriveOnboarding(account({ card: "restricted" }));
-    expect(result.issues).toEqual({});
+  describe("requirements without errors", () => {
+    function withRequirement(
+      capabilities: Parameters<typeof account>[0],
+      restricts: string[],
+      { from = "user", due = "currently_due" } = {},
+    ) {
+      const base = account(capabilities);
+      return deriveOnboarding(
+        {
+          ...base,
+          requirements: {
+            entries: [
+              {
+                awaiting_action_from: from,
+                errors: [],
+                minimum_deadline: { status: due },
+                impact: {
+                  restricts_capabilities: restricts.map((capability) => ({
+                    capability,
+                    deadline: { status: due },
+                  })),
+                },
+              },
+            ],
+          },
+        } as unknown as V2Account,
+        { eligibleCapabilities: LOCAL },
+      );
+    }
+    const live = { card: "active", ideal: "pending", payouts: "active" } as const;
+
+    test("a photo ID due from the creator flags steps in review and done", () => {
+      const result = withRequirement(live, ["card_payments", "ideal_payments"]);
+      expect(result.issues).toEqual({
+        identity: "actionRequired",
+        localMethods: "actionRequired",
+      });
+      expect(result.identity).toBe("done");
+      expect(result.localMethods).toBe("pending");
+    });
+
+    test("a past due requirement is flagged", () => {
+      const result = withRequirement(live, ["ideal_payments"], { due: "past_due" });
+      expect(result.issues).toEqual({ localMethods: "actionRequired" });
+    });
+
+    test("a requirement on a capability without a step lands on identity", () => {
+      expect(withRequirement(live, ["link_payments"]).issues).toEqual({
+        identity: "actionRequired",
+      });
+      expect(withRequirement(live, []).issues).toEqual({ identity: "actionRequired" });
+    });
+
+    test("nothing is flagged while Stripe is the one reviewing", () => {
+      expect(withRequirement(live, ["ideal_payments"], { from: "stripe" }).issues).toEqual({});
+    });
+
+    test("a requirement that is only due eventually is not flagged", () => {
+      expect(withRequirement(live, ["card_payments"], { due: "eventually_due" }).issues).toEqual(
+        {},
+      );
+    });
+
+    test("a step that was never started is not flagged", () => {
+      expect(withRequirement({ card: "restricted" }, ["card_payments"]).issues).toEqual({});
+    });
   });
 
   test("a country with no eligible methods reports unavailable whatever Stripe says", () => {
