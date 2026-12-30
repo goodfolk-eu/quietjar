@@ -1,14 +1,17 @@
 ---
-title: "PayPal donate button: how to set it up, and alternatives"
-description: Create a PayPal donate button in four steps and paste the code on your site. See the fees, common problems and what to use if PayPal does not fit.
+title: "PayPal donate button: setup in 4 steps, and fees"
+description: Make a PayPal donate button with a personal or business account. See the four steps, what you keep of a €5 gift and how to add it to Squarespace.
 publishedDate: 2026-12-26
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
   - question: Can I create a PayPal donate button with a personal account?
     answer: Yes. PayPal says you can use a personal account to create a donation page, but you cannot change the page afterwards. A business account lets you edit it and gives you more options.
   - question: How much does PayPal charge for donations?
-    answer: In the Netherlands 3.40% + €0.35, so €0.52 on a €5 donation. In the United States 2.89% + $0.49, so $0.63 on $5. Donations from other countries can cost more, and confirmed charities pay less. Rates checked on 26 December 2026.
+    answer: In the Netherlands 3.40% + €0.35, so €0.52 on a €5 donation. In the United States 2.89% + $0.49, so $0.63 on $5. Donations from other countries can cost more, and confirmed charities pay less. Rates checked on 30 December 2026.
+  - question: How do I add a PayPal donate button to Squarespace?
+    answer: Choose "Get a link" on PayPal's button page, then add a button block in Squarespace and paste the link under URL. You need no code. Squarespace also has its own donation block that works with PayPal, but on the Basic plan it adds a 2% fee.
   - question: Do donors need a PayPal account?
     answer: Usually not. PayPal says people without an account can donate with a debit or credit card on most of its online products. On the card form we opened, donors fill in their name, address, phone number and email.
   - question: Why is my PayPal donate button not showing?
@@ -19,13 +22,17 @@ faq:
 
 To make a PayPal donate button, log in at [paypal.com/donate/buttons](https://www.paypal.com/donate/buttons), choose **Customize a button**, go through four short steps, and paste the code into your website. No website, or no place for code? Choose **Get a link** on the same page and share that.
 
-You can do this with a personal or a business account. PayPal charges nothing to set it up, but takes a fee from each donation. On a €5 donation to a Dutch account that is €0.52.
+The short answers to the other questions people have:
 
-We checked the fees and rules on PayPal's own pages on 26 December 2026. We did not log in to PayPal, so the setup steps come from its help and developer pages. Labels on your screen can differ a little.
+- **Account:** a personal account works, but you cannot edit the donation page later. With a [business account](#what-kind-of-paypal-account-do-you-need) you can, and you do not need a company to open one.
+- **Fees:** nothing to set up. On a €5 donation to a Dutch account PayPal takes €0.52, and on $5 to a US account $0.63. [See the rates](#what-does-paypal-charge-on-a-5-or-10-donation).
+- **Squarespace:** put your PayPal link behind a normal button. [See the steps](#how-do-you-add-a-paypal-donate-button-to-squarespace).
 
-## Who can use a PayPal donate button?
+We checked the fees and rules on PayPal's own pages on 30 December 2026. We did not log in to PayPal, so the setup steps come from its help and developer pages. Labels on your screen can differ a little.
 
-Individuals, businesses and charities all can. What you can do with it depends on your account.
+## What kind of PayPal account do you need?
+
+A business account is the best fit if you mainly use PayPal to receive donations. A personal account can make a button too, with fewer options.
 
 | Account | Can you make a button? | Good to know |
 | --- | --- | --- |
@@ -35,9 +42,17 @@ Individuals, businesses and charities all can. What you can do with it depends o
 
 Some guides say a personal account cannot do this. PayPal's own [button page](https://www.paypal.com/donate/buttons) says it can: "You can use a personal account to create a donation page, but you won't be able to make updates to your page after creation."
 
-### Which account should you choose?
+A personal account is fine to try it out. For a business account you do not need a company. PayPal's [user agreement for the Netherlands](https://www.paypal.com/nl/legalhub/paypal/useragreement-full?locale.x=en_NL) says business accounts are for "people and organisations (whether incorporated or not)" that mainly receive payments for sales or donations. The [US agreement](https://www.paypal.com/us/legalhub/paypal/useragreement-full) is stricter: if you open the account mainly for business or commercial activity, it has to be a business account.
 
-A personal account is fine to try it out. Choose a business account if donations are the main reason you use PayPal. You do not need a company for that. PayPal's [user agreement for the Netherlands](https://www.paypal.com/nl/legalhub/paypal/useragreement-full?locale.x=en_NL) says business accounts are for "people and organisations (whether incorporated or not)" that mainly receive payments for sales or donations.
+### How do you set up a PayPal account to receive donations?
+
+1. **Open the account.** Sign up on PayPal and choose a business account. Do you have a personal account already? PayPal's [help page](https://www.paypal.com/us/cshelp/article/how-do-i-upgrade-or-downgrade-my-paypal-account-help339) says you can go to **Settings** and click **Upgrade to a Business Account**.
+2. **Decide if you want two accounts.** You can have one personal and one business account, each with its own email address. That keeps donations apart from your private payments. Most business accounts cannot go back to personal.
+3. **Confirm who you are.** Do this before you share the button. PayPal says new sellers get faster access to their money once they confirm their identity.
+4. **Add your bank account,** so you can move the donations out of PayPal.
+5. **Test your access.** Log in at [paypal.com/donate/buttons](https://www.paypal.com/donate/buttons). If you can start making a button, your account may use it.
+
+### What if you are a charity?
 
 Do you collect money as a charity or nonprofit? PayPal lists that as an activity that [needs its approval](https://www.paypal.com/nl/legalhub/paypal/acceptableuse-full?locale.x=en_NL). To get the lower fee, you also show that your organization is registered and that you represent it. PayPal calls this [confirming your charity](https://www.paypal.com/us/cshelp/article/what-information-do-i-need-to-provide-to-confirm-my-charity-status-help223).
 
@@ -55,6 +70,49 @@ Then click **Publish** and copy the code.
 Two tips. Say in one line what the money is for, because donors see that text right before they decide. And only ask for a mailing address if you will send something.
 
 With a personal account, check everything twice before you publish. You cannot edit the page later.
+
+## What does PayPal charge on a 5 or 10 donation?
+
+PayPal takes a percentage plus a fixed amount. The fixed amount hurts most on small donations.
+
+| Donation | Account in the Netherlands | Account in the United States |
+| --- | --- | --- |
+| Standard fee | 3.40% + €0.35 | 2.89% + $0.49 |
+| You keep of 5 | €4.48 (fee €0.52) | $4.37 (fee $0.63) |
+| You keep of 10 | €9.31 (fee €0.69) | $9.22 (fee $0.78) |
+| Fee for a confirmed charity | 1.50% + €0.35 | 1.99% + $0.49 |
+
+Sources: PayPal's fee pages for [the Netherlands](https://www.paypal.com/nl/business/paypal-business-fees) and [the United States](https://www.paypal.com/us/business/paypal-business-fees), both last updated on 4 November 2026. We rounded to the cent.
+
+Donations from abroad can cost more. For a Dutch account, PayPal adds nothing within the European Economic Area, 1.29% from the UK and 1.99% from other countries. A US account pays 1.50% extra on every international donation.
+
+Your country may have other rates, so open the fee page for your own country. The donor pays no PayPal fee, unless PayPal has to convert the currency.
+
+## How do you add a PayPal donate button to Squarespace?
+
+The easiest way is a normal Squarespace button that links to your PayPal donation link. You need no code for it.
+
+1. On [PayPal's button page](https://www.paypal.com/donate/buttons), choose **Get a link** and copy your donation link.
+2. In Squarespace, edit the page, click **Add block** and choose **Button**.
+3. Click the pencil icon and change the text, for example to "Donate with PayPal".
+4. Click **Attach link** and paste your PayPal link under **URL**.
+5. Save, then test the button on your phone.
+
+These steps follow Squarespace's guide to [button blocks](https://support.squarespace.com/hc/en-us/articles/206543907) in version 7.1. We did not test them in a Squarespace account.
+
+There are two other ways, and they work differently:
+
+| | Button with a PayPal link | PayPal's code in a code block | Squarespace's own donation block |
+| --- | --- | --- | --- |
+| What you add | A button block | A [code block](https://support.squarespace.com/hc/en-us/articles/206543167-Add-custom-code-to-a-page-with-code-blocks) set to HTML | A [donation block](https://support.squarespace.com/hc/en-us/articles/206543967), with PayPal connected in the Payments panel |
+| Plan | No limit that we found | Core, Plus or Advanced if the code has JavaScript, as the pop-up version does | Basic, Core, Plus, Advanced and some older plans |
+| Extra fee from Squarespace | None that we found | None that we found | [2% on Basic](https://support.squarespace.com/hc/en-us/articles/27853679334157), 0% on Core, Plus and Advanced |
+| Monthly donations | Yes, set on PayPal | Yes, set on PayPal | Not through PayPal, only with Stripe or Squarespace Payments |
+| PayPal account needed to donate | Usually not | Usually not | Yes, says Squarespace, if they pay with PayPal |
+
+The donation block looks the most like the rest of your site. But it always asks donors for an email address and phone number, and we could not confirm that PayPal's donation rate applies there. Look at the fee on your first donation.
+
+Did you paste code and see nothing? Leave **Display Source** off. Squarespace also hides some code while you are logged in, so check the page in a private window.
 
 ## What does the HTML code look like?
 
@@ -83,7 +141,7 @@ The pop-up version works with a script from PayPal, so your site must allow scri
 Paste the code where the button should appear, in a place that accepts HTML:
 
 - **WordPress:** add a Custom HTML block to the page.
-- **Squarespace:** add a [code block](https://support.squarespace.com/hc/en-us/articles/206543167-Add-custom-code-to-a-page-with-code-blocks), and leave **Display Source** off.
+- **Squarespace:** use a code block, or a button with your link. See [the steps above](#how-do-you-add-a-paypal-donate-button-to-squarespace).
 - **Wix:** link a normal Wix button to your donation link. Wix puts pasted code [in an iframe](https://support.wix.com/en/article/wix-editor-embedding-a-site-or-a-widget), a small page inside your page, and a link avoids that.
 - **Your own HTML:** paste it inside `<body>`, for example under an article or on your about page.
 
@@ -110,23 +168,6 @@ A donation link looks like `https://www.paypal.com/donate/?hosted_button_id=...`
 [PayPal.Me](https://www.paypal.com/us/cshelp/article/paypalme-frequently-asked-questions-help432) is something else. You get one address per account and cannot change it. A business account can only receive payments for goods and services through it.
 
 Do not use the donate button to sell things. PayPal's [US agreement](https://www.paypal.com/us/legalhub/paypal/useragreement-full) says it may take the button away if you do.
-
-## What does PayPal charge on a 5 or 10 donation?
-
-PayPal takes a percentage plus a fixed amount. The fixed amount hurts most on small donations.
-
-| Donation | Account in the Netherlands | Account in the United States |
-| --- | --- | --- |
-| Standard fee | 3.40% + €0.35 | 2.89% + $0.49 |
-| You keep of 5 | €4.48 (fee €0.52) | $4.37 (fee $0.63) |
-| You keep of 10 | €9.31 (fee €0.69) | $9.22 (fee $0.78) |
-| Fee for a confirmed charity | 1.50% + €0.35 | 1.99% + $0.49 |
-
-Sources: PayPal's fee pages for [the Netherlands](https://www.paypal.com/nl/business/paypal-business-fees) and [the United States](https://www.paypal.com/us/business/paypal-business-fees), both last updated on 4 November 2026. We rounded to the cent.
-
-Donations from abroad can cost more. For a Dutch account, PayPal adds nothing within the European Economic Area, 1.29% from the UK and 1.99% from other countries. A US account pays 1.50% extra on every international donation.
-
-Your country may have other rates, so open the fee page for your own country. The donor pays no PayPal fee, unless PayPal has to convert the currency.
 
 ## What does the donor see?
 
@@ -169,7 +210,7 @@ PayPal does not offer the same thing everywhere. Two examples:
 - **Brazil:** PayPal's [donation help page](https://www.paypal.com/us/cshelp/article/how-do-i-accept-donations-with-paypal-help200) says only nonprofit accounts with a CNPJ, a Brazilian registration number, can receive donations.
 - **India:** the [Indian agreement](https://www.paypal.com/in/legalhub/paypal/useragreement-full) describes receiving payments for goods and services sold abroad. It does not mention donations, so ask PayPal first.
 
-We found no complete list of countries. The simplest test is PayPal's own: log in at [paypal.com/donate/buttons](https://www.paypal.com/donate/buttons). If you can start making a button, your account may use it.
+We found no complete list of countries. The simplest test is PayPal's own: try to start a button in your account.
 
 ## When is something else a better choice?
 
@@ -185,7 +226,7 @@ Stay with PayPal if your supporters already use it, or if you want one link that
 
 QuietJar is ours, so here is the plain version. Supporters pay on your own page by card, Apple Pay or Google Pay. iDEAL | Wero and other local methods need a short request, and they are not available in every country. There is [no platform fee](/pricing/): on €5 with a standard European card and a euro account you keep €4.67, or €4.57 with the optional 2% contribution. It has no memberships and no shop, and your donors cannot pay with PayPal.
 
-You can read more about each option in these guides:
+Not sure PayPal is the right way at all? Our guide on [how to add a donate button to your website](/articles/how-to-add-a-donate-button-to-your-website/) puts the four ways side by side. You can also read more about each option:
 
 - [What each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/), PayPal included
 - [Stripe donations: who can accept them](/articles/can-you-use-stripe-to-accept-donations/)

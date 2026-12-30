@@ -2,7 +2,7 @@
 title: "Ko-fi vs Buy Me a Coffee: fees and features side by side"
 description: Ko-fi is cheaper for one-time tips if you switch off Standard mode. For memberships and shops the fees are close. Here is the full, dated comparison.
 publishedDate: 2026-12-23
-updatedDate: 2026-12-24
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
@@ -24,7 +24,7 @@ Choose Ko-fi for low fees, commissions and PayPal. Choose Buy Me a Coffee for a 
 
 ## What are the fees side by side?
 
-Every number comes from Ko-fi's or Buy Me a Coffee's own help pages. Last checked: 23 December 2026.
+Every number comes from Ko-fi's or Buy Me a Coffee's own help pages. Last checked: 23 December 2026, and the Buy Me a Coffee fees again on 30 December 2026.
 
 | | Ko-fi Free | Ko-fi Standard | Ko-fi Gold | Buy Me a Coffee |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,8 @@ Every number comes from Ko-fi's or Buy Me a Coffee's own help pages. Last checke
 | Shop sales | 5% | 5% | 0% | 5% |
 | Commissions | 5% | 5% | 0% | See below |
 | Payment processing | Your own Stripe or PayPal rate, "typically around 3% + $0.30" | Same | Same | 2.9% + $0.30 |
-| Extra processing costs | Set by Stripe or PayPal | Same | Same | +1% outside the US, +0.5% on subscriptions, 0.5% on payouts |
+| Extra processing costs | Set by Stripe or PayPal | Same | Same | +1.5% on cards from outside the US, +0.7% on subscriptions |
+| Payout fee | Set by Stripe or PayPal | Same | Same | 0.5% + $0.50 per payout in the US, 1.25% + $0.50 elsewhere |
 
 Sources: [Ko-fi fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee), [Ko-fi Standard](https://help.ko-fi.com/hc/en-us/articles/25143210488477-What-is-Ko-fi-Standard), [Ko-fi Gold](https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold) and [Buy Me a Coffee charges](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment).
 
@@ -50,22 +51,24 @@ You may still read about "Contributor" status. For most creators that is now cal
 
 ## What do you keep from a tip?
 
-Here is the same tip on both platforms, in dollars, with each platform's own published numbers. For Ko-fi we use its estimate of 3% + $0.30 for processing. For Buy Me a Coffee we include the 0.5% payout fee, counted over what is left after the other fees.
+Here is the same tip on both platforms, in dollars, with each platform's own published numbers. For Ko-fi we use its estimate of 3% + $0.30 for processing. For Buy Me a Coffee, the amounts are before its payout fee.
 
-| Tip | Ko-fi Free | Ko-fi Standard | Buy Me a Coffee, US | Buy Me a Coffee, outside the US |
+| Tip | Ko-fi Free | Ko-fi Standard | Buy Me a Coffee, US card | Buy Me a Coffee, card from outside the US |
 | --- | --- | --- | --- | --- |
-| $5 | $4.55 | $4.30 | $4.28 | $4.23 |
-| $10 | $9.40 | $8.90 | $8.87 | $8.77 |
-| $25 | $23.95 | $22.70 | $22.61 | $22.36 |
+| $5 | $4.55 | $4.30 | $4.30 | $4.23 |
+| $10 | $9.40 | $8.90 | $8.91 | $8.76 |
+| $25 | $23.95 | $22.70 | $22.72 | $22.35 |
 
 To check the $10 row:
 
 - **Ko-fi Free:** $10 × 3% + $0.30 = $0.60. You keep $9.40.
 - **Ko-fi Standard:** $0.60 + $0.50 service fee = $1.10. You keep $8.90.
-- **Buy Me a Coffee, US:** $0.50 platform fee + $0.59 processing + $0.04 payout = $1.13. You keep $8.87.
-- **Buy Me a Coffee, outside the US:** $0.50 + $0.69 + $0.04 = $1.23. You keep $8.77.
+- **Buy Me a Coffee, US card:** $0.50 platform fee + $0.59 processing = $1.09. You keep $8.91.
+- **Buy Me a Coffee, card from outside the US:** $0.50 + $0.74 = $1.24. You keep $8.76.
 
-These rows assume a card payment in dollars without currency conversion. Buy Me a Coffee does not define "outside of the US" further, so we read it as a creator or card from another country.
+These rows assume a card payment in dollars without currency conversion.
+
+Buy Me a Coffee also lists a fee for each payout to your bank: 0.5% + $0.50 for US accounts, and 1.25% + $0.50 for accounts outside the US. The $0.50 is for the whole payout, so it hardly counts when many tips share one. On a payout of $100 to an account outside the US, the fee is $1.75.
 
 ### What if you live in Europe?
 

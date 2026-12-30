@@ -28,13 +28,14 @@ Shared assets for every submission live in `docs/marketing/assets/` (logo, og im
 - [ ] **P2** Slashdot software directory - skipped: same backend and $19 fee as SourceForge
 - [ ] **P2** TrustRadius - vendor account created 2026-12-23, but vendors can only claim products already in their database and QuietJar is not there yet. Later: ask TrustRadius support to add it, or claim it once a first review creates the listing
 - [x] **P2** Crozdesk (now Revleads) - account approved; full listing (description, logo, screenshot, features, "completely free" pricing, FAQs) submitted for review 2026-12-23. Later: check it goes live
-- [ ] **P2** Softwares.com (has a Buy Me a Coffee alternatives page)
+- [ ] **P2** Softwares.com (has a Buy Me a Coffee alternatives page) - skipped: a listing costs a one-time $49
 - [ ] **P3** Software Suggest - signed up 2026-12-23 (category Donation Management, competitors GiveWP and Zeffy). Later: click the account setup link sent to marcel@quietjar.com, then complete the listing
 - [ ] **P3** SaaSworthy - skipped: the "free listing" leads to a sponsored listing sales page with no free form
 - [ ] **P3** Featured Customers - later: it is built around customer testimonials, so wait until there are a few customer stories
 - [ ] **P3** StackShare - form filled (signed in with GitHub), but submitting fails with "categorization service temporarily unavailable". Later: retry from the open Orca tab
 - [x] **P3** Toolradar - submitted 2026-12-23 (signed in with Google) and the domain is verified. On 2026-12-26 it had six verified competitors with a published note: Buy Me a Coffee, Donorbox, Donately, FundraiseUp, Zeffy and Givebutter. Their check refused Ko-fi. Our alternatives page there reaches search engines from 8 competitors, so we need 2 more
 - [ ] **P3** Talks.co (has a Buy Me a Coffee alternatives roundup, ask for inclusion)
+- [ ] **P3** Alternative.me - needs an account. Later: decide whether to sign up
 
 ## European alternatives directories
 
@@ -48,6 +49,9 @@ Our EU domicile, EU payments and EU hosting qualify us for all of these.
 - [x] **P2** European Purpose - suggestion sent through their contact form 2026-12-23
 - [x] **P2** EuroAlternative - entry created 2026-12-23 (Google). They only offer paid plans (€79 one-off or €99 a month), so the free entry may never be reviewed
 - [x] **P2** SwitchEU - https://www.switcheu.eu/suggest - submitted 2026-12-28, reviewed by a person before it goes live
+- [x] **P2** chci.eu - https://chci.eu/submit - submitted 2026-12-30 as an alternative to Buy Me a Coffee, reviewed by a person. Later: check approval
+- [x] **P2** devowl European Alternatives - https://european-alternatives.devowl.io/submit-service/ - submitted 2026-12-30 (category Payment providers), answer within four weeks to marcel@quietjar.com
+- [ ] **P2** Squidir - https://squidir.com - not submitted yet. Free, but needs an account. Waiting for Marcel's decision
 - [ ] **P2** EU-Startups database - needs an EU-Startups member account (CLUB). Later: decide whether it is worth joining
 - [ ] **P2** Euro Stack / EuroStack directory
 - [ ] **P2** Switching.software - has a strict no-LLM contribution policy. Later: suggest it yourself via codeberg.org/swiso/website
@@ -89,6 +93,8 @@ Our EU domicile, EU payments and EU hosting qualify us for all of these.
 - [ ] **P3** Hunted.space (tracks Product Hunt pages, nothing to submit)
 - [ ] **P3** WebCatalog - skipped: it needs a company email on the account and packages web apps as desktop apps, which does not fit a widget
 - [ ] **P3** Indie Pa.ge / Open Launch - Open Launch skipped: the free plan needs their badge on our site, otherwise $4.99
+- [ ] **P3** Twelve Tools - skipped: a link directory that does not fit us
+- [ ] **P3** Turbo0 - skipped: a link directory that does not fit us
 
 Batch submission helpers if we want to cover the long tail fast: Submission.directory, the Codersera directory list, the WebsiteRating 300+ list, FoundrList's ranked list. Skip auto-approval sites with thin pages.
 
@@ -106,7 +112,7 @@ These are where our actual buyers compare tools.
 - [ ] **P2** Jekyll plugins list
 - [ ] **P2** Framer marketplace (later)
 - [ ] **P2** Webflow marketplace apps (later)
-- [ ] **P2** WordPress plugin directory (once the plugin exists)
+- [ ] **P2** WordPress plugin directory - version 1.0.0 uploaded 2026-12-29, waiting for review
 - [ ] **P2** Squarespace / Wix app markets (later)
 - [ ] **P3** Musician and writer tool lists (Substack alternatives roundups, Bandcamp-adjacent creator resource pages)
 

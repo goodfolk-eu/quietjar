@@ -82,7 +82,7 @@ We checked each vendor's own pages on 27 December 2026. Payment processing comes
 
 ### Buy Me a Coffee: the closest match
 
-Buy Me a Coffee does most of what Ko-fi does, without modes or paid plans. You get tips, memberships and a shop, and it takes [5% per transaction](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment). Processing is 2.9% + $0.30, with small extras for payouts, subscriptions and payments outside the US.
+Buy Me a Coffee does most of what Ko-fi does, without modes or paid plans. You get tips, memberships and a shop, and it takes [5% per transaction](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment). Processing is 2.9% + $0.30, with extras for cards from outside the US, for subscriptions and for each payout.
 
 Its widget suits Dutch visitors better than Ko-fi's. On 27 December 2026 we saw iDEAL | Wero both on the page and in the website widget of a creator who charges in euros. We found no PayPal.
 

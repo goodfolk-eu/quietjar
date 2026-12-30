@@ -2,7 +2,7 @@
 title: A European alternative to Buy Me a Coffee and Patreon
 description: Yes, there are European options. Liberapay, Tipeee, Steady, Petje.af and QuietJar compared on fees, payment methods and who can get paid.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-14
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
@@ -35,7 +35,7 @@ Most platforms on this list use a payment company to move the money. Liberapay u
 
 Both are good products with a huge reach, and that is why they are the default. But Europeans run into the same few things.
 
-Buy Me a Coffee takes 5% per transaction, and its help center lists Stripe's processing on top: 2.9% + $0.30, a 0.5% payout fee, and 1% extra for transactions from outside the US. Patreon charges new creators 10% of their income, plus processing, currency conversion and payout fees. If your supporters pay in euros and you get paid in euros, it is fair to ask why your money takes a detour through dollar-priced fees.
+Buy Me a Coffee takes 5% per transaction, and its help center lists Stripe's processing on top: 2.9% + $0.30, and 1.5% extra for cards from outside the US. A payout to an account outside the US costs 1.25% + $0.50, once per payout (checked on 30 December 2026). Patreon charges new creators 10% of their income, plus processing, currency conversion and payout fees. If your supporters pay in euros and you get paid in euros, it is fair to ask why your money takes a detour through dollar-priced fees.
 
 The other reason is payment methods. A Dutch reader who wants to give €5 reaches for iDEAL | Wero, not a credit card.
 

@@ -36,7 +36,7 @@ The how-to cluster. Each platform guide must be tested on a real install.
 
 | # | Title | Summary | Persona | Source | Priority | Volume | State |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 9 | How to add a donate button to your website | The hub. The four ways to do it (PayPal button, payment link, hosted page, embedded widget), the trade-offs, and step-by-step setup. | All | P06, Q1 | P1 | 270 | Next |
+| 9 | How to add a donate button to your website | The hub. The four ways to do it (PayPal button, payment link, hosted page, embedded widget), the trade-offs, and step-by-step setup. | All | P06, Q1 | P1 | 270 | Done |
 | 10 | Donation widgets for your website: the 8 best compared | Eight embeddable widgets for nonprofits, creators and small projects, compared on who can sign up, fees, payment methods, monthly gifts and which site builders allow them. | All | P10 | P1 | 230 | Done |
 | 11 | How to add a donation button to an Astro site | Install, configure a goal, and keep zero layout shift. With the actual snippet. | M | P09 | P1 | 0 | Done |
 | 12 | How to add a donation button to a Hugo site | Partial or shortcode, goal setup, and testing. With the actual snippet. | M | P09 | P1 | 0 | Done |

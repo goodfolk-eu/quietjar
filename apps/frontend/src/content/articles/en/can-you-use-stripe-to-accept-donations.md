@@ -195,7 +195,7 @@ A platform does not take you outside the rules. Platforms that use Stripe have t
 
 For more options, see [the best donation widgets for your website](/articles/best-donation-widgets-for-your-website/). Developers who want to build their own can read [our open source code](https://codefloe.com/Goodfolk.eu/quietjar) for a working example.
 
-Do your supporters prefer PayPal? Then see how to [set up a PayPal donate button](/articles/paypal-donate-button/).
+Do your supporters prefer PayPal? Then see how to [set up a PayPal donate button](/articles/paypal-donate-button/). To compare Stripe with PayPal, Ko-fi and a widget, read [how to add a donate button to your website](/articles/how-to-add-a-donate-button-to-your-website/).
 
 ## The short version
 

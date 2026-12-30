@@ -141,7 +141,7 @@ Pick the one that matches who you are and how often your goal changes.
 - **A nonprofit with campaigns and events:** Givebutter, Zeffy, Donorbox or GiveWP give you much more than a bar, like donor management and peer-to-peer pages.
 - **A creator, maintainer or site owner with a cost that comes back:** QuietJar gives you a bar that fills by itself, resets every month and hides once the cost is covered.
 
-If you need donor management, events or memberships, pick another tool. Our comparison of [donation widgets for your website](/articles/best-donation-widgets-for-your-website/) covers eight of them. QuietJar is a donation widget that stays small on purpose.
+If you need donor management, events or memberships, pick another tool. Our comparison of [donation widgets for your website](/articles/best-donation-widgets-for-your-website/) covers eight of them. If you only want a button without a bar, see [the four ways to add a donate button](/articles/how-to-add-a-donate-button-to-your-website/). QuietJar is a donation widget that stays small on purpose.
 
 ## The short version
 

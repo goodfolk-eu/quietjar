@@ -2,7 +2,7 @@
 title: 9 best Buy Me a Coffee alternatives, with fees compared
 description: Ko-fi is the best Buy Me a Coffee alternative for most creators. Compare nine options on fees, payment methods and who each one suits.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-24
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
@@ -24,11 +24,11 @@ Other tools win when you need something specific. Patreon is stronger for member
 
 ## Buy Me a Coffee alternatives compared
 
-We checked every fee on the platform's own pricing or help page. Last checked: 23 December 2026.
+We checked every fee on the platform's own pricing or help page. Last checked: 23 December 2026, and Buy Me a Coffee again on 30 December 2026.
 
 | | Best for | Platform fee | Monthly cost | Processing |
 | --- | --- | --- | --- | --- |
-| Buy Me a Coffee | Simple tips with everything included | 5% | None | 2.9% + $0.30, +1% outside the US, 0.5% on payouts |
+| Buy Me a Coffee | Simple tips with everything included | 5% | None | 2.9% + $0.30, +1.5% on cards from outside the US, plus a fee per payout |
 | 1. Ko-fi | Most creators | 0% on one-time tips with Standard off, otherwise 5% | None, Gold is $12 | Your own Stripe or PayPal rate |
 | 2. Patreon | Memberships | 10% for new creators | None | 2.9% + $0.30, or 3.4% + €0.35 for euro payouts |
 | 3. QuietJar | A real cost on your own website | 0%, optional contribution (2% by default) | None | Stripe's rate, 1.5% + €0.25 on standard European cards |
@@ -49,7 +49,7 @@ Safety does not have to be one either. Buy Me a Coffee is an established service
 
 These are the reasons people do leave:
 
-- **The fee on tips.** You pay 5% on every tip, and its help center lists processing and payout fees on top. On a $5 tip, that leaves you about $4.28 in the US and $4.23 elsewhere.
+- **The fee on tips.** You pay 5% on every tip, and its help center lists processing and payout fees on top. On a $5 tip, you keep about $4.30 with a US card and $4.23 with a card from outside the US, before payout fees.
 - **The payment methods.** Its pages list cards, Apple Pay, Google Pay and Cash App. For creators who charge in euros, we also saw iDEAL | Wero on 23 December 2026, on the hosted page and in the website widget. We found no PayPal or Bancontact.
 - **The country list.** It pays out through Stripe, to creators in [44 countries](https://help.buymeacoffee.com/en/articles/6258038-supported-countries-for-payouts-on-buy-me-a-coffee) and five more on an older setup.
 - **The coffee cup.** You can change the word, but the brand stays. Does it fit a developer tool, a podcast, or a community site that needs its server bill paid?
@@ -159,11 +159,11 @@ The table uses each platform's published rates for one tip of 10, in the currenc
 | Ko-fi Free, own Stripe account | €10 | €0.40 processing | €9.60 |
 | QuietJar, 2% contribution | €10 | €0.40 processing + €0.20 contribution | €9.40 |
 | Ko-fi Standard, own Stripe account | €10 | €0.40 processing + €0.50 service fee | €9.10 |
-| Buy Me a Coffee, US | $10 | $0.59 processing + $0.50 platform fee + $0.04 payout | $8.87 |
-| Buy Me a Coffee, outside the US | $10 | $0.69 processing + $0.50 platform fee + $0.04 payout | $8.77 |
+| Buy Me a Coffee, US card | $10 | $0.59 processing + $0.50 platform fee | $8.91, before payout fee |
+| Buy Me a Coffee, card from outside the US | $10 | $0.74 processing + $0.50 platform fee | $8.76, before payout fee |
 | Patreon, euro payout | €10 | €0.69 processing + €1.00 platform fee | €8.31, before payout fee |
 
-The euro rows assume a standard European card and a Dutch account. The payout fee for Buy Me a Coffee is 0.5%, counted over what is left. For smaller amounts and the full arithmetic, see [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
+The euro rows assume a standard European card and a Dutch account. Buy Me a Coffee charges 0.5% + $0.50 per payout to a US account, and 1.25% + $0.50 elsewhere. That $0.50 is for the whole payout, not for each tip. For smaller amounts and the full arithmetic, see [what each platform takes from a €5 donation](/articles/what-each-platform-takes-from-a-5-euro-donation/).
 
 ## How do you switch from Buy Me a Coffee?
 

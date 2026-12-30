@@ -114,7 +114,7 @@ Hiding is the right default for most sites, but not for every one.
 
 Keep the button visible if you rely on donations as income rather than to cover specific costs. A lifetime goal for a large project, like a year of development time, also works better with the bar on display, because people want to see progress over months.
 
-You can switch between these settings at any time, so it is easy to try both and compare the results.
+You can switch between these settings at any time, so it is easy to try both and compare the results. Would a plain link or a page suit you better? See [the four ways to add a donate button](/articles/how-to-add-a-donate-button-to-your-website/).
 
 ## The short version
 

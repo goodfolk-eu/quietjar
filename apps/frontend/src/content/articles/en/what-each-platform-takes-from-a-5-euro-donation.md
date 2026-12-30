@@ -2,13 +2,14 @@
 title: What each platform takes from a €5 donation
 description: Fees on a €5 donation at Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, PayPal, Stripe and others, with sources and the arithmetic to check them.
 publishedDate: 2026-12-23
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
   - question: How much does Ko-fi take from a €5 donation?
     answer: On Ko-fi Free, Ko-fi takes nothing from a one-time tip. On Ko-fi Standard, where every new creator starts, it takes 5%, so €0.25. Your own Stripe or PayPal account then charges its processing fee, about €0.33 with a standard European card on Stripe.
   - question: How much does Buy Me a Coffee take from a $5 donation?
-    answer: The platform fee is 5%, so $0.25. Its help center lists processing of 2.9% + $0.30 on top, 1% extra outside the US and 0.5% for payouts. Together that is about $0.72 for a US payment and $0.77 for one from outside the US.
+    answer: The platform fee is 5%, so $0.25. Its help center lists processing of 2.9% + $0.30 on top, and 1.5% extra for cards from outside the US. Together that is about $0.70 with a US card and $0.77 with a card from outside the US. Each payout to your bank has its own fee, which you share over all the donations in that payout.
   - question: What are Patreon's fees on a €5 payment?
     answer: About €1.02 for a creator on the standard plan who is paid out in euros. That is the 10% platform fee (€0.50) plus processing of 3.4% + €0.35 (€0.52). Payout fees come on top, per payout.
   - question: Which donation platform takes the least?
@@ -17,13 +18,13 @@ faq:
     answer: Because most processors charge a fixed amount per payment. With Stripe's €0.25 fixed fee, a €5 donation loses 5% before any percentage is counted. On €50 the same €0.25 is only 0.5%.
 ---
 
-From a €5 donation, you keep between about €3.98 and the full amount. GitHub Sponsors takes nothing from personal accounts. Stripe, Ko-fi Free and QuietJar without a contribution leave you about €4.67 on a European card, Buy Me a Coffee about 4.23 of every 5, and Patreon about €3.98.
+From a €5 donation, you keep between about €3.98 and the full amount. GitHub Sponsors takes nothing from personal accounts. Stripe, Ko-fi Free and QuietJar without a contribution leave you about €4.67 on a European card, Buy Me a Coffee about 4.23 of every 5 before its payout fee, and Patreon about €3.98 before its payout fee.
 
 Most of the difference comes from two things: the platform's percentage, and a fixed processing fee that hits small amounts hard. Below you find the full table, then the sum for each platform so you can check it.
 
 ## How much do you keep from €5?
 
-We read every fee on the platform's own pricing or help page. Last checked: 23 December 2026.
+We read every fee on the platform's own pricing or help page. Last checked: 23 December 2026, and Buy Me a Coffee again on 30 December 2026.
 
 | Platform | Platform takes | Processing | You keep |
 | --- | --- | --- | --- |
@@ -37,7 +38,7 @@ We read every fee on the platform's own pricing or help page. Last checked: 23 D
 | PayPal donation | €0 | €0.52 | €4.48 |
 | Ko-fi Standard, card through Stripe | €0.25 | €0.33 | €4.42 |
 | Open Collective, with an 8% host | €0.40 to the host | €0.33 | €4.27 |
-| Buy Me a Coffee, outside the US ($5) | $0.25 | $0.52 | About $4.23 |
+| Buy Me a Coffee, card from outside the US ($5) | $0.25 | $0.52 | $4.23, before payout fee |
 | Patreon, standard plan | €0.50 | €0.52 | €3.98, before payout fee |
 
 Two rows are in dollars, because those platforms publish their fees or prices in dollars. We did not convert them. Read them as "what is left of 5".
@@ -82,14 +83,18 @@ The 0% covers one-time tips only. Monthly tips, memberships, commissions and sho
 
 ## What does Buy Me a Coffee take from $5?
 
-Buy Me a Coffee takes 5% of every payment and has no monthly fee. Its help center then lists processing of 2.9% + $0.30, 1% extra for transactions outside the US, and 0.5% for payouts.
+Buy Me a Coffee takes 5% of every payment and has no monthly fee. Its help center then lists processing of 2.9% + $0.30, plus 1.5% for cards from outside the US. Monthly support costs another 0.7%.
 
 - Platform fee: $5 × 5% = $0.25
-- Processing: $5 × 3.9% + $0.30 = $0.495, so $0.50
-- Payout: 0.5% of the $4.25 that is left = $0.02
-- Total: $0.77. You keep about $4.23, or about $4.28 for a payment inside the US
+- Processing, card from outside the US: $5 × 4.4% + $0.30 = $0.52
+- Total: $0.77. You keep $4.23 before the payout fee
+- With a US card, processing is $0.45 and you keep $4.30 before the payout fee
 
-Two points are our reading. The page does not say whether "outside of the US" means the creator, the card or both, and we assume it applies to a creator in Europe. It also does not say what the 0.5% is counted over.
+There is also a fee each time the money goes to your bank. It is 0.5% + $0.50 per payout for US accounts, and 1.25% + $0.50 for accounts outside the US. You pay the $0.50 once per payout, not once per donation.
+
+So it depends on how many donations share a payout. Say ten of these $5 donations, together $42.30, go to an account outside the US in one payout. The fee is then about $1.03, or $0.10 per donation. Fewer and larger payouts keep it low.
+
+One point is our reading. The page does not say what the payout percentage is counted over, and we take the amount you pay out.
 
 There is a setting that asks supporters to pay the card fee, so you keep more and they pay more. Sources: [how charges are calculated](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment) and [the card fee setting](https://help.buymeacoffee.com/en/articles/8105320-how-to-eliminate-the-credit-card-fee-from-your-earnings).
 
@@ -177,4 +182,4 @@ Fees are one part of it, and a few cents rarely decide who supports you. Pick on
 - **Recurring donations without a platform cut:** Liberapay.
 - **A real cost on your own website:** QuietJar, or Stripe if you want to build it yourself.
 
-For a wider look at each option, see [the best Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/). If you want the ask on your own site, start with [how QuietJar's pricing works](/pricing/).
+For a wider look at each option, see [the best Buy Me a Coffee alternatives](/articles/best-buy-me-a-coffee-alternatives/). For the setup steps per type of button, see [how to add a donate button to your website](/articles/how-to-add-a-donate-button-to-your-website/). If you want the ask on your own site, start with [how QuietJar's pricing works](/pricing/).

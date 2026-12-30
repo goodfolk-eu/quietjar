@@ -1,6 +1,6 @@
 # Competitors
 
-Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal and Stripe fees checked on their own pages on 23 December 2026. The rest dates from the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
+Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal and Stripe fees checked on their own pages on 23 December 2026, Buy Me a Coffee fees again on 30 December 2026. The rest dates from the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
 
 ## The map
 
@@ -17,7 +17,7 @@ The threat is not a direct competitor. It is Ko-fi or Buy Me a Coffee tying thei
 
 ### Buy Me a Coffee
 
-- 5% platform fee on tips, memberships, and shop. No monthly plan. Processing on top: 2.9% + $0.30, +1% outside the US, +0.5% on subscriptions, 0.5% on payouts (help.buymeacoffee.com article 8105744)
+- 5% platform fee on tips, memberships, and shop. No monthly plan. Processing on top: 2.9% + $0.30, +1.5% on cards from outside the US, +0.7% on subscriptions. Payouts cost 0.5% + $0.50 for US accounts and 1.25% + $0.50 elsewhere, per payout and not per tip, so quote amounts before payout fees (help.buymeacoffee.com article 8105744)
 - A setting can pass the card fee on to supporters
 - Cards, Apple Pay, Google Pay and Cash App (buymeacoffee.com/faq). The FAQ does not say whether that covers the widget
 - iDEAL works for creators who charge in euros, although the help pages do not mention it. See "Hosted page versus website widget"

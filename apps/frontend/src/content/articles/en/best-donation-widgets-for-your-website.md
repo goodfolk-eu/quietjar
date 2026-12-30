@@ -2,7 +2,7 @@
 title: "Donation widgets for your website: the 8 best compared"
 description: The best embeddable donation widgets for nonprofits, creators and small projects. Compare who can sign up, fees, payment methods and monthly gifts.
 publishedDate: 2026-11-16
-updatedDate: 2026-12-28
+updatedDate: 2026-12-30
 pillar: audience
 draft: false
 faq:
@@ -38,7 +38,7 @@ Some widgets are only a button. [Elfsight's](https://elfsight.com/donation-form-
 
 ## Which donation widgets can you embed?
 
-We checked fees, eligibility and payment methods on each tool's own site on 28 December 2026. Where we say "seen", we opened the widget or page ourselves on 23 December. Fees change often, so check again before you decide.
+We checked fees, eligibility and payment methods on each tool's own site on 28 December 2026, and the Buy Me a Coffee fees again on 30 December. Where we say "seen", we opened the widget or page ourselves on 23 December. Fees change often, so check again before you decide.
 
 | | Who can sign up | Apple Pay and Google Pay | Local EU methods | Platform fee | Processing fees |
 | --- | --- | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ The question is what the button does all month. It asks every visitor, every day
 
 Buy Me a Coffee has the friendliest brand in this space and a large installed base: we estimate [about 14,000 domains](/articles/how-many-websites-use-buy-me-a-coffee-and-ko-fi/) have it on their home page. Its floating widget takes payment on your page, supporters do not need an account, and its FAQ lists cards, Apple Pay, Google Pay and Cash App.
 
-It charges 5% per transaction with no monthly fee. Stripe processing comes on top: 2.9% + $0.30, plus 1% on transactions outside the US, according to its help center.
+It charges 5% per transaction with no monthly fee. Stripe processing comes on top: 2.9% + $0.30, plus 1.5% on cards from outside the US, according to its help center. There is also a fee per payout, not per tip: 0.5% + $0.50 for US accounts and 1.25% + $0.50 elsewhere.
 
 **Best for:** creators who like the coffee metaphor and want memberships or a shop on the same account.
 
@@ -186,6 +186,7 @@ Pick based on what you need the widget to do:
 - **Donor management for a small organization:** Donorbox.
 - **A nonprofit in one of Zeffy's six countries:** Zeffy. In the US, compare Givebutter and Give Lively too.
 - **A few donations a month on a form you already have:** Jotform.
+- **Not sure you need a widget:** compare [the four ways to add a donate button](/articles/how-to-add-a-donate-button-to-your-website/) first.
 - **Only a payment link, without a widget:** Stripe. Check [Stripe's rules for donations](/articles/can-you-use-stripe-to-accept-donations/) first. If your supporters use PayPal, set up a [PayPal donate button](/articles/paypal-donate-button/).
 - **A quiet, fast widget on your own site, tied to a real cost:** QuietJar.
 
