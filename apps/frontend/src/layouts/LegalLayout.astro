@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Container from "@/components/container.astro";
+import ScrollableTables from "@/components/scrollabletables.astro";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/lib/links";
@@ -101,23 +102,11 @@ const formattedDate = lastUpdated.toLocaleDateString("en-CA", {
 
           <div
             class="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-a:text-qj-blue hover:prose-a:text-qj-green"
-            data-legal-content>
+            data-scrollable-tables>
             <slot />
           </div>
 
-          <script>
-            // Markdown tables can need more room than the prose column on narrow
-            // viewports. Wrap each in a scrollable div instead of letting it
-            // overflow the page or forcing table-layout: fixed.
-            for (const table of document.querySelectorAll<HTMLTableElement>(
-              "[data-legal-content] table",
-            )) {
-              const wrapper = document.createElement("div");
-              wrapper.className = "table-scroll";
-              table.replaceWith(wrapper);
-              wrapper.append(table);
-            }
-          </script>
+          <ScrollableTables />
 
           <nav
             aria-label={copy.legal.pager}

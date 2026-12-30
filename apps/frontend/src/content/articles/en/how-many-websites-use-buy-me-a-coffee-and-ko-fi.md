@@ -121,7 +121,7 @@ The home page estimate is more likely too low than too high. These are the main 
 
 One thing works in the other direction. A few home pages link to somebody else's page, for example that of the person who built the site. We did not separate those.
 
-We also cannot say how much money any of these buttons bring in. The data shows that a button exists, and nothing about who clicks it.
+We also cannot say how much money any of these buttons bring in. The data shows that a button exists, and nothing about who clicks it. For that, we collected [15 public cases of what a donate button makes](/articles/how-much-does-a-donate-button-make/).
 
 ## Use the chart or the numbers
 

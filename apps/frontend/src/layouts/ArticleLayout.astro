@@ -2,6 +2,7 @@
 import Container from "@/components/container.astro";
 import Cta from "@/components/cta.astro";
 import Faq from "@/components/faq.astro";
+import ScrollableTables from "@/components/scrollabletables.astro";
 import organization from "@/i18n/data/en/organization.json";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
@@ -73,9 +74,11 @@ const articleNode = {
       </p>
 
       <div
-        class="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-headings:tracking-[-0.022em] prose-a:text-qj-blue hover:prose-a:text-qj-green">
+        class="prose prose-slate mt-10 max-w-none prose-headings:font-display prose-headings:tracking-[-0.022em] prose-a:text-qj-blue hover:prose-a:text-qj-green"
+        data-scrollable-tables>
         <slot />
       </div>
+      <ScrollableTables />
     </article>
   </Container>
 

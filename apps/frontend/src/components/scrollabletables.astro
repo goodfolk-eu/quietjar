@@ -1,0 +1,13 @@
+<script>
+  // Markdown tables can need more room than the prose column on narrow
+  // viewports. Wrap each in a scrollable div instead of letting it
+  // overflow the page or forcing table-layout: fixed.
+  for (const table of document.querySelectorAll<HTMLTableElement>(
+    "[data-scrollable-tables] table",
+  )) {
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll";
+    table.replaceWith(wrapper);
+    wrapper.append(table);
+  }
+</script>

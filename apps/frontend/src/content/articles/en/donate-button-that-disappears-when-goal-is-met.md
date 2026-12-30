@@ -35,7 +35,7 @@ TCG Pocket Collection Tracker is a fan site for a trading card game. Its Buy Me 
 
 In September 2026 the site set a €50 goal to cover that month's hosting. It raised €97 in 12 hours. Then the button disappeared until October.
 
-Same site, same audience. The difference was a specific ask with an end.
+Same site, same audience. The difference was a specific ask with an end. It is one site, so compare it with [what 15 others made from donations](/articles/how-much-does-a-donate-button-make/).
 
 ## How to set it up in QuietJar
 

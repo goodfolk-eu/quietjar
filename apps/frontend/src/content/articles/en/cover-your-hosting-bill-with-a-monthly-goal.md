@@ -109,7 +109,7 @@ We have one site with real numbers, so here they are. TCG Pocket Collection Trac
 
 In September 2026, the site set a €50 goal for that month's hosting. It raised €97 in 12 hours. After that, the button stayed hidden until October.
 
-One Hacker News commenter guessed as much: if you [invite donations to cover hosting costs specifically](https://news.ycombinator.com/item?id=45903589), "you'd very quickly get a surplus". It was a guess, but it matches what happened here. A clear bill with a clear end is easy to say yes to.
+One Hacker News commenter guessed as much: if you [invite donations to cover hosting costs specifically](https://news.ycombinator.com/item?id=45903589), "you'd very quickly get a surplus". It was a guess, but it matches what happened here. A clear bill with a clear end is easy to say yes to. For other sites, good and bad, see [what donate buttons actually make](/articles/how-much-does-a-donate-button-make/).
 
 ## When do you get the money?
 
