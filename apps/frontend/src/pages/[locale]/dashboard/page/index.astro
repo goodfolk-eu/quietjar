@@ -14,6 +14,7 @@ const copy = dictionary(locale);
 const hosted = copy.hostedPage;
 const goalsPath = localizedPath("/dashboard/goals/", locale);
 const payoutPath = localizedPath("/dashboard/payout/", locale);
+const fundingGuidePath = localizedPath("/articles/funding-yml-explained/", locale);
 
 const fieldClass =
   "mt-2 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-800 focus:border-gray-600 focus:outline-hidden focus:ring-3 focus:ring-gray-100";
@@ -31,6 +32,11 @@ const formats = [
   { format: "link", label: hosted.formatLink, icon: "bx:link" },
   { format: "bulletList", label: hosted.formatBulletList, icon: "bx:list-ul" },
   { format: "numberedList", label: hosted.formatNumberedList, icon: "bx:list-ol" },
+];
+
+const fundingSnippets = [
+  { host: "github", label: hosted.repoGithubLabel },
+  { host: "codefloe", label: hosted.repoCodefloeLabel },
 ];
 
 const images = [
@@ -90,6 +96,33 @@ const images = [
           </a>
         </div>
         <p class={`${hintClass} mt-2`}>{hosted.shareHint}</p>
+      </section>
+
+      <section class={cardClass}>
+        <h2 class="text-base font-semibold text-gray-800">{hosted.repoTitle}</h2>
+        <p class={hintClass}>
+          {hosted.repoHint}&nbsp;
+          <a href={fundingGuidePath} class="font-medium text-gray-800 underline">{hosted.repoGuideLink}</a>
+        </p>
+        {
+          fundingSnippets.map(({ host, label }) => (
+            <div class="mt-4">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold text-gray-500">{label}</div>
+                <button
+                  type="button"
+                  data-funding-copy={host}
+                  aria-label={`${hosted.copy}: ${label}`}
+                  disabled
+                  class="rounded-lg bg-qj-green px-3 py-1.5 text-xs font-medium text-white transition hover:bg-qj-green-press focus:outline-hidden focus-visible:ring-3 focus-visible:ring-gray-200 disabled:pointer-events-none disabled:opacity-50"
+                >
+                  {hosted.copy}
+                </button>
+              </div>
+              <pre class="mt-2 min-h-12 whitespace-pre-wrap break-all rounded-lg bg-gray-900 p-4 text-xs leading-relaxed text-gray-100"><code data-funding-snippet={host} /></pre>
+            </div>
+          ))
+        }
       </section>
 
       <section class={cardClass}>
@@ -265,6 +298,7 @@ const images = [
 
 <script>
   import { API_ORIGIN, api } from "@/lib/api";
+  import { type FundingHost, fundingYml } from "@/lib/funding-yml";
   import { formatEdit, type MarkdownFormat } from "@/lib/markdown-toolbar";
   import { IMAGE_TARGETS, resizeImage } from "@/lib/resize-image";
 
@@ -397,6 +431,12 @@ const images = [
       urlField.value = current.url;
       openLink.href = current.url;
       prefix.textContent = current.url.slice(0, current.url.length - current.handle.length).replace(/^https?:\/\//, "");
+      for (const snippet of root?.querySelectorAll<HTMLElement>("[data-funding-snippet]") ?? []) {
+        snippet.textContent = fundingYml(snippet.dataset.fundingSnippet as FundingHost, current);
+      }
+      for (const button of root?.querySelectorAll<HTMLButtonElement>("[data-funding-copy]") ?? []) {
+        button.disabled = false;
+      }
     }
 
     function renderImage(kind: ImageKind, path: string | null): void {
@@ -629,21 +669,28 @@ const images = [
     }
 
     const copyTimers = new Map<HTMLButtonElement, ReturnType<typeof setTimeout>>();
-    copyButton.addEventListener("click", async () => {
-      clearTimeout(copyTimers.get(copyButton));
+    async function copyText(button: HTMLButtonElement, text: string): Promise<void> {
+      clearTimeout(copyTimers.get(button));
       try {
-        await navigator.clipboard.writeText(urlField.value);
-        copyButton.textContent = copy.copied;
+        await navigator.clipboard.writeText(text);
+        button.textContent = copy.copied;
       } catch {
-        copyButton.textContent = copy.copyFailed;
+        button.textContent = copy.copyFailed;
       }
       copyTimers.set(
-        copyButton,
+        button,
         setTimeout(() => {
-          copyButton.textContent = copy.copy;
+          button.textContent = copy.copy;
         }, 2000),
       );
-    });
+    }
+
+    copyButton.addEventListener("click", () => void copyText(copyButton, urlField.value));
+    for (const button of root.querySelectorAll<HTMLButtonElement>("[data-funding-copy]")) {
+      button.addEventListener("click", () => {
+        if (page) void copyText(button, fundingYml(button.dataset.fundingCopy as FundingHost, page));
+      });
+    }
 
     void load();
     void loadPaymentsStatus();
