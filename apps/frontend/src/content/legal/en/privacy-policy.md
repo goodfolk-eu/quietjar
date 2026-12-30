@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "How QuietJar collects, processes, and protects personal data: what we collect, why, retention, your rights, and who to contact."
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-29
 order: 1
 interimNotice: true
 ---
@@ -38,10 +38,12 @@ donations as an individual or a business.
 timestamps, payment identifiers, and our fee, received from Stripe. Stripe also
 passes us the email address a supporter enters at checkout. A supporter may leave
 a name and a message after donating. We store these with the donation and show
-them to the creator. Card and bank details entered by a supporter go directly to
-Stripe and never reach us. Where you open a payment account, Stripe collects
-your details and identity data as a controller under its own privacy policy; we
-receive only the status of that setup.
+them to the creator. The creator's site may add its own reference to a donation,
+such as a code for an account, which we store and return to the creator. Card and bank
+details entered by a supporter go directly to Stripe and never reach us. Where
+you open a payment account, Stripe collects your details and identity data as a
+controller under its own privacy policy; we receive only the status of that
+setup.
 
 **Monthly donations.** For a donation that repeats every month, we also keep a
 reference to the Stripe subscription and a private link that lets the supporter

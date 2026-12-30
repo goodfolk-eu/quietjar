@@ -143,6 +143,28 @@ describe("monthly donations", () => {
       delete stripe.Stripe;
     }
   });
+
+  test("sends the site's reference along, and leaves it out when there is none", async () => {
+    const bodies: Record<string, unknown>[] = [];
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+      return new Response(JSON.stringify({ error: "rate_limited" }), { status: 429 });
+    }) as unknown as typeof fetch;
+    const stripe = window as unknown as { Stripe?: unknown };
+    stripe.Stripe = () => ({});
+
+    try {
+      for (const ref of ["abc123", undefined]) {
+        const { panel } = mount({ amounts: [2, 4], currency: "eur", ref });
+        panel.querySelector<HTMLButtonElement>(".quietjar-panel__submit")?.click();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      expect(bodies[0]?.ref).toBe("abc123");
+      expect(bodies[1]).not.toHaveProperty("ref");
+    } finally {
+      delete stripe.Stripe;
+    }
+  });
 });
 
 describe("minimum amount", () => {

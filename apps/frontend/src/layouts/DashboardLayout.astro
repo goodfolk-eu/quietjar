@@ -30,6 +30,7 @@ const widgetPath = localizedPath("/dashboard/widget/", locale);
 const goalsPath = localizedPath("/dashboard/goals/", locale);
 const pagePath = localizedPath("/dashboard/page/", locale);
 const profilePath = localizedPath("/dashboard/profile/", locale);
+const apiKeysPath = localizedPath("/dashboard/api-keys/", locale);
 
 const navLinkClass = (href: string, exact = false) => {
   const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
@@ -137,6 +138,28 @@ const navLinkClass = (href: string, exact = false) => {
                       <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                     {copy.dashboard.profile}
+                  </a>
+                  <a
+                    href={apiKeysPath}
+                    class="flex w-full text-start items-center gap-x-3.5 py-2 px-3 rounded-lg text-sm text-gray-800 hover:bg-gray-100 focus:outline-hidden focus:bg-gray-100"
+                  >
+                    <svg
+                      class="shrink-0 size-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="7.5" cy="15.5" r="5.5"></circle>
+                      <path d="m21 2-9.6 9.6"></path>
+                      <path d="m15.5 7.5 3 3L22 7l-3-3"></path>
+                    </svg>
+                    {copy.dashboard.apiKeys}
                   </a>
                   <button
                     type="button"

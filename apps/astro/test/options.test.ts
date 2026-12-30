@@ -3,8 +3,9 @@ import { type QuietJarConfig, resolveConfig } from "../../widget/src/config";
 import type { QuietJarOptions } from "../src/options";
 
 // The published types cannot import the private widget workspace, so they are a copy. These
-// assignments fail the typecheck when the widget gains, drops or changes a setting.
-type WidgetSettings = Omit<QuietJarConfig, "site" | "api" | "mount"> & {
+// assignments fail the typecheck when the widget gains, drops or changes a setting. The
+// reference is left out: it differs per visitor, and these settings are fixed at build time.
+type WidgetSettings = Omit<QuietJarConfig, "site" | "api" | "mount" | "ref"> & {
   site: string;
   mount?: { target?: string };
 };

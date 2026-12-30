@@ -50,6 +50,10 @@
         "path": "/developers/"
       },
       {
+        "title": "API reference",
+        "path": "/developers/api/"
+      },
+      {
         "title": "Articles",
         "path": "/articles/"
       },

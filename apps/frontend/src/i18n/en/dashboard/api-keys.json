@@ -1,0 +1,25 @@
+{
+  "apiKeys": {
+    "title": "API keys",
+    "intro": "Read your donations from your own server, for example to give supporters a badge.",
+    "secretKey": "Secret key",
+    "hint": "The key can only read donations. It never returns the name, email or message of a supporter.",
+    "none": "You have no API key yet.",
+    "active": "Key ending in {hint}, created {date}.",
+    "create": "Create key",
+    "rotate": "Replace key",
+    "revoke": "Revoke key",
+    "rotateConfirm": "Replace this key? The current key stops working right away.",
+    "revokeConfirm": "Revoke this key? Anything that uses it stops working right away.",
+    "newKey": "Your new key",
+    "newKeyHint": "Copy it now. We do not store the key itself, so you cannot see it again.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the key and copy it by hand.",
+    "revoked": "Key revoked.",
+    "failed": "Something went wrong. Try again.",
+    "loadFailed": "Your key could not be loaded. Reload the page to try again.",
+    "example": "Example request",
+    "docs": "Read the API docs"
+  }
+}

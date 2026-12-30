@@ -69,6 +69,12 @@ const MIGRATIONS = [
     manage_token TEXT NOT NULL UNIQUE,
     created_at INTEGER NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS api_keys (
+    site_id TEXT PRIMARY KEY,
+    key_hash TEXT NOT NULL UNIQUE,
+    hint TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  )`,
 ];
 
 /**
@@ -90,6 +96,7 @@ const COLUMN_MIGRATIONS = [
   { table: "sites", name: "receipts", type: "INTEGER NOT NULL DEFAULT 1" },
   { table: "donations", name: "processing_fee", type: "INTEGER" },
   { table: "sites", name: "min_amount", type: "INTEGER" },
+  { table: "donations", name: "ref", type: "TEXT" },
 ] as const;
 
 /**

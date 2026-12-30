@@ -7,6 +7,8 @@ export interface SessionRequest {
   goal: string;
   /** Charge the same amount every month until the supporter cancels. */
   monthly: boolean;
+  /** The site's own reference for the supporter; empty when it gave none. */
+  ref: string;
 }
 
 export interface SessionResponse {
@@ -66,6 +68,7 @@ export async function createSession(input: SessionRequest): Promise<SessionRespo
       returnUrl: input.returnUrl,
       ...(input.goal === "" ? {} : { goal: input.goal }),
       ...(input.monthly ? { monthly: true } : {}),
+      ...(input.ref === "" ? {} : { ref: input.ref }),
     }),
   });
   if (!response.ok) throw await apiError(response);

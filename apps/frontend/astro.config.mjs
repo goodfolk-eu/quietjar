@@ -123,7 +123,7 @@ const integrations = [
       return item;
     },
     filter: (page) =>
-      !page.includes("/dashboard") && !page.includes("/api/") && !page.includes("/hosted/"),
+      !page.includes("/dashboard") && !new URL(page).pathname.startsWith("/api/") && !page.includes("/hosted/"),
   }),
   sitemapIndexLastmod({ chunkLastmods: buildChunkLastmods(lastmodMap) }),
   internalLinks(),

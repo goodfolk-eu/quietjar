@@ -22,6 +22,8 @@ export interface Donation {
   net: number | null;
   /** Goal the donation counts toward, or null when the widget named none. */
   goalId: string | null;
+  /** The creator's own reference for the supporter, or null when the page gave none. */
+  ref: string | null;
   /** One payment of a monthly donation, the first or a later one. */
   monthly: boolean;
   subscriptionId: string | null;
@@ -41,6 +43,7 @@ interface Row {
   email: string | null;
   net: number | null;
   goal_id: string | null;
+  ref: string | null;
   monthly: number;
   subscription_id: string | null;
   created_at: number;
@@ -60,6 +63,7 @@ function toDonation(row: Row): Donation {
     email: row.email,
     net: row.net,
     goalId: row.goal_id,
+    ref: row.ref,
     monthly: row.monthly === 1,
     subscriptionId: row.subscription_id,
     createdAt: row.created_at,
@@ -92,6 +96,7 @@ export async function recordDonation(input: {
   email: string | null;
   net: number | null;
   goalId: string | null;
+  ref?: string | null;
   monthly?: boolean;
   subscriptionId?: string | null;
   /** Leaves the creator unnotified when false, as for a later monthly payment. */
@@ -102,8 +107,8 @@ export async function recordDonation(input: {
     sql: `INSERT INTO donations
             (id, site_id, account_id, session_id, payment_intent_id,
              amount, currency, application_fee, processing_fee, email, net, goal_id,
-             monthly, subscription_id, notified_at, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             ref, monthly, subscription_id, notified_at, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT (session_id) DO NOTHING`,
     args: [
       randomUUID(),
@@ -118,6 +123,7 @@ export async function recordDonation(input: {
       input.email,
       input.net,
       input.goalId,
+      input.ref ?? null,
       input.monthly ? 1 : 0,
       input.subscriptionId ?? null,
       input.notifyCreator === false ? now : null,
@@ -332,6 +338,8 @@ export async function claimReceipt(sessionId: string, at: number): Promise<boole
 
 /** One row of the dashboard's recent list, with the supporter's details. */
 export interface RecentDonation {
+  id: string;
+  ref: string | null;
   amount: number;
   currency: string;
   /** All three are null until Stripe has said what the donation settled to. */
@@ -354,20 +362,32 @@ export async function listDonations(input: {
   siteId: string;
   limit: number;
   offset: number;
+  since?: number;
+  /** Exclusive, so back-to-back windows cannot both list the same donation. */
+  until?: number;
 }): Promise<RecentDonation[]> {
   const result = await libsqlClient.execute({
-    sql: `SELECT d.amount, d.currency, d.monthly, d.created_at, d.email,
+    sql: `SELECT d.id, d.ref, d.amount, d.currency, d.monthly, d.created_at, d.email,
                  d.processing_fee, d.application_fee, d.net,
                  det.name, det.message
           FROM donations d
           LEFT JOIN donation_details det ON det.session_id = d.session_id
-          WHERE d.site_id = ?
+          WHERE d.site_id = ? AND d.created_at >= ? AND (? IS NULL OR d.created_at < ?)
           ORDER BY d.created_at DESC, d.id DESC
           LIMIT ? OFFSET ?`,
-    args: [input.siteId, input.limit, input.offset],
+    args: [
+      input.siteId,
+      input.since ?? 0,
+      input.until ?? null,
+      input.until ?? null,
+      input.limit,
+      input.offset,
+    ],
   });
   return result.rows.map((raw) => {
     const row = raw as unknown as {
+      id: string;
+      ref: string | null;
       amount: number;
       currency: string;
       processing_fee: number | null;
@@ -383,6 +403,8 @@ export async function listDonations(input: {
     // platform's cost, so once they have settled their processing fee is zero.
     const settled = row.net !== null;
     return {
+      id: row.id,
+      ref: row.ref,
       amount: row.amount,
       currency: row.currency,
       processingFee: settled ? (row.processing_fee ?? 0) : null,

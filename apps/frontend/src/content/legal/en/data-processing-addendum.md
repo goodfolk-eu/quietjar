@@ -2,7 +2,7 @@
 title: "Data processing addendum"
 navTitle: "Data processing"
 description: "The data processing addendum covering QuietJar processing of supporter data on behalf of creators: roles, subprocessors, and audits."
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-29
 order: 4
 interimNotice: true
 ---
@@ -57,7 +57,8 @@ Donation data: amount, currency, payment status, timestamps, payment provider
 identifiers, the fee deducted, and the site the widget runs on. From the moment
 the widget script loads, the visitor's IP address and user agent. The email
 address the supporter enters at checkout, which Stripe passes to us, and the name
-and message a supporter may leave after donating. For a monthly donation, the
+and message a supporter may leave after donating. A reference the creator's site
+may add to identify the supporter in its own records. For a monthly donation, the
 subscription reference and the supporter's private link to manage or cancel it.
 No card or bank credentials reach us. Data subjects are visitors of the
 creator's website who donate.

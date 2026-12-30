@@ -100,6 +100,27 @@ describe("POST /api/pay/session contribution", () => {
   });
 });
 
+describe("POST /api/pay/session reference", () => {
+  function ref(): unknown {
+    return (calledWith("createDonationSession") as { ref?: string | null } | undefined)?.ref;
+  }
+
+  test("passes a usable reference on to Stripe", async () => {
+    await createSession("https://example.com", { ref: "user_12.a-B" });
+    expect(ref()).toBe("user_12.a-B");
+  });
+
+  test("drops an unusable reference and still takes the payment", async () => {
+    const unusable = [undefined, null, "", 12, {}, "ann@example.com", "a b", "x".repeat(129)];
+    for (const value of unusable) {
+      resetStripe();
+      const { status } = await createSession("https://example.com", { ref: value });
+      expect(status).toBe(200);
+      expect(ref()).toBeNull();
+    }
+  });
+});
+
 describe("POST /api/pay/session minimum", () => {
   test("refuses one-off and monthly donations below the minimum, and says what it is", async () => {
     await updateMinAmount("user_1", 5, "eur");

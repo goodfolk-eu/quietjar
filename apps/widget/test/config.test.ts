@@ -39,6 +39,7 @@ describe("resolveConfig", () => {
       defaultAmount: 5,
       minAmount: 1,
       monthly: true,
+      ref: "",
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
       minimizeLabel: DEFAULT_MINIMIZE_LABEL,
@@ -67,6 +68,7 @@ describe("resolveConfig", () => {
         currency: "GBP",
         amounts: [10, 2, 2, 5],
         monthly: false,
+        ref: "abc123",
         labels: {
           headline: "Leave a tip",
           body: "Every coffee helps",
@@ -93,6 +95,7 @@ describe("resolveConfig", () => {
       defaultAmount: 5,
       minAmount: 1,
       monthly: false,
+      ref: "abc123",
       thanksLabel: DEFAULT_THANKS_LABEL,
       otherLabel: DEFAULT_OTHER_LABEL,
       minimizeLabel: DEFAULT_MINIMIZE_LABEL,
@@ -111,6 +114,14 @@ describe("resolveConfig", () => {
       corner: "top-left",
       target: "#widget",
     });
+  });
+
+  test("keeps a usable reference and ignores any other", () => {
+    expect(resolveConfig({ ref: "user_12.a-B" }).ref).toBe("user_12.a-B");
+    expect(resolveConfig({ ref: 42 }).ref).toBe("42");
+    for (const ref of [12345678901234567890, 1.5, Number.NaN, "", "ann@example.com", "a b", "x".repeat(129)]) {
+      expect(resolveConfig({ ref }).ref).toBe("");
+    }
   });
 
   test("a reached goal hides the widget unless the owner asked otherwise", () => {

@@ -6,6 +6,7 @@ import { donationRoutes } from "./donations/routes";
 import { feedbackRoutes } from "./feedback/routes";
 import { goalRoutes, publicGoalRoutes } from "./goals/routes";
 import { hostedRoutes, publicHostedRoutes } from "./hosted/routes";
+import { keyRoutes } from "./keys/routes";
 import { sendPendingDonationEmails } from "./notify/donation";
 import { sendPendingReceipts } from "./notify/receipt";
 import { payRoutes } from "./pay/routes";
@@ -101,6 +102,7 @@ export const app = new Elysia()
   .use(stripeRoutes)
   .use(siteRoutes)
   .use(donationRoutes)
+  .use(keyRoutes)
   .use(payRoutes)
   .use(goalRoutes)
   .use(publicGoalRoutes)

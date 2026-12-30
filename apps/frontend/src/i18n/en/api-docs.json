@@ -1,0 +1,158 @@
+{
+  "apiDocs": {
+    "metaTitle": "QuietJar API - Read donations by reference",
+    "metaDescription": "Read your QuietJar donations from your own server with a secret API key, and match them to your accounts with a reference.",
+    "eyebrow": "For developers",
+    "title": "API reference",
+    "sub": "Read your donations from your own server and match them to accounts on your site.",
+    "back": "All developer docs",
+    "reference": {
+      "title": "Add a reference",
+      "text": "A reference is a code that only your site can match to an account. QuietJar stores it with the donation and with every renewal of a monthly donation. Use up to 128 letters, digits, dots, underscores or dashes. Any other value is ignored, and the donation still goes through.",
+      "widget": "In the widget, set it before the script loads:",
+      "widgetCode": "window.QuietJar = {\n  \"site\": \"qj_your_site_id\",\n  \"ref\": \"abc123\"\n};",
+      "hosted": "On your hosted page, add it to the link:",
+      "hostedCode": "https://quietjar.com/@your-name?ref=abc123",
+      "trust": "Visitors can change the reference in a link or on a page. Treat it as a hint about who to thank, not as proof of who paid. Use a random code rather than a name or an email address."
+    },
+    "auth": {
+      "title": "Authentication",
+      "text": "Create a secret key under API keys in the account menu of the dashboard. Send it in the Authorization header. Each site has one key, and replacing it stops the old one right away.",
+      "code": "Authorization: Bearer qjs_your_secret_key",
+      "warning": "Call the API from your server only. Never put the secret key in a web page or an app. The key can only read donations.",
+      "link": {
+        "label": "Go to API keys",
+        "href": "/dashboard/api-keys/"
+      }
+    },
+    "endpoint": {
+      "title": "List donations",
+      "method": "GET",
+      "path": "/api/donations/recent",
+      "text": "Returns your donations, newest first. Each payment of a monthly donation is its own entry.",
+      "request": "Request",
+      "requestCode": "curl \"https://api.quietjar.com/api/donations/recent?since=2026-12-01T00:00:00Z&limit=100\" \\\n  -H \"Authorization: Bearer qjs_your_secret_key\"",
+      "response": "Response",
+      "responseCode": "{\n  \"donations\": [\n    {\n      \"id\": \"5f0c7a52-3c0e-4d0b-9a43-0d8f6f1f2b7e\",\n      \"ref\": \"abc123\",\n      \"amount\": 500,\n      \"currency\": \"eur\",\n      \"processingFee\": 33,\n      \"applicationFee\": 10,\n      \"net\": 457,\n      \"monthly\": true,\n      \"createdAt\": 1797933600000\n    }\n  ],\n  \"hasMore\": false\n}"
+    },
+    "parameters": {
+      "title": "Query parameters",
+      "intro": "All of them are optional.",
+      "rows": [
+        {
+          "name": "since",
+          "type": "string",
+          "description": "Only donations made at or after this time. An ISO 8601 date, or a time with its offset, such as 2026-12-01T00:00:00Z. A date alone means midnight UTC. In a URL, write the plus sign of an offset as %2B."
+        },
+        {
+          "name": "until",
+          "type": "string",
+          "description": "Only donations made before this time. Same format as since."
+        },
+        {
+          "name": "limit",
+          "type": "integer",
+          "description": "Donations per page, from 1 to 100. The default is 20."
+        },
+        {
+          "name": "offset",
+          "type": "integer",
+          "description": "How many donations to skip. The default is 0."
+        }
+      ]
+    },
+    "fields": {
+      "title": "Response fields",
+      "intro": "Amounts are in the smallest unit of the currency, so 500 is 5.00 euros.",
+      "rows": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Unique for every payment. Use it to skip donations you already handled."
+        },
+        {
+          "name": "ref",
+          "type": "string or null",
+          "description": "The reference your site gave, or null when there was none."
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "description": "What the supporter paid."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "Three-letter currency code in lowercase."
+        },
+        {
+          "name": "processingFee",
+          "type": "integer or null",
+          "description": "What Stripe charged. The fee fields and net are null until the payment settles, which usually takes a few minutes."
+        },
+        {
+          "name": "applicationFee",
+          "type": "integer or null",
+          "description": "Your contribution to QuietJar."
+        },
+        {
+          "name": "net",
+          "type": "integer or null",
+          "description": "What you receive."
+        },
+        {
+          "name": "monthly",
+          "type": "boolean",
+          "description": "True for every payment of a monthly donation."
+        },
+        {
+          "name": "createdAt",
+          "type": "integer",
+          "description": "When the donation was recorded, in milliseconds since 1970 (UTC)."
+        },
+        {
+          "name": "hasMore",
+          "type": "boolean",
+          "description": "Sits next to the donations list. True when there is another page."
+        }
+      ]
+    },
+    "paging": {
+      "title": "Paging",
+      "text": "While hasMore is true, raise offset by your limit and ask again. Set until to the time you started and keep it the same for every page, so a new donation cannot shift the list while you read it."
+    },
+    "badge": {
+      "title": "Example: a supporter badge",
+      "text": "Once a day, ask for the donations of the last 35 days and show the badge to every account whose ref is in the list. Monthly supporters keep it because each renewal is a new donation. Use 35 days rather than 30: two renewals can be 31 days apart, and a retried payment takes longer. When someone stops giving, the badge ends on its own."
+    },
+    "errors": {
+      "title": "Errors",
+      "intro": "Errors return a JSON object with an error code. An invalid limit or offset returns status 422 with details about the value.",
+      "rows": [
+        {
+          "name": "400",
+          "type": "invalid_time",
+          "description": "since or until is not a valid ISO 8601 value."
+        },
+        {
+          "name": "401",
+          "type": "unauthorized",
+          "description": "The key is missing, wrong, replaced or revoked."
+        },
+        {
+          "name": "429",
+          "type": "rate_limited",
+          "description": "More than 60 requests in a minute from one address. Wait a minute and try again."
+        }
+      ]
+    },
+    "limits": {
+      "title": "Good to know",
+      "items": [
+        "Refunds are not tracked. A refunded donation stays in the list.",
+        "Names, email addresses and messages are never returned.",
+        "Monthly donations that started without a reference stay without one."
+      ]
+    }
+  }
+}

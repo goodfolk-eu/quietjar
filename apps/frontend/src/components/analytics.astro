@@ -1,7 +1,13 @@
 ---
 import { ANALYTICS_ORIGIN, reportsToAnalytics } from "@/lib/analytics";
 
+interface Props {
+  /** Leaves query strings out of the reported addresses. */
+  excludeSearch?: boolean;
+}
+
+const { excludeSearch = false } = Astro.props;
 const enabled = Astro.site !== undefined && reportsToAnalytics(Astro.site.href);
 ---
 
-{enabled && <script is:inline defer src={`${ANALYTICS_ORIGIN}/script.js`} data-website-id="1099bc42-1d5d-4382-a7ff-b8014d72e447"></script>}
+{enabled && <script is:inline defer src={`${ANALYTICS_ORIGIN}/script.js`} data-website-id="1099bc42-1d5d-4382-a7ff-b8014d72e447" data-exclude-search={excludeSearch ? "true" : undefined}></script>}

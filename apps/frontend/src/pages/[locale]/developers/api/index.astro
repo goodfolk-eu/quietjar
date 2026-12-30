@@ -1,0 +1,104 @@
+---
+import Container from "@/components/container.astro";
+import { dictionary } from "@/i18n/t";
+import Layout from "@/layouts/Layout.astro";
+import { localizedPath } from "@/lib/links";
+
+export { getStaticPaths } from "@/lib/locale-paths";
+
+const locale = Astro.currentLocale ?? "en";
+const docs = dictionary(locale).apiDocs;
+
+const headingClass = "font-display text-[26px] font-bold tracking-[-0.028em] text-qj-ink";
+const subheadingClass = "pt-2 font-display text-[20px] font-bold tracking-[-0.02em] text-qj-ink";
+const textClass = "text-[15.5px] leading-[1.62] text-qj-ink-2";
+const codeClass =
+  "overflow-x-auto rounded border border-qj-line bg-qj-surface px-5 py-4 font-mono text-[13px] leading-[1.8] text-qj-ink-2";
+const linkClass =
+  "self-start text-[15px] font-semibold text-qj-accent transition hover:text-qj-ink";
+
+const tables = [docs.parameters, docs.fields, docs.errors];
+---
+
+<Layout title={docs.metaTitle} description={docs.metaDescription}>
+  <Container class="py-16 lg:py-24">
+    <div class="mx-auto flex max-w-[720px] flex-col gap-14">
+      <div class="flex flex-col gap-4">
+        <span class="text-[13.5px] font-medium text-qj-green">{docs.eyebrow}</span>
+        <h1 class="text-balance font-display text-[44px] font-bold leading-[1.05] tracking-[-0.028em] text-qj-ink">
+          {docs.title}
+        </h1>
+        <p class="max-w-[52ch] text-pretty text-[17px] leading-[1.62] text-qj-ink-2">{docs.sub}</p>
+        <a href={localizedPath("/developers/", locale)} class={linkClass}>{docs.back}</a>
+      </div>
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.reference.title}</h2>
+        <p class={textClass}>{docs.reference.text}</p>
+        <p class={textClass}>{docs.reference.widget}</p>
+        <pre class={codeClass}>{docs.reference.widgetCode}</pre>
+        <p class={textClass}>{docs.reference.hosted}</p>
+        <pre class={codeClass}>{docs.reference.hostedCode}</pre>
+        <p class={textClass}>{docs.reference.trust}</p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.auth.title}</h2>
+        <p class={textClass}>{docs.auth.text}</p>
+        <pre class={codeClass}>{docs.auth.code}</pre>
+        <p class={textClass}>{docs.auth.warning}</p>
+        <a href={localizedPath(docs.auth.link.href, locale)} class={linkClass}>{docs.auth.link.label}</a>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.endpoint.title}</h2>
+        <p class="font-mono text-[14px] text-qj-ink">
+          <span class="font-semibold text-qj-green">{docs.endpoint.method}</span>
+          {docs.endpoint.path}
+        </p>
+        <p class={textClass}>{docs.endpoint.text}</p>
+        <h3 class={subheadingClass}>{docs.endpoint.request}</h3>
+        <pre class={codeClass}>{docs.endpoint.requestCode}</pre>
+        <h3 class={subheadingClass}>{docs.endpoint.response}</h3>
+        <pre class={codeClass}>{docs.endpoint.responseCode}</pre>
+      </section>
+
+      {
+        tables.map((table) => (
+          <section class="flex flex-col gap-4">
+            <h2 class={headingClass}>{table.title}</h2>
+            <p class={textClass}>{table.intro}</p>
+            <dl class="flex flex-col gap-3 text-[15.5px] leading-[1.6]">
+              {table.rows.map((row) => (
+                <div class="flex flex-col gap-0.5 border-b border-qj-line-2 pb-3 last:border-none sm:flex-row sm:gap-6">
+                  <dt class="w-40 shrink-0">
+                    <span class="block font-mono text-[13px] font-semibold text-qj-ink">{row.name}</span>
+                    <span class="block font-mono text-[12px] text-qj-ink-3">{row.type}</span>
+                  </dt>
+                  <dd class="text-qj-ink-2">{row.description}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ))
+      }
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.paging.title}</h2>
+        <p class={textClass}>{docs.paging.text}</p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.badge.title}</h2>
+        <p class={textClass}>{docs.badge.text}</p>
+      </section>
+
+      <section class="flex flex-col gap-4">
+        <h2 class={headingClass}>{docs.limits.title}</h2>
+        <ul class={`list-disc space-y-2 ps-5 ${textClass}`}>
+          {docs.limits.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+  </Container>
+</Layout>

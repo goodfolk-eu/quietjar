@@ -36,7 +36,9 @@ const copy = dictionary("en").hosted;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <title>{copy.metaTitle}</title>
-    <Analytics />
+    {/* Keeps the reference in this page's address out of what the next page reports. */}
+    <meta name="referrer" content="strict-origin" />
+    <Analytics excludeSearch />
   </head>
   <body class="flex min-h-screen flex-col bg-qj-paper font-sans text-qj-ink antialiased">
     <div
@@ -308,6 +310,7 @@ const copy = dictionary("en").hosted;
                 api: API_ORIGIN,
                 goal: data.goalId ?? undefined,
                 monthly: data.monthly,
+                ref: new URLSearchParams(window.location.search).get("ref") ?? undefined,
                 labels: { headline: title, action: copy.payAction },
                 style: { color, font: "inherit" },
               }),

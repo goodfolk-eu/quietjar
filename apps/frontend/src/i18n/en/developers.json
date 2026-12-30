@@ -88,6 +88,13 @@
           "description": "The smallest donation supporters can choose, in major units, one-off or monthly. It defaults to the lowest amount the currency allows, 1 for eur. If every preset is lower, the checkout shows only the custom amount field. Set the minimum for your account under Payout in the dashboard, and the snippet you copy includes it. Payments below the account minimum are refused, so a lower value here has no effect at checkout."
         },
         {
+          "name": "ref",
+          "type": "string",
+          "required": "no",
+          "default": "—",
+          "description": "Your own code for the visitor, best a random one that only your site can match to an account. QuietJar stores it with the donation and each monthly renewal, and the API returns it. Use up to 128 letters, digits, dots, underscores or dashes. QuietJar ignores any other value and still takes the donation. Set it before the script loads. On your hosted page, put it in the link: ?ref=abc123. The Astro integration does not offer it, because its settings are the same for every visitor."
+        },
+        {
           "name": "labels.headline",
           "type": "string",
           "required": "no",
@@ -347,6 +354,14 @@
     "programmatic": {
       "title": "Open the panel from your own code",
       "text": "Wire the checkout to your own call to action: the end of an article, a finished download, a tag manager. Call window.QuietJar.open() anywhere on the page and the panel opens right there. It sits next to the widget when that is visible, and centers on the page when it is not. The call always opens, even for visitors the widget stepped back for."
+    },
+    "api": {
+      "title": "Read donations from your server",
+      "text": "Want to thank supporters with a badge or a perk? Give each donation a ref, then read your donations with an API key and match them to your own accounts.",
+      "link": {
+        "label": "Read the API docs",
+        "href": "/developers/api/"
+      }
     },
     "openSource": {
       "title": "Open source",

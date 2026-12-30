@@ -558,6 +558,7 @@ export function createPaymentContainer(options: ContainerOptions): PaymentContai
         returnUrl: returnUrl(),
         goal: config.goal,
         monthly: chosenMonthly,
+        ref: config.ref,
       });
 
       const stripe = stripeConstructor(session.publishableKey, { stripeAccount: session.account });

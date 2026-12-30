@@ -69,3 +69,5 @@ export const detailsPerIp = new RateLimiter(10, 60_000);
 export const statusPerIp = new RateLimiter(30, 60_000);
 /** Every manage link visit asks Stripe for a new portal session. */
 export const managePerIp = new RateLimiter(10, 60_000);
+/** Calls made with an API key, counted before the key is checked. */
+export const apiPerIp = new RateLimiter(60, 60_000);

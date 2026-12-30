@@ -29,6 +29,7 @@ import {
   statusPerIp,
 } from "./limits";
 import { isAllowedOrigin, isAllowedReturnUrl, type OriginPolicy } from "./origin";
+import { donationRef } from "./ref";
 import { getDonationBySessionId, saveDonationDetails } from "./store";
 import { getSubscriptionByToken } from "./subscriptions";
 import { supportedName } from "./supported";
@@ -122,6 +123,7 @@ export const payRoutes = new Elysia({ prefix: "/api/pay" })
           returnUrl: body.returnUrl,
           siteKey: site.publicKey,
           goalId: goal?.id ?? null,
+          ref: donationRef(body.ref),
           productName: `Support for ${await supportedName(site, origin)}`,
           monthly: body.monthly === true,
           contribution: site.contribution,
@@ -150,6 +152,8 @@ export const payRoutes = new Elysia({ prefix: "/api/pay" })
         returnUrl: t.String({ minLength: 1, maxLength: 2048 }),
         goal: t.Optional(t.String({ maxLength: 64 })),
         monthly: t.Optional(t.Boolean()),
+        // Unvalidated on purpose: a schema error here would refuse the payment.
+        ref: t.Optional(t.Unknown()),
       }),
     },
   )

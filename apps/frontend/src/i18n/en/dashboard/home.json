@@ -13,6 +13,7 @@
     "noMessage": "No message",
     "breakdown": "Processing {processing} · QuietJar {contribution} · You receive {net}",
     "monthly": "Monthly",
+    "ref": "Ref {ref}",
     "loadMore": "Load more",
     "empty": "No donations yet.",
     "error": "Could not load. Try again."

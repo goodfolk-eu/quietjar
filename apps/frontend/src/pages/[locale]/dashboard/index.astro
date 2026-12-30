@@ -27,6 +27,7 @@ const buttonClass =
         noMessage: home.noMessage,
         monthly: home.monthly,
         breakdown: home.breakdown,
+        ref: home.ref,
         empty: home.empty,
         error: home.error,
       })}
@@ -71,9 +72,11 @@ const buttonClass =
     monthly: string;
     noMessage: string;
     breakdown: string;
+    ref: string;
   }
 
   interface RecentDonation {
+    ref: string | null;
     amount: number;
     currency: string;
     processingFee: number | null;
@@ -150,8 +153,9 @@ const buttonClass =
       }
 
       const meta = document.createElement("p");
-      meta.className = "mt-0.5 text-xs text-gray-500";
-      meta.textContent = [donation.email, date(donation.createdAt)].filter(Boolean).join(" · ");
+      meta.className = "mt-0.5 break-words text-xs text-gray-500";
+      const ref = donation.ref === null ? null : copy.ref.replace("{ref}", () => donation.ref ?? "");
+      meta.textContent = [donation.email, date(donation.createdAt), ref].filter(Boolean).join(" · ");
 
       item.append(top, message, meta);
 

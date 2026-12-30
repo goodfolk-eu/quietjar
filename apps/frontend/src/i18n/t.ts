@@ -1,6 +1,8 @@
 import enAbout from "./en/about.json";
+import enApiDocs from "./en/api-docs.json";
 import enArticles from "./en/articles.json";
 import enCompare from "./en/compare.json";
+import enDashboardApiKeys from "./en/dashboard/api-keys.json";
 import enDashboardFeedback from "./en/dashboard/feedback.json";
 import enDashboardGoals from "./en/dashboard/goals.json";
 import enDashboardHome from "./en/dashboard/home.json";
@@ -31,9 +33,11 @@ const dictionaries = {
     ...enDashboardPage,
     ...enDashboardPayout,
     ...enDashboardProfile,
+    ...enDashboardApiKeys,
     ...enDashboardFeedback,
     ...enLegal,
     ...enDevelopers,
+    ...enApiDocs,
     ...enFeatures,
     ...enCompare,
     ...enPricing,

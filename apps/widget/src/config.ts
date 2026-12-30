@@ -31,6 +31,8 @@ export interface QuietJarConfig {
   minAmount?: number;
   /** Offers supporters to make their donation monthly. On unless set to false. */
   monthly?: boolean;
+  /** Your own reference for this visitor, returned with their donation by the API. */
+  ref?: string | number;
   labels?: {
     headline?: string;
     icon?: string;
@@ -75,6 +77,8 @@ export interface ResolvedConfig {
   minAmount: number;
   /** Whether the amount step offers to make the donation monthly. */
   monthly: boolean;
+  /** Empty when unset or unusable. */
+  ref: string;
   /** Shown in the container once a tip succeeds. */
   thanksLabel: string;
   /** Label for the free-entry amount option. */
@@ -188,6 +192,8 @@ const CORNERS: readonly Corner[] = [
 ];
 const HEX_COLOR = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 const CURRENCY_CODE = /^[a-zA-Z]{3}$/;
+/** Mirrors DONATION_REF in the backend, which drops anything else. */
+const DONATION_REF = /^[A-Za-z0-9._-]{1,128}$/;
 
 export function resolveConfig(input: QuietJarConfig | undefined): ResolvedConfig {
   const headline = input?.labels?.headline;
@@ -222,6 +228,7 @@ export function resolveConfig(input: QuietJarConfig | undefined): ResolvedConfig
     defaultAmount: resolveDefaultAmount(offered, amounts),
     minAmount,
     monthly: input?.monthly !== false,
+    ref: resolveRef(input?.ref),
     thanksLabel: label(input?.labels?.thanks, DEFAULT_THANKS_LABEL),
     otherLabel: label(input?.labels?.other, DEFAULT_OTHER_LABEL),
     minimizeLabel: label(input?.labels?.minimize, DEFAULT_MINIMIZE_LABEL),
@@ -261,6 +268,12 @@ function resolveCurrency(value: unknown): string {
   return typeof value === "string" && CURRENCY_CODE.test(value)
     ? value.toLowerCase()
     : DEFAULT_CURRENCY;
+}
+
+/** A larger number was already rounded by JavaScript, and could name another account. */
+function resolveRef(value: unknown): string {
+  const ref = Number.isSafeInteger(value) ? String(value) : value;
+  return typeof ref === "string" && DONATION_REF.test(ref) ? ref : "";
 }
 
 function resolveApi(value: unknown): string {

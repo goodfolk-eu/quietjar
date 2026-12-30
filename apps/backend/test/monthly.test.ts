@@ -70,10 +70,11 @@ async function postWebhook(event: Record<string, unknown>) {
   );
 }
 
-function signupEvent(input: { goal?: string } = {}) {
+function signupEvent(input: { goal?: string; ref?: string } = {}) {
   const metadata = {
     quietjar_site: publicKey,
     ...(input.goal ? { quietjar_goal: input.goal } : {}),
+    ...(input.ref ? { quietjar_ref: input.ref } : {}),
   };
   return {
     type: "checkout.session.completed",
@@ -96,7 +97,9 @@ function signupEvent(input: { goal?: string } = {}) {
   };
 }
 
-function invoiceEvent(input: { id?: string; billingReason?: string; goal?: string } = {}) {
+function invoiceEvent(
+  input: { id?: string; billingReason?: string; goal?: string; ref?: string } = {},
+) {
   return {
     type: "invoice.paid",
     account: "acct_test",
@@ -115,6 +118,7 @@ function invoiceEvent(input: { id?: string; billingReason?: string; goal?: strin
             metadata: {
               quietjar_site: publicKey,
               ...(input.goal ? { quietjar_goal: input.goal } : {}),
+              ...(input.ref ? { quietjar_ref: input.ref } : {}),
             },
           },
         },
@@ -203,6 +207,17 @@ describe("monthly donations through the webhook", () => {
     expect(rows[1].session_id).toBe(renewal.data.object.id);
     expect(rows[1].monthly).toBe(1);
     expect(rows[1].goal_id).toBe(goal.id);
+  });
+
+  test("keeps the creator's reference on the first payment and on every renewal", async () => {
+    const signup = signupEvent({ ref: "abc123" });
+    const renewal = invoiceEvent({ ref: "abc123" });
+    await postWebhook(signup);
+    await postWebhook(renewal);
+
+    for (const id of [signup.data.object.id, renewal.data.object.id]) {
+      expect((await getDonationBySessionId(id))?.ref).toBe("abc123");
+    }
   });
 
   test("counts a later payment toward no goal once that goal is archived", async () => {

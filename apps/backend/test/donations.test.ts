@@ -551,6 +551,15 @@ describe("POST /api/stripe/webhook", () => {
     expect(calledWith("sendChargeReceipt")).toBeUndefined();
   });
 
+  test("lists the creator's reference from the session metadata", async () => {
+    const event = donationEvent();
+    const { object } = event.data as { object: { metadata: Record<string, string> } };
+    object.metadata.quietjar_ref = "abc123";
+    await postWebhook(event);
+    const donations = (await listed()).body.donations as Array<Record<string, unknown>>;
+    expect(donations[0].ref).toBe("abc123");
+  });
+
   test("an unpaid session records nothing", async () => {
     await postWebhook(donationEvent({ payment_status: "unpaid" }));
     expect((await listed()).body.donations as unknown[]).toHaveLength(0);

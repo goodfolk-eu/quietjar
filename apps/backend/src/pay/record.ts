@@ -9,6 +9,7 @@ import {
   sendChargeReceipt,
   stripeConfigFromEnv,
 } from "../stripe/client";
+import { donationRef } from "./ref";
 import { recordDonation } from "./store";
 import { getSubscription, saveSubscription } from "./subscriptions";
 
@@ -99,6 +100,7 @@ export async function recordCompletedDonation(
     email,
     net: settled?.net ?? null,
     goalId: goal?.id ?? null,
+    ref: donationRef(session.metadata?.quietjar_ref),
     monthly: subscriptionId !== null,
     subscriptionId,
   });
@@ -173,6 +175,7 @@ export async function recordMonthlyPayment(
     email: invoice.customer_email,
     net: settled?.net ?? null,
     goalId: goal?.id ?? null,
+    ref: donationRef(details?.metadata?.quietjar_ref),
     monthly: true,
     subscriptionId,
     notifyCreator: false,
