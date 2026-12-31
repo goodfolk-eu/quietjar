@@ -13,6 +13,7 @@ import {
 
 // The harness sets the database URL and registers mock.module replacements
 // before any src module loads; static imports would hoist past that setup.
+const { app } = await import("../src/index");
 const { ensureSchema } = await import("../src/schema");
 const { libsqlClient } = await import("../src/db");
 const { createSite, updateSite } = await import("../src/sites/store");
@@ -328,5 +329,62 @@ describe("GET /api/pay/manage", () => {
     const response = await manage("not-a-token");
     expect(response.status).toBe(404);
     expect(calledWith("createPortalSession")).toBeUndefined();
+  });
+});
+
+describe("caching on the payment routes", () => {
+  // The CDN ignores the query string, so a stored answer for one session or
+  // token would be served for every other. These go through the whole app,
+  // because that is where the header is set.
+  function send(path: string, init: RequestInit = {}) {
+    return app.handle(
+      new Request(`http://localhost${path}`, {
+        ...init,
+        headers: {
+          "content-type": "application/json",
+          origin: "https://example.com",
+          "x-forwarded-for": randomUUID(),
+        },
+      }),
+    );
+  }
+
+  function expectPublicAndUncached(response: Response) {
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("access-control-allow-origin")).toBe("*");
+    expect(response.headers.get("access-control-allow-credentials")).toBeNull();
+  }
+
+  for (const [paymentStatus, status] of [
+    ["unpaid", "pending"],
+    ["paid", "paid"],
+  ]) {
+    test(`a ${status} status is never stored`, async () => {
+      stripeState.donationSession = { payment_status: paymentStatus, amount_total: 500 };
+      const response = await send(`/api/pay/status?session=cs_1&site=${publicKey}`);
+
+      expect(((await response.json()) as { status: string }).status).toBe(status);
+      expectPublicAndUncached(response);
+    });
+  }
+
+  test("a new session with its client secret is never stored", async () => {
+    const response = await send("/api/pay/session", {
+      method: "POST",
+      body: JSON.stringify({ site: publicKey, amount: 5, returnUrl: "https://example.com/" }),
+    });
+
+    expect(response.status).toBe(200);
+    expectPublicAndUncached(response);
+  });
+
+  test("the redirect into a supporter's portal is never stored", async () => {
+    await postWebhook(signupEvent());
+    const token = (await getSubscription("sub_1"))?.manageToken ?? "";
+    const response = await send(`/api/pay/manage?token=${token}`);
+
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(stripeState.portalUrl);
+    expect(response.headers.get("cache-control")).toBe("no-store");
   });
 });

@@ -19,14 +19,19 @@ import { widgetRoutes } from "./widget/routes";
 const frontendOrigin = process.env.PUBLIC_FRONTEND_URL ?? "http://localhost:4321";
 const dashboardOrigins = [frontendOrigin, "http://localhost:4321"];
 
+/** Public, but each answer belongs to one checkout session or manage token. */
+function isPayPath(path: string): boolean {
+  return path.startsWith("/api/pay");
+}
+
 /**
- * Routes that are public by design: they read no cookies, so their answer is
- * the same for every caller and for every origin. The goal CRUD lives under
+ * Routes that are public by design: they read no cookies, so their answer does
+ * not depend on the caller or the origin. The goal CRUD lives under
  * /api/goals and is deliberately not on this list.
  */
 function isPublicWidgetPath(path: string): boolean {
   return (
-    path.startsWith("/api/pay") ||
+    isPayPath(path) ||
     path.startsWith("/api/widget/goal") ||
     path.startsWith("/api/widget/image") ||
     path.startsWith("/api/hosted/page/") ||
@@ -62,9 +67,12 @@ export const app = new Elysia()
    * `no-store` means a new session-backed route is private until someone
    * deliberately publishes it, rather than leaking until someone notices.
    *
-   * The public routes opt in by setting their own `cache-control`, and they
-   * also need the credentialed CORS headers stripped. The plugin above is
-   * configured for the dashboard, so it stamps every response as credentialed
+   * The payment routes keep that default although they are public: their
+   * session id or token sits in the query string, which the cache key ignores.
+   *
+   * The other public routes opt in by setting their own `cache-control`. All
+   * public routes also need the credentialed CORS headers stripped. The plugin
+   * above is configured for the dashboard, so it stamps every response as credentialed
    * and varying by Origin and echoes the caller's own header names back in
    * expose-headers. On a public route that is both wrong --
    * `allow-credentials: true` next to `allow-origin: *` is a pairing browsers
@@ -75,10 +83,10 @@ export const app = new Elysia()
    * response becomes byte-identical for everyone.
    */
   .onRequest(({ request, set }) => {
-    if (!isPublicWidgetPath(new URL(request.url).pathname)) {
-      set.headers["cache-control"] = "no-store";
-      return;
-    }
+    const path = new URL(request.url).pathname;
+    const isPublic = isPublicWidgetPath(path);
+    if (!isPublic || isPayPath(path)) set.headers["cache-control"] = "no-store";
+    if (!isPublic) return;
     set.headers["access-control-allow-origin"] = "*";
     delete set.headers["access-control-allow-credentials"];
     delete set.headers["access-control-expose-headers"];
