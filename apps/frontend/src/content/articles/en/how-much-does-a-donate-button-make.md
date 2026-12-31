@@ -118,7 +118,7 @@ Hiding the button also has a price: you miss gifts that would have come in later
 
 - **You want an income.** Sell something, or offer memberships. komorebi made $7,877 from a commercial license in 2025, about twice as much as from its supporters. QuietJar has no memberships.
 - **You run a community.** Monthly support through Liberapay, Ko-fi or Open Collective suits people who are there every week.
-- **Your supporters are developers.** GitHub Sponsors is where they already have an account. You can [add it with a FUNDING.yml file](/articles/funding-yml-explained/).
+- **Your supporters are developers.** GitHub Sponsors is where they already have an account. Check [the countries and the wait for the first payout](/articles/github-sponsors-guide/), then [add it with a FUNDING.yml file](/articles/funding-yml-explained/).
 
 ## How can you estimate your own number?
 

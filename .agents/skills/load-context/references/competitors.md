@@ -102,7 +102,8 @@ Checked on 23 December 2026 from the Netherlands, in a Chromium desktop browser.
 ### GitHub Sponsors
 
 - 0% fee for sponsors with a personal account, up to 6% for organizations. Tiers are in US dollars
-- Both sides need a GitHub account. Recurring by default. Lives on GitHub, not on the maintainer's site
+- Both sides need a GitHub account. Monthly and one-time. The payment happens on GitHub, but a card, a button and the goal can be embedded on the maintainer's site (GitHub Docs, 31 December 2026)
+- 103 supported regions, first payout 60 days after the first sponsorship, then monthly. One goal per account, for monthly support (GitHub Docs and Sponsors terms, 31 December 2026)
 - Default choice for maintainers. FUNDING.yml makes it a one-line setup
 
 ### Open Collective

@@ -177,7 +177,7 @@ The widget floats in a fixed corner layer, so it causes zero layout shift. Strip
 
 ## What about GitHub Sponsors and FUNDING.yml?
 
-Keep them. GitHub Sponsors is the right default for many maintainers. GitHub charges no fees on sponsorships from personal accounts, and a `FUNDING.yml` file in your repo's `.github` folder adds a Sponsor button to the repo page ([GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository)).
+Keep them. [GitHub Sponsors](/articles/github-sponsors-guide/) is the right default for many maintainers. GitHub charges no fees on sponsorships from personal accounts, and a `FUNDING.yml` file in your repo's `.github` folder adds a Sponsor button to the repo page ([GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository)).
 
 The two reach different people. The Sponsor button reaches developers who visit the repo, and they sponsor through their GitHub account. A button on your docs reaches everyone who reads them, and they can pay with Apple Pay, Google Pay, a card or iDEAL | Wero without an account.
 

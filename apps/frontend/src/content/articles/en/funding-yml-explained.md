@@ -167,7 +167,7 @@ The other gap is reach. People who install your package and read your docs may n
 
 ### When GitHub Sponsors alone is enough
 
-Stay with GitHub Sponsors if your supporters are developers with a GitHub account and your project lives in the repository. It [charges no fees](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/about-github-sponsors-for-open-source-contributors) on sponsorships from personal accounts. Nothing beats that on price, including our own tool.
+Stay with GitHub Sponsors if your supporters are developers with a GitHub account and your project lives in the repository. It [charges no fees](https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/about-github-sponsors-for-open-source-contributors) on sponsorships from personal accounts. Nothing beats that on price, including our own tool. Not signed up yet? See [who can join, and when it pays out](/articles/github-sponsors-guide/).
 
 ### When to add something next to it
 
