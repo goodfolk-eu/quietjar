@@ -1,30 +1,32 @@
 ---
-title: What each platform takes from a €5 donation
-description: Fees on a €5 donation at Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, PayPal, Stripe and others, with sources and the arithmetic to check them.
+title: "Ko-fi fees and Buy Me a Coffee fees: what you keep from €5"
+description: Ko-fi takes 0% or 5% of a tip, depending on one setting. Buy Me a Coffee takes 5% and Patreon 10%. See the processing and payout fees, and what you keep.
 publishedDate: 2026-12-23
-updatedDate: 2026-12-30
+updatedDate: 2026-12-31
 pillar: audience
 draft: false
 faq:
-  - question: How much does Ko-fi take from a €5 donation?
-    answer: On Ko-fi Free, Ko-fi takes nothing from a one-time tip. On Ko-fi Standard, where every new creator starts, it takes 5%, so €0.25. Your own Stripe or PayPal account then charges its processing fee, about €0.33 with a standard European card on Stripe.
-  - question: How much does Buy Me a Coffee take from a $5 donation?
-    answer: The platform fee is 5%, so $0.25. Its help center lists processing of 2.9% + $0.30 on top, and 1.5% extra for cards from outside the US. Together that is about $0.70 with a US card and $0.77 with a card from outside the US. Each payout to your bank has its own fee, which you share over all the donations in that payout.
-  - question: What are Patreon's fees on a €5 payment?
-    answer: About €1.02 for a creator on the standard plan who is paid out in euros. That is the 10% platform fee (€0.50) plus processing of 3.4% + €0.35 (€0.52). Payout fees come on top, per payout.
+  - question: What are Ko-fi's fees?
+    answer: Ko-fi takes 0% or 5% of one-time tips. New creators start on Ko-fi Standard, which takes 5%, and you can switch that off for free. Memberships, monthly tips, shop sales and commissions cost 5% either way, or 0% with Ko-fi Gold at $12 a month. PayPal or Stripe charges its processing fee on top.
+  - question: What are Buy Me a Coffee's fees?
+    answer: Buy Me a Coffee takes 5% of every payment, whether it is a tip, a membership or a shop sale. Its help center lists processing of 2.9% + $0.30 on top, 1.5% extra for cards from outside the US and 0.7% extra for subscriptions. Each payout costs 0.5% + $0.50 for US accounts and 1.25% + $0.50 elsewhere.
+  - question: What are Patreon's fees?
+    answer: Patreon takes 10% from creators who published their page after 4 August 2025. Processing for euro payouts is 3.4% + €0.35, so a €5 payment costs about €1.02 in total. A bank payout in euros costs another €0.50 each time.
   - question: Which donation platform takes the least?
     answer: GitHub Sponsors, which charges nothing on sponsorships from personal accounts. For a donation on your own website, the lowest cost is a tool without a platform fee, where you only pay for processing. Stripe's processing is €0.29 for iDEAL | Wero or €0.33 for a standard European card on €5.
   - question: Why do small donations lose so much to fees?
     answer: Because most processors charge a fixed amount per payment. With Stripe's €0.25 fixed fee, a €5 donation loses 5% before any percentage is counted. On €50 the same €0.25 is only 0.5%.
 ---
 
-From a €5 donation, you keep between about €3.98 and the full amount. GitHub Sponsors takes nothing from personal accounts. Stripe, Ko-fi Free and QuietJar without a contribution leave you about €4.67 on a European card, Buy Me a Coffee about 4.23 of every 5 before its payout fee, and Patreon about €3.98 before its payout fee.
+**Ko-fi's fee is 0% or 5% on one-time tips, and 5% on memberships, shop sales and commissions unless you pay for Gold.** The 5% on tips is a setting called Ko-fi Standard. It is on for every new creator, and you can switch it off for free.
 
-Most of the difference comes from two things: the platform's percentage, and a fixed processing fee that hits small amounts hard. Below you find the full table, then the sum for each platform so you can check it.
+**Buy Me a Coffee's fee is 5% on everything.** **Patreon's fee is 10%** for new creators.
+
+Payment processing comes on top at all three. On a €5 donation that fixed cost hurts, so below is what you really keep, for these three and six other platforms.
 
 ## How much do you keep from €5?
 
-We read every fee on the platform's own pricing or help page. Last checked: 23 December 2026, and Buy Me a Coffee again on 30 December 2026.
+We read every fee on the platform's own pricing or help page. Last checked: 23 December 2026, and Ko-fi, Buy Me a Coffee and Patreon again on 31 December 2026.
 
 | Platform | Platform takes | Processing | You keep |
 | --- | --- | --- | --- |
@@ -43,6 +45,108 @@ We read every fee on the platform's own pricing or help page. Last checked: 23 D
 
 Two rows are in dollars, because those platforms publish their fees or prices in dollars. We did not convert them. Read them as "what is left of 5".
 
+## What are Ko-fi's fees?
+
+Ko-fi takes between 0% and 5%, depending on what you sell and which mode you are in. Joining is free, and Ko-fi charges no payout fee.
+
+| | Ko-fi Free | Ko-fi Standard (default) | Ko-fi Gold |
+| --- | --- | --- | --- |
+| Monthly cost | $0 | $0 | $12 |
+| One-time tips | 0% | 5% | 0% |
+| Monthly tips and memberships | 5% | 5% | 0% |
+| Shop sales | 5% | 5% | 0% |
+| Commissions | 5% | 5% | 0% |
+
+Sources: [Ko-fi on its fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee), [Ko-fi Standard](https://help.ko-fi.com/hc/en-us/articles/25143210488477-What-is-Ko-fi-Standard), [Ko-fi Gold](https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold) and [Ko-fi's pricing page](https://ko-fi.com/pricing).
+
+### How do you get 0% on Ko-fi tips?
+
+Switch off Ko-fi Standard. Go to **Settings > Payment**, scroll to **Advanced**, open **Details** on the Ko-fi Standard card and choose **Prefer 0% on tips**. Tips you receive after that are free of Ko-fi's fee.
+
+You lose the Standard extras, such as supporter-only posts, scheduled posts and a custom color. If you use those, the 5% is what you pay for them.
+
+### What does Ko-fi take from €5?
+
+Ko-fi pays straight into your own Stripe or PayPal account, and that account charges its normal fee. Ko-fi's own estimate is around 3% + $0.30. With Dutch rates, a €5 tip works out like this:
+
+- Free, card through Stripe: €0 + €0.33 = €0.33. You keep €4.67.
+- Standard, card through Stripe: €0.25 + €0.33 = €0.58. You keep €4.42.
+- Free, through PayPal: €0 + €0.52 = €0.52. You keep €4.48.
+- Standard, through PayPal: €0.25 + €0.52 = €0.77. You keep €4.23.
+
+### What does Ko-fi take from a shop sale?
+
+On Free and Standard, 5%. Say you sell a €20 print and the buyer pays with a European card through Stripe. Ko-fi takes €1.00 and Stripe €0.55, so you keep €18.45. With Gold you keep €19.45.
+
+### When does Ko-fi Gold pay off?
+
+Above $240 a month in memberships, monthly tips, shop sales and commissions, because 5% of $240 is the $12 that Gold costs. If you only get one-time tips, Ko-fi Free gives you the same 0% for nothing.
+
+Check two things after you upgrade. The 5% option stays on if it was on before, so switch it off yourself. Memberships that started earlier and run through Stripe keep the 5% fee.
+
+### Does Ko-fi charge for payouts?
+
+No. Ko-fi never holds your money, so there is no payout, minimum or waiting time on its side. Moving the money to your bank is between you and PayPal or Stripe.
+
+## What are Buy Me a Coffee's fees?
+
+Buy Me a Coffee takes 5% of every payment: tips, memberships and shop sales. There is no monthly fee, and we found no paid plan that lowers the 5%. Processing and payouts come on top.
+
+| | Buy Me a Coffee |
+| --- | --- |
+| Platform fee | 5% on every payment |
+| Processing | 2.9% + $0.30 |
+| Card from outside the US | +1.5% |
+| Memberships and monthly support | +0.7% |
+| Payout to a US account | 0.5% + $0.50 per payout |
+| Payout to an account elsewhere | 1.25% + $0.50 per payout |
+
+Source: [how charges are calculated](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment).
+
+### What do you keep from a tip, a membership or a sale?
+
+These amounts are before the payout fee:
+
+| Payment | With a US card | With a card from outside the US |
+| --- | --- | --- |
+| $5 tip | $4.30 | $4.23 |
+| $10 monthly membership | $8.84 | $8.69 |
+| $20 shop sale | $18.12 | $17.82 |
+
+To check the $5 tip with a card from outside the US: the platform fee is $0.25, and processing is $5 × 4.4% + $0.30 = $0.52. Together that is $0.77.
+
+### How much is the payout fee?
+
+You pay the $0.50 once per payout, not once per donation. So it depends on how many donations share a payout.
+
+Say ten of these $5 donations, together $42.30, go to an account outside the US in one payout. The fee is then about $1.03, or $0.10 per donation. Fewer and larger payouts keep it low.
+
+One point is our reading. The page does not say what the payout percentage is counted over, and we take the amount you pay out.
+
+### Can supporters pay the card fee?
+
+Yes, there is [a setting for it](https://help.buymeacoffee.com/en/articles/8105320-how-to-eliminate-the-credit-card-fee-from-your-earnings). Buy Me a Coffee gives an example: a supporter who wants to give $25 then pays $26.03.
+
+Still choosing between the two? [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/) compares the features, payment methods and widgets.
+
+## What are Patreon's fees?
+
+Patreon takes 10% of what you earn if you published your page after 4 August 2025. Older pages can be on a lower rate. Processing comes on top: 3.4% + €0.35 for euro payouts, or 2.9% + $0.30 for dollar payouts with a normal card.
+
+Patreon takes the most in this list, and it is also a full membership platform with tiers and exclusive posts. It is not built for loose tips, so our row is a €5 membership or one-time purchase.
+
+- Platform fee: €5 × 10% = €0.50
+- Processing: €5 × 3.4% + €0.35 = €0.52
+- Total: €1.02. You keep €3.98
+
+Three costs can come on top:
+
+- **Payouts:** a bank payout in euros costs €0.50 each time, whatever the amount.
+- **Currency conversion:** 2.5% when a member pays in another currency than your payout currency.
+- **The iPhone app:** purchases there can carry Apple's 30% fee instead of the processing fee.
+
+Source: [Patreon's creator fees overview](https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview).
+
 ## What did we assume?
 
 A fee table without assumptions is a guess. These are ours:
@@ -52,6 +156,8 @@ A fee table without assumptions is a guess. These are ours:
 - **The card** is a standard consumer card from the European Economic Area (EEA). Premium, UK and international cards cost more.
 - **Rounding** is to the nearest cent for each fee. Your statement can differ by a cent.
 - **Taxes** are left out. Some platforms add tax to their fees in some countries.
+
+Buy Me a Coffee is the exception. There we use the dollar rates from its help center.
 
 Change one of these and the result moves. A UK card on Stripe costs €0.38 instead of €0.33, and an international card €0.41.
 
@@ -67,48 +173,6 @@ Stripe has no platform fee, so its processing price is the floor for most tools 
 If the payment needs a currency conversion, Stripe adds 2%. Sources: [Stripe pricing for the Netherlands](https://stripe.com/en-nl/pricing) and [Stripe's prices per payment method](https://stripe.com/en-nl/pricing/local-payment-methods).
 
 You do have to set it up yourself, and Stripe has rules about what counts as a donation. We cover those in [can you use Stripe to accept donations](/articles/can-you-use-stripe-to-accept-donations/).
-
-## What does Ko-fi take from €5?
-
-It depends on one switch. Every new creator starts on Ko-fi Standard, which takes 5% of one-time tips. Switch it off under **Settings > Payment** and you are on Ko-fi Free, which takes 0% of one-time tips. Neither mode has a monthly cost.
-
-Ko-fi pays straight into your own Stripe or PayPal account, and that account charges its normal fee.
-
-- Free, card through Stripe: €0 + €0.33 = €0.33. You keep €4.67.
-- Standard, card through Stripe: €0.25 + €0.33 = €0.58. You keep €4.42.
-- Free, through PayPal at its Dutch rate: €0 + €0.52. You keep €4.48.
-- Standard, through PayPal: €0.25 + €0.52 = €0.77. You keep €4.23.
-
-The 0% covers one-time tips only. Monthly tips, memberships, commissions and shop sales cost 5% in both modes. A paid plan, Ko-fi Gold, takes those to 0% for $12 a month. Sources: [Ko-fi on its fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee), [Ko-fi Standard](https://help.ko-fi.com/hc/en-us/articles/25143210488477-What-is-Ko-fi-Standard) and [Ko-fi Gold](https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold).
-
-## What does Buy Me a Coffee take from $5?
-
-Buy Me a Coffee takes 5% of every payment and has no monthly fee. Its help center then lists processing of 2.9% + $0.30, plus 1.5% for cards from outside the US. Monthly support costs another 0.7%.
-
-- Platform fee: $5 × 5% = $0.25
-- Processing, card from outside the US: $5 × 4.4% + $0.30 = $0.52
-- Total: $0.77. You keep $4.23 before the payout fee
-- With a US card, processing is $0.45 and you keep $4.30 before the payout fee
-
-There is also a fee each time the money goes to your bank. It is 0.5% + $0.50 per payout for US accounts, and 1.25% + $0.50 for accounts outside the US. You pay the $0.50 once per payout, not once per donation.
-
-So it depends on how many donations share a payout. Say ten of these $5 donations, together $42.30, go to an account outside the US in one payout. The fee is then about $1.03, or $0.10 per donation. Fewer and larger payouts keep it low.
-
-One point is our reading. The page does not say what the payout percentage is counted over, and we take the amount you pay out.
-
-There is a setting that asks supporters to pay the card fee, so you keep more and they pay more. Sources: [how charges are calculated](https://help.buymeacoffee.com/en/articles/8105744-how-to-calculate-charges-on-your-payment) and [the card fee setting](https://help.buymeacoffee.com/en/articles/8105320-how-to-eliminate-the-credit-card-fee-from-your-earnings).
-
-For more than the fees, read [Ko-fi vs Buy Me a Coffee](/articles/ko-fi-vs-buy-me-a-coffee/).
-
-## What does Patreon take from €5?
-
-Patreon takes the most in this list, and it also offers the most: tiers, exclusive posts and a full membership platform. It is not built for loose tips, so this row is a €5 membership or one-time purchase.
-
-- Platform fee on the standard plan: €5 × 10% = €0.50
-- Processing with a euro payout: €5 × 3.4% + €0.35 = €0.52
-- Total: €1.02. You keep €3.98
-
-A bank payout in euros costs another €0.50 each time, whatever the amount. The 10% plan applies to creators who published their page after 4 August 2025, and older pages can be on a lower rate. Purchases inside the iPhone app can carry Apple's 30% fee instead of the processing fee. Source: [Patreon's creator fees overview](https://support.patreon.com/hc/en-us/articles/11111747095181-Creator-fees-overview).
 
 ## What does GitHub Sponsors take from $5?
 

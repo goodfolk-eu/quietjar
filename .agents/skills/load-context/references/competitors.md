@@ -1,6 +1,6 @@
 # Competitors
 
-Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal and Stripe fees checked on their own pages on 23 December 2026, Buy Me a Coffee fees again on 30 December 2026. The rest dates from the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
+Ko-fi, Buy Me a Coffee, Patreon, GitHub Sponsors, Open Collective, Liberapay, PayPal and Stripe fees checked on their own pages on 23 December 2026, Ko-fi, Buy Me a Coffee and Patreon fees again on 31 December 2026. The rest dates from the first week of September 2026. They change often. Verify before any number goes on the site. Competitor prices stay in their published currency.
 
 ## The map
 
