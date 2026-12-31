@@ -1,9 +1,9 @@
 # AGENTS.md
 
-Elysia + BetterAuth API (email OTP). Workspace: `@quietjar/backend`.
+Elysia + BetterAuth API (email OTP and passkeys). Workspace: `@quietjar/backend`.
 
 - Dev: `bun dev` (port 3000)
-- Auth flow: email OTP, auto-creates user on first verify.
+- Auth flow: email OTP, auto-creates user on first verify. Signed-in users can add passkeys. The sign-in form asks `POST /api/auth/passkey/lookup` whether an email has one, and falls back to a code. Passkeys are bound to the hostname in `PUBLIC_FRONTEND_URL`, so changing it invalidates them.
 - Email delivery: Scaleway Transactional Email REST API over HTTPS (not SMTP, which Bunny Magic Containers blocks).
 - Stripe env: `STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY` (handed to the widget), `STRIPE_WEBHOOK_SECRET`.
 - `/api/pay/*` is public and answers any origin; every other route is limited to the dashboard origin.

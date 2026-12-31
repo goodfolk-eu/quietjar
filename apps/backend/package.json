@@ -13,6 +13,7 @@
     "deploy": "bun deploy.ts"
   },
   "dependencies": {
+    "@better-auth/passkey": "1.7.25",
     "@elysiajs/cors": "latest",
     "@elysiajs/cron": "latest",
     "@elysiajs/eden": "latest",

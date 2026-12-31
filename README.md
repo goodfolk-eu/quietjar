@@ -25,7 +25,7 @@ Use it at [quietjar.com](https://quietjar.com), or read the code here. QuietJar 
 - **Widget:** the embeddable script, in `apps/widget`
 - **Astro integration:** adds the widget to an Astro site, in `apps/astro`
 - **WordPress plugin:** adds the widget to a WordPress site, in `apps/wordpress`
-- **Backend:** Elysia, BetterAuth with email codes, libsql and Stripe, in `apps/backend`
+- **Backend:** Elysia, BetterAuth with email codes and passkeys, libsql and Stripe, in `apps/backend`
 
 ## Getting started
 

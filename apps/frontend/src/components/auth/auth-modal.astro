@@ -8,9 +8,11 @@ const auth = copy.auth;
 const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|\{privacy\}/);
 ---
 
-<!-- BetterAuth email-OTP sign-in modal. 
+<!-- BetterAuth sign-in modal: asks for the passkey when the email has one,
+     and sends an email OTP when it has none or the visitor cancels.
      Both "Log in" and "Sign up" open this; passwordless OTP auto-creates
-     the user on first successful verification. On success -> /dashboard/. -->
+     the user on first successful verification. On success -> /dashboard/,
+     by way of an offer to add a passkey when the account has none. -->
 <div id="qj-auth-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 p-4"
   data-i18n={JSON.stringify(auth)}>
   <div class="w-full max-w-md rounded-lg bg-white p-6 shadow-xl relative">
@@ -21,11 +23,11 @@ const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|
       class="absolute right-4 top-4 text-slate-600 hover:text-slate-700 text-2xl leading-none cursor-pointer">&times;</button>
 
     <h2 id="qj-auth-title" class="text-2xl font-bold text-gray-900">{auth.title}</h2>
-    <p class="mt-1 text-sm text-slate-600">
+    <p id="qj-auth-subtitle" class="mt-1 text-sm text-slate-600">
       {auth.subtitle}
     </p>
 
-    <form id="qj-auth-form" class="mt-5">
+    <form id="qj-auth-form" class="mt-5" novalidate>
       <label for="qj-auth-email" class="block text-sm font-medium text-gray-700">{auth.email}</label>
       <input
         id="qj-auth-email"
@@ -59,10 +61,10 @@ const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|
 
       <div class="mt-4 flex gap-3">
         <button
-          id="qj-send-code"
+          id="qj-continue"
           type="submit"
           class="w-full rounded-sm px-5 py-2.5 bg-qj-green text-white hover:bg-qj-green-press transition cursor-pointer">
-          {auth.sendCode}
+          {auth.continue}
         </button>
         <button
           id="qj-sign-in"
@@ -70,6 +72,23 @@ const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|
           class="hidden w-full rounded-sm px-5 py-2.5 bg-qj-green text-white hover:bg-qj-green-press transition cursor-pointer">
           {auth.signIn}
         </button>
+      </div>
+
+      <div id="qj-passkey-fallback" class="hidden">
+        <div class="flex gap-3">
+          <button
+            id="qj-send-code"
+            type="button"
+            class="w-full rounded-sm px-5 py-2.5 bg-qj-green text-white hover:bg-qj-green-press transition cursor-pointer">
+            {auth.sendCode}
+          </button>
+          <button
+            id="qj-passkey-retry"
+            type="button"
+            class="w-full rounded-sm border border-gray-300 px-5 py-2.5 text-gray-800 hover:bg-gray-50 transition cursor-pointer">
+            {auth.passkeyRetry}
+          </button>
+        </div>
       </div>
 
       <p class="mt-4 text-xs text-slate-600">
@@ -84,20 +103,47 @@ const [beforeTerms, betweenLinks, afterPrivacy] = auth.consent.split(/\{terms\}|
         >{afterPrivacy}
       </p>
     </form>
+
+    <div id="qj-passkey-offer" class="hidden mt-5">
+      <p id="qj-passkey-offer-status" class="text-sm text-red-500 min-h-[1.25rem]" role="status" aria-live="polite"></p>
+      <div class="mt-4 flex gap-3">
+        <button
+          id="qj-passkey-add"
+          type="button"
+          class="w-full rounded-sm px-5 py-2.5 bg-qj-green text-white hover:bg-qj-green-press transition cursor-pointer">
+          {auth.passkeyOffer.add}
+        </button>
+        <button
+          id="qj-passkey-skip"
+          type="button"
+          class="w-full rounded-sm border border-gray-300 px-5 py-2.5 text-gray-800 hover:bg-gray-50 transition cursor-pointer">
+          {auth.passkeyOffer.skip}
+        </button>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 import { authClient } from "../../lib/api";
 import { localizedPath } from "../../lib/links";
+import { addPasskey, hasPasskey, supportsPasskeys } from "../../lib/passkeys";
 import { emitAuthStateChange } from "../../lib/session";
 
 const overlay = document.getElementById("qj-auth-overlay")!;
 const t = JSON.parse(overlay.dataset.i18n ?? "{}") as {
   title: string;
   titleSignup: string;
+  passkeyOffer: {
+    title: string;
+    subtitle: string;
+    failed: string;
+  };
   messages: {
+    passkeyWaiting: string;
+    passkeyCancelled: string;
     enterEmail: string;
+    checking: string;
     sending: string;
     codeSent: string;
     enterCode: string;
@@ -106,24 +152,67 @@ const t = JSON.parse(overlay.dataset.i18n ?? "{}") as {
   };
 };
 const title = document.getElementById("qj-auth-title")!;
+const subtitle = document.getElementById("qj-auth-subtitle")!;
 const form = document.getElementById("qj-auth-form") as HTMLFormElement;
 const emailInput = document.getElementById("qj-auth-email") as HTMLInputElement;
 const codeInput = document.getElementById("qj-auth-code") as HTMLInputElement;
 const newsletterCheckbox = document.getElementById("qj-newsletter-optin") as HTMLInputElement;
 const codeRow = document.getElementById("qj-code-row")!;
+const continueBtn = document.getElementById("qj-continue") as HTMLButtonElement;
 const sendBtn = document.getElementById("qj-send-code") as HTMLButtonElement;
 const signInBtn = document.getElementById("qj-sign-in") as HTMLButtonElement;
 const statusEl = document.getElementById("qj-auth-status")!;
 const closeBtn = document.getElementById("qj-auth-close") as HTMLButtonElement;
+const fallback = document.getElementById("qj-passkey-fallback")!;
+const retryBtn = document.getElementById("qj-passkey-retry") as HTMLButtonElement;
+const offer = document.getElementById("qj-passkey-offer")!;
+const offerStatus = document.getElementById("qj-passkey-offer-status")!;
+const offerAdd = document.getElementById("qj-passkey-add") as HTMLButtonElement;
+const offerSkip = document.getElementById("qj-passkey-skip") as HTMLButtonElement;
 
 let capturedEmail = "";
+let signedIn = false;
+
+function goToDashboard() {
+  // The client script has no Astro.currentLocale, so it reads the locale off
+  // the page itself - the same value Astro rendered into <html lang="...">.
+  window.location.href = localizedPath("/dashboard/", document.documentElement.lang);
+}
+
+function showStep(step: "email" | "fallback" | "code") {
+  continueBtn.classList.toggle("hidden", step !== "email");
+  fallback.classList.toggle("hidden", step !== "fallback");
+  codeRow.classList.toggle("hidden", step !== "code");
+  signInBtn.classList.toggle("hidden", step !== "code");
+}
+
+function showStatus(message: string, isError = false) {
+  statusEl.classList.toggle("text-red-500", isError);
+  statusEl.classList.toggle("text-green-600", !isError);
+  statusEl.textContent = message;
+}
+
+function setBusy(busy: boolean) {
+  for (const button of [continueBtn, sendBtn, retryBtn, signInBtn]) button.disabled = busy;
+}
+
+async function shouldOfferPasskey(): Promise<boolean> {
+  if (!supportsPasskeys()) return false;
+  const { data } = await authClient.passkey.listUserPasskeys();
+  return data?.length === 0;
+}
+
+function showPasskeyOffer() {
+  title.textContent = t.passkeyOffer.title;
+  subtitle.textContent = t.passkeyOffer.subtitle;
+  form.classList.add("hidden");
+  offer.classList.remove("hidden");
+  offerAdd.focus();
+}
 
 function open(mode: "login" | "signup" | string) {
   title.textContent = mode === "signup" ? t.titleSignup : t.title;
-  codeRow.classList.add("hidden");
-  sendBtn.classList.remove("hidden");
-  sendBtn.classList.add("w-full");
-  signInBtn.classList.add("hidden");
+  showStep("email");
   statusEl.textContent = "";
   emailInput.value = "";
   codeInput.value = "";
@@ -133,6 +222,10 @@ function open(mode: "login" | "signup" | string) {
   setTimeout(() => emailInput.focus(), 0);
 }
 function close() {
+  if (signedIn) {
+    goToDashboard();
+    return;
+  }
   overlay.classList.add("hidden");
   overlay.classList.remove("flex");
 }
@@ -141,35 +234,48 @@ window.__quietjarAuthOpen = open;
 closeBtn.addEventListener("click", close);
 overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
 
-sendBtn.addEventListener("click", async (e) => {
-  e.preventDefault();
-  const email = emailInput.value.trim();
-  if (!email) { statusEl.textContent = t.messages.enterEmail; return; }
-  statusEl.classList.remove("text-red-500","text-green-600");
-  statusEl.classList.add("text-green-600");
-  statusEl.textContent = t.messages.sending;
+async function sendCode(email: string) {
+  showStatus(t.messages.sending);
   const { error } = await authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
   if (error) {
-    statusEl.classList.remove("text-green-600");
-    statusEl.classList.add("text-red-500");
-    statusEl.textContent = error.message ?? JSON.stringify(error);
+    showStatus(error.message ?? JSON.stringify(error), true);
     return;
   }
   capturedEmail = email;
-  statusEl.textContent = t.messages.codeSent;
-  codeRow.classList.remove("hidden");
-  sendBtn.classList.add("hidden");
-  sendBtn.classList.remove("w-full");
-  signInBtn.classList.remove("hidden");
+  showStatus(t.messages.codeSent);
+  showStep("code");
   setTimeout(() => codeInput.focus(), 0);
-});
+}
 
-signInBtn.addEventListener("click", async () => {
+async function signInWithPasskey() {
+  showStatus(t.messages.passkeyWaiting);
+  const { error } = await authClient.signIn.passkey({
+    fetchOptions: newsletterCheckbox.checked ? { query: { newsletterOptIn: "true" } } : {},
+  });
+  if (error) {
+    showStatus(t.messages.passkeyCancelled);
+    showStep("fallback");
+    return;
+  }
+  signedIn = true;
+  showStatus(t.messages.signedIn);
+  emitAuthStateChange(true);
+  goToDashboard();
+}
+
+async function continueWithEmail(email: string) {
+  showStatus(t.messages.checking);
+  if (await hasPasskey(email)) await signInWithPasskey();
+  else await sendCode(email);
+}
+
+async function verifyCode() {
   const code = codeInput.value.trim();
-  if (!code) { statusEl.textContent = t.messages.enterCode; return; }
-  statusEl.classList.remove("text-red-500","text-green-600");
-  statusEl.classList.add("text-green-600");
-  statusEl.textContent = t.messages.verifying;
+  if (!code) {
+    showStatus(t.messages.enterCode, true);
+    return;
+  }
+  showStatus(t.messages.verifying);
   const { error } = await authClient.signIn.emailOtp({
     email: capturedEmail,
     otp: code,
@@ -177,17 +283,57 @@ signInBtn.addEventListener("click", async () => {
     newsletterOptIn: newsletterCheckbox.checked,
   });
   if (error) {
-    statusEl.classList.remove("text-green-600");
-    statusEl.classList.add("text-red-500");
-    statusEl.textContent = error.message ?? JSON.stringify(error);
+    showStatus(error.message ?? JSON.stringify(error), true);
     return;
   }
-  statusEl.textContent = t.messages.signedIn;
+  signedIn = true;
   emitAuthStateChange(true);
-  // The client script has no Astro.currentLocale, so it reads the locale off
-  // the page itself - the same value Astro rendered into <html lang="...">.
-  window.location.href = localizedPath("/dashboard/", document.documentElement.lang);
+  if (await shouldOfferPasskey()) {
+    showPasskeyOffer();
+    return;
+  }
+  showStatus(t.messages.signedIn);
+  goToDashboard();
+}
+
+async function run(step: () => Promise<void>) {
+  setBusy(true);
+  try {
+    await step();
+  } finally {
+    setBusy(false);
+  }
+}
+
+function runWithEmail(step: (email: string) => Promise<void>) {
+  const email = emailInput.value.trim();
+  if (!email) {
+    showStatus(t.messages.enterEmail, true);
+    return;
+  }
+  void run(() => step(email));
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (codeRow.classList.contains("hidden")) runWithEmail(continueWithEmail);
+  else void run(verifyCode);
+});
+sendBtn.addEventListener("click", () => runWithEmail(sendCode));
+retryBtn.addEventListener("click", () => runWithEmail(continueWithEmail));
+signInBtn.addEventListener("click", () => void run(verifyCode));
+
+offerAdd.addEventListener("click", async () => {
+  offerAdd.disabled = true;
+  offerStatus.textContent = "";
+  const result = await addPasskey();
+  offerAdd.disabled = false;
+  if (result === "added") {
+    goToDashboard();
+    return;
+  }
+  offerStatus.textContent = t.passkeyOffer.failed;
 });
 
-form.addEventListener("submit", (e) => e.preventDefault());
+offerSkip.addEventListener("click", goToDashboard);
 </script>

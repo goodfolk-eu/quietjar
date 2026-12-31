@@ -18,6 +18,7 @@
     "@astrojs/markdown-satteri": "0.4.1",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
+    "@better-auth/passkey": "1.7.25",
     "@elysiajs/eden": "^1.4.9",
     "@iconify-json/bx": "^1.2.2",
     "@iconify-json/simple-icons": "^1.2.28",

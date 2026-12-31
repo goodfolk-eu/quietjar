@@ -102,7 +102,22 @@ const AI_USER_AGENTS = [
   "Applebot-Extended",
 ];
 
+/**
+ * `astro build` and `astro check` rewrite Vite's cache of bundled dependencies.
+ * In a cache shared with a running dev server, that server then answers 504 for
+ * every dependency and the pages load without their scripts.
+ */
+const separateDevCache = () => ({
+  name: "quietjar-separate-dev-cache",
+  hooks: {
+    "astro:config:setup": ({ command, updateConfig }) => {
+      if (command === "dev") updateConfig({ vite: { cacheDir: "node_modules/.vite-dev" } });
+    },
+  },
+});
+
 const integrations = [
+  separateDevCache(),
   icon(),
   llmMarkdown({
     siteName: "QuietJar",

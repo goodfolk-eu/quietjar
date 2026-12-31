@@ -1,3 +1,4 @@
+import { passkeyClient } from "@better-auth/passkey/client";
 import { treaty } from "@elysiajs/eden";
 import type { App } from "@quietjar/backend/eden";
 import { createAuthClient } from "better-auth/client";
@@ -16,11 +17,12 @@ export const api = treaty<App>(API_ORIGIN, {
     fetch(input, { ...init, credentials: "include" })) as typeof fetch,
 });
 
-/** Typed BetterAuth client for the passwordless email-OTP flow. */
+/** Typed BetterAuth client for the passwordless email-OTP and passkey flows. */
 export const authClient = createAuthClient({
   baseURL: API_ORIGIN,
   plugins: [
     emailOTPClient(),
+    passkeyClient(),
     // Declared as a schema rather than inferred from the backend's auth
     // instance, so the frontend types do not pull in the server config.
     inferAdditionalFields({

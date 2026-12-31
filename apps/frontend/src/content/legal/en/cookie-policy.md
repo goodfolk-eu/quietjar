@@ -1,13 +1,13 @@
 ---
 title: "Cookie policy"
 description: "Cookies and similar technologies on the QuietJar website and in the checkout: strictly necessary cookies only, cookieless analytics, no advertising."
-lastUpdated: 2026-12-04
+lastUpdated: 2026-12-31
 order: 2
 ---
 
 This policy covers every place QuietJar touches your browser, divided into
 three parts: the website, the dashboard, and the widget. The website sets
-no cookies. The dashboard sets two cookies, both for authentication. The widget
+no cookies. The dashboard sets three cookies, all for authentication. The widget
 itself sets nothing; the only network calls it makes are a goal's progress
 and the checkout itself. The website, the dashboard and the hosted page count
 visits with analytics that use no cookies. There is no advertising and no
@@ -36,11 +36,12 @@ does not load it.
 
 ## The dashboard
 
-The dashboard uses two cookies, both for authentication:
+The dashboard uses three cookies, all for authentication:
 
 | Cookie | Set by | Purpose | Lifetime |
 | --- | --- | --- | --- |
 | `better-auth.session_token` | QuietJar | Your dashboard session. An httpOnly, signed token that identifies you to the API. | Until it expires or you sign out |
+| `better-auth.better-auth-passkey` | QuietJar | Set only when you add or use a passkey. A signed, httpOnly reference that ties the answer from your device to our request. | 5 minutes |
 | `qj_auth_marker` | QuietJar | A readable hint that lets the static pages show "Dashboard" instead of "Log in" without a network request. It contains no personal data and is verified server-side before it grants anything. | Until you sign out or close your browser |
 
 Without the session cookie the dashboard cannot work. Blocking it disables

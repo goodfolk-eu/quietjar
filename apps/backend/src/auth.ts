@@ -1,9 +1,11 @@
+import { getAuthenticatorName, passkey } from "@better-auth/passkey";
 import { betterAuth } from "better-auth";
 import { createAuthMiddleware } from "better-auth/api";
 import { emailOTP } from "better-auth/plugins";
 import { libsqlDialect } from "./db";
 import { sendEmail } from "./email";
 import { pushSubscriber } from "./keila";
+import { passkeyLookup } from "./passkey-lookup";
 import { trackEvent } from "./umami";
 
 /**
@@ -60,6 +62,16 @@ function resolveTrustedOrigins(): string[] {
   return list;
 }
 
+/**
+ * Passkeys are bound to the domain of the page that asks for them, which is
+ * the frontend. The plugin defaults to the API host, and a browser on
+ * quietjar.com refuses a passkey for api.quietjar.com.
+ */
+function passkeyRelyingParty(): { rpID: string; origin: string } {
+  const frontend = new URL(process.env.PUBLIC_FRONTEND_URL ?? "http://localhost:4321");
+  return { rpID: frontend.hostname, origin: frontend.origin };
+}
+
 export const auth = betterAuth({
   appName: "QuietJar",
   secret: process.env.BETTER_AUTH_SECRET ?? "dev-only-change-me-in-production",
@@ -82,7 +94,7 @@ export const auth = betterAuth({
     useSecureCookies: markerCookieAttrs().secure,
   },
 
-  // Passwordless, email-only: a numeric one-time code is emailed to the user.
+  // Passwordless: a numeric one-time code by email, or a passkey added afterwards.
   emailAndPassword: {
     enabled: false,
   },
@@ -116,6 +128,20 @@ export const auth = betterAuth({
       expiresIn: 300, // 5 minutes
       allowedAttempts: 3,
     }),
+    passkey({
+      ...passkeyRelyingParty(),
+      rpName: "QuietJar",
+      // Sign-in does not ask for an email first, so the authenticator has to
+      // store the account. A passkey is the only factor, so it must also check
+      // the person (biometrics or PIN) and not just presence.
+      authenticatorSelection: { residentKey: "required", userVerification: "required" },
+      registration: {
+        afterVerification: async ({ verification }) => ({
+          name: getAuthenticatorName(verification.registrationInfo?.aaguid),
+        }),
+      },
+    }),
+    passkeyLookup(),
   ],
 
   databaseHooks: {
@@ -132,14 +158,19 @@ export const auth = betterAuth({
   // button without a backend call. Validated server-side on the dashboard.
   hooks: {
     after: createAuthMiddleware(async (ctx) => {
-      if (ctx.path === "/sign-in/email-otp") {
+      const isSignIn =
+        ctx.path === "/sign-in/email-otp" || ctx.path === "/passkey/verify-authentication";
+      if (isSignIn && ctx.context.newSession) {
         ctx.setCookie(AUTH_MARKER, "1", markerCookieAttrs());
-        const body = ctx.body as { email?: unknown; newsletterOptIn?: unknown } | undefined;
-        const email = typeof body?.email === "string" ? body.email.toLowerCase() : undefined;
-        if (email && body?.newsletterOptIn === true) {
-          const found = await ctx.context.internalAdapter.findUserByEmail(email);
-          if (!found) return;
-          const user = found.user as { id: string; email: string; newsletterOptIn?: boolean };
+        const body = ctx.body as { newsletterOptIn?: unknown } | undefined;
+        // The passkey client fills the body itself, so there the choice is in the query.
+        const query = ctx.query as { newsletterOptIn?: unknown } | undefined;
+        if (body?.newsletterOptIn === true || query?.newsletterOptIn === "true") {
+          const user = ctx.context.newSession.user as {
+            id: string;
+            email: string;
+            newsletterOptIn?: boolean;
+          };
           if (!user.newsletterOptIn) {
             await ctx.context.internalAdapter.updateUser(user.id, { newsletterOptIn: true });
           }

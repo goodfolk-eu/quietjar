@@ -222,7 +222,7 @@ Keep a copy of both `.env` files too, in a safe place.
 
   ```caddyfile
   @strangers {
-  	path /api/auth/email-otp/* /api/auth/sign-in/*
+  	path /api/auth/email-otp/* /api/auth/sign-in/* /api/auth/passkey/*
   	not remote_ip 203.0.113.7
   }
   respond @strangers 403

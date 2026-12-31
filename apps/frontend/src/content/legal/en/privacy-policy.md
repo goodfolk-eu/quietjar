@@ -1,7 +1,7 @@
 ---
 title: "Privacy policy"
 description: "How QuietJar collects, processes, and protects personal data: what we collect, why, retention, your rights, and who to contact."
-lastUpdated: 2026-12-29
+lastUpdated: 2026-12-31
 order: 1
 interimNotice: true
 ---
@@ -28,7 +28,9 @@ platform security, and statutory bookkeeping, QuietJar is the controller itself.
 **Account data.** Your email address, which is all that registration requires.
 
 **Authentication data.** One-time sign-in codes, which expire after five minutes,
-and session records for the dashboard.
+and session records for the dashboard. If you add a passkey, its public key, the
+name of the app that made it, and the date you added it. Your fingerprint, face or
+PIN never leaves your device.
 
 **Site and widget data.** The site address the widget runs on, the styling and copy
 you configure, the country and currency you choose, and whether you receive
@@ -145,8 +147,8 @@ the safeguards on the subprocessors page before the change takes effect.
 Traffic is encrypted in transit with TLS. Payment details are entered directly
 into Stripe's certified payment element inside the widget and never reach our
 servers. Access to production systems is restricted to the personnel who need it,
-under individual credentials, and logged. Sign-in uses one-time codes rather than
-passwords.
+under individual credentials, and logged. Sign-in uses one-time codes or
+passkeys rather than passwords.
 
 ## Your rights under the GDPR
 
