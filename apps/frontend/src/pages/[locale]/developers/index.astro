@@ -1,5 +1,6 @@
 ---
 import Container from "@/components/container.astro";
+import UserQuote from "@/components/userquote.astro";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/lib/links";
@@ -180,6 +181,8 @@ const dev = copy.developers;
           {dev.openSource.link.label}
         </a>
       </section>
+
+      <UserQuote />
 
       <div class="border-t border-qj-line pt-10">
         <div class="flex flex-col items-start gap-3.5 sm:flex-row sm:items-center">

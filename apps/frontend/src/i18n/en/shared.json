@@ -125,5 +125,14 @@
       "passkeyCancelled": "The passkey was not used. Do you want a code by email instead?",
       "signedIn": "Signed in. Redirecting to your dashboard..."
     }
+  },
+  "userQuote": {
+    "intro": "An open source developer on QuietJar",
+    "text": "certainly superior to anything else I've found online so far",
+    "name": "Andrew Clarke",
+    "project": {
+      "label": "TkinterWeb",
+      "href": "https://github.com/Andereoo/TkinterWeb"
+    }
   }
 }

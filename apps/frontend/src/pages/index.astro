@@ -6,6 +6,7 @@ import Features from "@/components/features.astro";
 import Hero from "@/components/hero.astro";
 import Polite from "@/components/polite.astro";
 import Pricing from "@/components/pricing.astro";
+import UserQuote from "@/components/userquote.astro";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
 import { localizedPath } from "@/lib/links";
@@ -23,6 +24,11 @@ const copy = dictionary(locale);
   <Features />
   <Polite />
   <Craft />
+  <section>
+    <div class="mx-auto max-w-[1180px] border-t border-qj-line px-10 py-[clamp(56px,7vw,88px)]">
+      <UserQuote />
+    </div>
+  </section>
   <Pricing />
   <Faq eyebrow={copy.faq.eyebrow} title={copy.faq.title} items={copy.faq.items} />
   <Cta secondary={copy.cta.secondary} secondaryHref={localizedPath(copy.cta.secondaryHref, locale)} />
