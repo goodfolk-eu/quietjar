@@ -156,7 +156,7 @@ House style from `references/writing.md` applies to all of it. AI writes the dra
 
 In place:
 
-- **Articles section** at `/en/articles/`. Each article is a Markdown file in `apps/frontend/src/content/articles/en/` with title, description, published and updated dates, pillar, FAQ and a draft flag. Drafts show in dev only.
+- **Articles section** at `/en/articles/`. Each article is a Markdown file in `apps/frontend/src/content/articles/en/` with title, description, published and updated dates, pillar, three Read next picks (`readNext`), FAQ and a draft flag. Drafts show in dev only.
 - **Structured data:** `Article` and `FAQPage` JSON-LD on every article, on top of the site-wide `Organization` and `WebApplication` nodes.
 - **Sitemap** with each article's own date, an **RSS feed** at `/en/articles/rss.xml`, and **llms.txt** plus a Markdown copy of every page, generated at build.
 - **robots.txt** allows AI crawlers.
@@ -199,7 +199,7 @@ AI does steps 1 to 4. The reviewer does step 5. Steps 6 and 7 can be either.
 3. **Test:** run every snippet and step on a real test site (Astro, Hugo, WordPress and so on) before writing about it. Note anything that did not work as expected.
 4. **Draft** in house style, following the article template above, with sources inline.
 5. **Review** against the checklist below. Send it back rather than fixing large problems by hand.
-6. **Publish:** submit through IndexNow, add internal links from two older articles.
+6. **Publish:** submit through IndexNow and link the article into the rest of the site. Choose its three Read next picks (`readNext` in the frontmatter, the articles a reader would want next), make it a pick of at least two older articles, and add links in the running text of at least two older articles. Leave their `updatedDate` alone for this.
 7. **Distribute:** one line for social, a reply where the question was asked.
 
 Review after 90 days: refresh, merge or remove.

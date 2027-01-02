@@ -4,6 +4,10 @@ description: Yes, both are real companies, and Stripe or PayPal handles your car
 publishedDate: 2026-12-24
 updatedDate: 2026-12-31
 pillar: audience
+readNext:
+  - ko-fi-vs-buy-me-a-coffee
+  - can-you-use-stripe-to-accept-donations
+  - ko-fi-alternatives
 draft: false
 faq:
   - question: Is Ko-fi safe to use for supporters?
@@ -58,7 +62,7 @@ Both platforms have a website widget, so you can pay without leaving the creator
 
 Check the website instead. Did you reach it the way you normally do, and is it really theirs? If you have doubts, open the creator's Ko-fi or Buy Me a Coffee page in a new tab and pay there.
 
-The payment options can differ as well. Ko-fi's hosted page can offer Apple Pay and Google Pay, while [its website widget](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget) cannot. A missing payment method in the widget is not a warning sign.
+The payment options can differ as well. Ko-fi's hosted page can offer [Apple Pay and Google Pay](/articles/donate-button-apple-pay-google-pay-ideal/), while [its website widget](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget) cannot. A missing payment method in the widget is not a warning sign.
 
 Did you get a Stripe link instead of a Ko-fi or Buy Me a Coffee page? Read [how to check a donate.stripe.com link](/articles/can-you-use-stripe-to-accept-donations/#is-a-donatestripecom-link-legit).
 

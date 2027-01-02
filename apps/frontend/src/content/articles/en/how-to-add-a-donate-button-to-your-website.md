@@ -3,6 +3,10 @@ title: How to add a donate button to your website
 description: "Four ways to add a donate button: PayPal, a payment link, a page like Ko-fi, or a widget. See the setup steps and what you keep of a €5 gift."
 publishedDate: 2026-12-30
 pillar: audience
+readNext:
+  - paypal-donate-button
+  - add-a-donation-button-to-astro
+  - add-a-donation-button-to-hugo
 draft: false
 faq:
   - question: How do I add a donate button to my website for free?
@@ -192,7 +196,7 @@ A normal button with a link works on nearly every builder. A form or a widget ne
 
 Open the page on your phone, in a private window, and tap the button yourself. Then look at four things:
 
-- **The name.** Will a stranger recognize who gets the money?
+- **The name.** Will a stranger recognize who gets the money? This is [how supporters can check a Ko-fi or Buy Me a Coffee page](/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/).
 - **The currency and the amounts.** Is there a small option, such as €3 or €5?
 - **The reason.** Does the page say what the money is for?
 - **The payment.** Ask a friend to give a small amount, and check that it arrives.

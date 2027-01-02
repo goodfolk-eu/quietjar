@@ -4,6 +4,10 @@ description: A donation goal widget shows how much you raised against a target. 
 publishedDate: 2026-11-16
 updatedDate: 2026-12-26
 pillar: goals
+readNext:
+  - best-donation-widgets-for-your-website
+  - donate-button-that-disappears-when-goal-is-met
+  - how-to-add-a-donate-button-to-your-website
 draft: false
 faq:
   - question: How do I show a donation goal with a progress bar on my website?
@@ -89,7 +93,7 @@ GiveWP is the exception. It is a free WordPress plugin with goal bars on its don
 
 QuietJar puts the goal inside the donate button itself. The button becomes a small card with a progress meter. Supporters pay right on your page, and the meter updates as donations come in. It works on any site that lets you paste HTML, and you do not need to be a nonprofit.
 
-When the goal is met, the button steps aside by default. With a monthly goal, it comes back on the first of the next month. That is the part most goal bars skip: they keep asking after the need is covered.
+When the goal is met, [the button steps aside](/articles/donate-button-that-disappears-when-goal-is-met/) by default. With a monthly goal, it comes back on the first of the next month. That is the part most goal bars skip: they keep asking after the need is covered.
 
 ## How to set up a goal with a progress bar in QuietJar
 

@@ -4,6 +4,10 @@ description: Yes, a donate button can hide itself once your goal is covered, the
 publishedDate: 2026-11-16
 updatedDate: 2026-12-14
 pillar: goals
+readNext:
+  - cover-your-hosting-bill-with-a-monthly-goal
+  - how-to-add-a-donation-goal-progress-bar-to-your-website
+  - best-donation-widgets-for-your-website
 faq:
   - question: Can a donate button hide itself automatically when the goal is reached?
     answer: Yes. With QuietJar, the button hides by default as soon as the goal is met, with no action from you. GiveWP on WordPress can also close a donation form at its goal. Ko-fi and Buy Me a Coffee have goals on their own pages, but their website buttons do not show goal progress and do not hide when the goal is met.
@@ -52,7 +56,7 @@ Then choose how the goal counts:
 
 ### 2. Attach the goal to your widget
 
-On the **Widget** page, pick the goal. The button becomes a small card with a progress meter that updates as donations come in.
+On the **Widget** page, pick the goal. The button becomes a small card with [a progress meter](/articles/how-to-add-a-donation-goal-progress-bar-to-your-website/) that updates as donations come in.
 
 Under **When the goal is reached**, you have three choices:
 
@@ -102,7 +106,7 @@ If we missed a tool that does this, let us know and we will add it.
 
 ## Can you build this yourself?
 
-If you are a developer, yes. You need a payment provider like Stripe, a webhook that records each payment, a running total per goal, a reset on the first of the month, and a script on your site that checks the total before it renders the button. Add caching so the check does not slow your page down.
+If you are a developer, yes. You need a payment provider like Stripe (check its [rules for donations](/articles/can-you-use-stripe-to-accept-donations/)), a webhook that records each payment, a running total per goal, a reset on the first of the month, and a script on your site that checks the total before it renders the button. Add caching so the check does not slow your page down.
 
 That is a few weekends of work. The question is who maintains it when the payment provider changes its API, or when a webhook fails silently in the middle of the month.
 

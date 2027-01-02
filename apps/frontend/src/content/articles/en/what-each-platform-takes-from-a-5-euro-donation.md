@@ -4,6 +4,10 @@ description: Ko-fi takes 0% or 5% of a tip, depending on one setting. Buy Me a C
 publishedDate: 2026-12-23
 updatedDate: 2026-12-31
 pillar: audience
+readNext:
+  - paypal-donate-button
+  - ko-fi-alternatives
+  - github-sponsors-guide
 draft: false
 faq:
   - question: What are Ko-fi's fees?
@@ -232,7 +236,7 @@ The fixed one. Of the €0.33 that Stripe takes from €5, €0.25 is there befo
 That leads to three practical choices:
 
 - **Suggest €5 rather than €2.** On €2, a standard card fee is €0.28, which is 14%.
-- **Offer iDEAL | Wero to Dutch supporters.** It is a little cheaper than a card on €5, and the gap grows with the amount.
+- **Offer [iDEAL | Wero to Dutch supporters](/articles/donate-button-apple-pay-google-pay-ideal/).** It is a little cheaper than a card on €5, and the gap grows with the amount.
 - **Check your Ko-fi mode.** If you only take one-time tips and do not need the Standard features, switching it off saves 5%.
 
 ## Which platform should you pick?

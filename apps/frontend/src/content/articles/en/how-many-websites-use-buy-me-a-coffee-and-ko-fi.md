@@ -3,6 +3,10 @@ title: How many websites use Buy Me a Coffee and Ko-fi buttons?
 description: About 28,000 domains have a Buy Me a Coffee or Ko-fi button or link on their home page. Original research with the numbers, a chart and the method.
 publishedDate: 2026-12-25
 pillar: audience
+readNext:
+  - is-ko-fi-safe-is-buy-me-a-coffee-legit
+  - ko-fi-vs-buy-me-a-coffee
+  - how-much-does-a-donate-button-make
 draft: false
 faq:
   - question: How many websites use Buy Me a Coffee?

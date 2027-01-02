@@ -3,6 +3,10 @@ title: How much does a donate button actually make?
 description: In 10 of 14 public cases, less than 50 a month. Real donation numbers from site owners and maintainers, with sources and a way to estimate yours.
 publishedDate: 2026-12-30
 pillar: audience
+readNext:
+  - best-donation-widgets-for-your-website
+  - how-many-websites-use-buy-me-a-coffee-and-ko-fi
+  - cover-your-hosting-bill-with-a-monthly-goal
 draft: false
 faq:
   - question: How much money does a donate button make?
@@ -105,7 +109,7 @@ Monthly support asks for a bigger promise, and it fits people who use something 
 
 ## What happens with a goal that ends?
 
-We make [QuietJar](/features/), a donate button that disappears once its goal is met, so we have a stake in this answer. Our one case is TCG Pocket Collection Tracker, a fan site for a trading card game. Marcel Panse, a QuietJar board member, runs that site.
+We make [QuietJar](/features/), [a donate button that disappears once its goal is met](/articles/donate-button-that-disappears-when-goal-is-met/), so we have a stake in this answer. Our one case is TCG Pocket Collection Tracker, a fan site for a trading card game. Marcel Panse, a QuietJar board member, runs that site.
 
 - **Before:** a Buy Me a Coffee button that averaged €30 a month.
 - **After:** a €50 goal for the September 2026 hosting bill raised €97 in 12 hours. Then the button disappeared until October.

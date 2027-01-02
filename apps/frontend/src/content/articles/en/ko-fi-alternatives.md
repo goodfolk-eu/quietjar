@@ -3,6 +3,10 @@ title: 10 best Ko-fi alternatives, by your reason for leaving
 description: Buy Me a Coffee is the closest Ko-fi alternative, but often a Ko-fi setting solves the problem. Ten options, with fees, wallets and who each one suits.
 publishedDate: 2026-12-27
 pillar: audience
+readNext:
+  - is-ko-fi-safe-is-buy-me-a-coffee-legit
+  - european-alternative-to-buy-me-a-coffee-and-patreon
+  - best-buy-me-a-coffee-alternatives
 draft: false
 faq:
   - question: What is the closest alternative to Ko-fi?
@@ -41,7 +45,7 @@ Mostly because of fees, payment methods, or a feature Ko-fi does only a little o
 
 New creators start on Ko-fi Standard, which takes 5% of everything, tips included. Ko-fi Free takes 0% of one-off tips. To switch, go to **Settings > Payment**, scroll to **Advanced**, open the details of Ko-fi Standard and choose **Prefer 0% on tips** ([Ko-fi's instructions](https://help.ko-fi.com/hc/en-us/articles/25143210488477-What-is-Ko-fi-Standard)).
 
-You lose the extras of Standard, such as supporter-only posts and custom colors. Memberships, monthly tips, shop sales and commissions still cost 5% ([Ko-fi's fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)). [Ko-fi Gold](https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold) removes that fee for $12 a month, which pays off above $240 a month. Check that Standard is off when you upgrade, or tips still cost 5%.
+You lose the extras of Standard, such as supporter-only posts and custom colors. Memberships, monthly tips, shop sales and commissions still cost 5% ([Ko-fi's fees](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)). [Ko-fi Gold](https://help.ko-fi.com/hc/en-us/articles/360005506873-What-is-Ko-fi-Gold) removes that fee for $12 a month, which [pays off above $240 a month](/articles/what-each-platform-takes-from-a-5-euro-donation/). Check that Standard is off when you upgrade, or tips still cost 5%.
 
 ### The page and the widget take different payments
 
@@ -58,7 +62,7 @@ So a Dutch reader can pay the usual way on your Ko-fi page, but may not find it 
 
 One creator [asked on Reddit](https://www.reddit.com/r/ContentCreators/comments/1lmcbzr/alternatives_to_kofi_that_keep_your_name_and/) for a Ko-fi alternative because receipts showed their name and email address. Ko-fi explains that this comes from PayPal: a personal account typically shows your legal name and email. With a PayPal Business account you choose what people see. With Stripe, supporters usually see only the text on their bank statement ([Ko-fi on personal information](https://help.ko-fi.com/hc/en-us/articles/115004001294-What-personal-information-is-shared-on-Ko-fi-as-a-creator)).
 
-PayPal can also hold payments for [up to 21 days](https://help.ko-fi.com/hc/en-us/articles/4417462197521-Why-are-my-PayPal-funds-on-hold). Another tool that pays you through PayPal can give you the same problem. Changing the payment account helps more than changing the platform.
+PayPal can also hold payments for [up to 21 days](https://help.ko-fi.com/hc/en-us/articles/4417462197521-Why-are-my-PayPal-funds-on-hold). Another tool that pays you through PayPal can give you the same problem. Our [PayPal donate button guide](/articles/paypal-donate-button/) shows what to do about a hold. Changing the payment account helps more than changing the platform.
 
 ## Ko-fi alternatives compared
 

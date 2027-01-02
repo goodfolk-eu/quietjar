@@ -4,6 +4,10 @@ description: Put the snippet in a partial, read your site id from hugo.toml, and
 publishedDate: 2026-11-16
 updatedDate: 2026-12-14
 pillar: audience
+readNext:
+  - donate-button-that-disappears-when-goal-is-met
+  - how-to-add-a-donation-goal-progress-bar-to-your-website
+  - how-much-does-a-donate-button-make
 draft: false
 faq:
   - question: How do I add a donate button to my Hugo site?
@@ -20,7 +24,7 @@ faq:
 
 To add a donation button to a Hugo site, put the QuietJar snippet in a partial and call that partial from your base template, just before `</body>`. Keep your site id in `hugo.toml` so it is not hardcoded in the template. The button then shows on every page, and supporters pay right there with Apple Pay, Google Pay, cards or iDEAL | Wero.
 
-The usual advice is to link to Ko-fi or a Stripe payment page. A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends, in the template style the [Hugo docs](https://gohugo.io/templates/types/) use today.
+The usual advice is to [link to Ko-fi or a Stripe payment page](/articles/how-to-add-a-donate-button-to-your-website/). A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends, in the template style the [Hugo docs](https://gohugo.io/templates/types/) use today.
 
 ## What do you need before you start?
 
@@ -106,7 +110,7 @@ Create a goal in your dashboard and paste its id into `hugo.toml`:
   goal = "qg_your_goal_id"
 ```
 
-The partial already passes it on. The button turns into a small card with a progress meter that updates as donations come in.
+The partial already passes it on. The button turns into a small card with [a progress meter for your goal](/articles/how-to-add-a-donation-goal-progress-bar-to-your-website/) that updates as donations come in.
 
 A goal is either **monthly**, which starts again on the first of each month, or **lifetime**, which keeps counting. Monthly goals fit running costs, and our guide on [covering your hosting bill with a monthly goal](/articles/cover-your-hosting-bill-with-a-monthly-goal/) walks through one. By default the widget hides once the goal is met and comes back next month. That is the idea behind [a donate button that disappears when the goal is met](/articles/donate-button-that-disappears-when-goal-is-met/).
 

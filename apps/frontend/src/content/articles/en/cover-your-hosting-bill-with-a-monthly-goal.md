@@ -4,6 +4,10 @@ description: Add up what your site really costs each month, set a goal for that 
 publishedDate: 2026-11-16
 updatedDate: 2026-12-14
 pillar: goals
+readNext:
+  - how-much-does-a-donate-button-make
+  - how-to-add-a-donation-goal-progress-bar-to-your-website
+  - donate-button-that-disappears-when-goal-is-met
 draft: false
 faq:
   - question: How do I cover my website's monthly hosting bill with donations?
@@ -85,7 +89,7 @@ Sign up with your email, add your site and your payout details, then:
 <script src="https://quietjar.com/js/latest/quietjar.js" async></script>
 ```
 
-It works on any site that lets you paste HTML. For framework-specific steps, see the [developer page](/developers/). If you do not have a website, share your hosted page at `quietjar.com/@yourname` instead.
+It works on any site that lets you paste HTML. We have step-by-step guides for [Astro](/articles/add-a-donation-button-to-astro/) and [Hugo](/articles/add-a-donation-button-to-hugo/), and the [developer page](/developers/) covers the rest. If you do not have a website, share your hosted page at `quietjar.com/@yourname` instead.
 
 ## What happens when the bill is covered?
 

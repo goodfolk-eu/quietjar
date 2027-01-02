@@ -4,6 +4,10 @@ description: Yes, there are European options. Liberapay, Tipeee, Steady, Petje.a
 publishedDate: 2026-11-16
 updatedDate: 2026-12-30
 pillar: audience
+readNext:
+  - donate-button-apple-pay-google-pay-ideal
+  - best-buy-me-a-coffee-alternatives
+  - can-you-use-stripe-to-accept-donations
 draft: false
 faq:
   - question: Is there a European alternative to Patreon?

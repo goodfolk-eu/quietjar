@@ -3,6 +3,10 @@ title: FUNDING.yml explained, and what it misses
 description: Where FUNDING.yml goes, every key GitHub supports, a full example to copy, and how to fix a Sponsor button that is missing, grey or sends people nowhere.
 publishedDate: 2026-12-29
 pillar: audience
+readNext:
+  - github-sponsors-guide
+  - add-a-support-button-to-your-docs-site
+  - cover-your-hosting-bill-with-a-monthly-goal
 draft: false
 faq:
   - question: Where do I put FUNDING.yml?

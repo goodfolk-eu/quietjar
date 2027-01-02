@@ -6,8 +6,15 @@ import ScrollableTables from "@/components/scrollabletables.astro";
 import organization from "@/i18n/data/en/organization.json";
 import { dictionary } from "@/i18n/t";
 import Layout from "@/layouts/Layout.astro";
-import { type Article, formatArticleDate, lastModified } from "@/lib/articles";
+import {
+  type Article,
+  articleSlug,
+  formatArticleDate,
+  getArticles,
+  lastModified,
+} from "@/lib/articles";
 import { localizedPath } from "@/lib/links";
+import { resolveReadNext } from "@/lib/read-next";
 
 interface Props {
   entry: Article;
@@ -21,6 +28,7 @@ const copy = dictionary(locale);
 const siteUrl = Astro.site ?? new URL("https://quietjar.com");
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const modified = lastModified(entry);
+const readNext = resolveReadNext(entry, await getArticles(locale));
 
 const faqItems = faq.map((item) => ({
   "@type": "Question",
@@ -83,6 +91,30 @@ const articleNode = {
   </Container>
 
   {faqItems.length > 0 && <Faq eyebrow={copy.articles.faqEyebrow} title={copy.articles.faqTitle} items={faqItems} />}
+
+  <section aria-labelledby="read-next" class="border-t border-qj-line">
+    <div class="mx-auto max-w-[1180px] px-10 py-[clamp(56px,7vw,88px)]">
+      <h2 id="read-next" class="font-display text-[clamp(24px,2.6vw,30px)] font-bold tracking-[-0.028em] text-qj-ink">
+        {copy.articles.readNext}
+      </h2>
+      <ul class="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+        {
+          readNext.map((article) => (
+            <li class="border-t border-qj-line pt-5">
+              <h3 class="text-pretty font-display text-[19px] font-bold leading-[1.25] tracking-[-0.022em]">
+                <a
+                  href={localizedPath(`/articles/${articleSlug(article)}/`, locale)}
+                  class="text-qj-ink hover:text-qj-blue">
+                  {article.data.title}
+                </a>
+              </h3>
+              <p class="mt-2 text-pretty text-[14.5px] leading-[1.62] text-qj-ink-2">{article.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <Cta />
 </Layout>

@@ -3,6 +3,10 @@ title: "GitHub Sponsors: setup, countries, payouts and limits"
 description: What GitHub Sponsors costs, which countries can join, how long approval and the first payout take, and what it cannot do. Checked on 31 December 2026.
 publishedDate: 2026-12-31
 pillar: audience
+readNext:
+  - funding-yml-explained
+  - add-a-support-button-to-your-docs-site
+  - can-you-use-stripe-to-accept-donations
 draft: false
 faq:
   - question: How does GitHub Sponsors work?
@@ -184,7 +188,7 @@ Start from where your users are.
 - you want people to give without an account
 - you have a clear cost to cover, like this month's hosting
 
-Ko-fi and Buy Me a Coffee both have a button that takes payment on your page. So does [QuietJar](/features/), which we make. With QuietJar you set a goal for a real cost, and the button disappears once supporters have covered it.
+Ko-fi and Buy Me a Coffee both have [a button that takes payment on your page](/articles/best-donation-widgets-for-your-website/). So does [QuietJar](/features/), which we make. With QuietJar you set a goal for a real cost, and the button disappears once supporters have covered it.
 
 QuietJar is no replacement for GitHub Sponsors if you and your supporters already have GitHub accounts. Here is what you give up:
 

@@ -4,6 +4,10 @@ description: Ko-fi is the best Buy Me a Coffee alternative for most creators. Co
 publishedDate: 2026-11-16
 updatedDate: 2026-12-30
 pillar: audience
+readNext:
+  - is-ko-fi-safe-is-buy-me-a-coffee-legit
+  - ko-fi-vs-buy-me-a-coffee
+  - what-each-platform-takes-from-a-5-euro-donation
 draft: false
 faq:
   - question: What is the closest alternative to Buy Me a Coffee?

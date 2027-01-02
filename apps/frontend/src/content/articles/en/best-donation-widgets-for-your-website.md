@@ -4,6 +4,10 @@ description: The best embeddable donation widgets for nonprofits, creators and s
 publishedDate: 2026-11-16
 updatedDate: 2026-12-30
 pillar: audience
+readNext:
+  - can-you-use-stripe-to-accept-donations
+  - paypal-donate-button
+  - donate-button-apple-pay-google-pay-ideal
 draft: false
 faq:
   - question: What is the best donation widget for my website?
@@ -83,7 +87,7 @@ Larger organizations often look at [Fundraise Up](https://fundraiseup.com/pricin
 
 Ko-fi is the cheapest option on paper. One-off tips carry no Ko-fi fee if you switch off its Standard mode, and the money goes straight into your own Stripe or PayPal account. New creators start with Standard mode on, which charges 5% on tips in exchange for extra features, so check your settings.
 
-Its website widget comes as a floating button or a tip panel, and supporters pay without leaving your site or creating an account. The widget takes fewer payment methods than the hosted page. With Stripe connected, the page can show Apple Pay, Google Pay and local bank methods. Wallets do not work in the widget yet, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), and the widget forms we opened showed only cards and PayPal. Ko-fi also has memberships, a shop and commissions.
+Its website widget comes as a floating button or a tip panel, and supporters pay without leaving your site or creating an account. The widget takes fewer payment methods than the hosted page. With Stripe connected, the page can show Apple Pay, Google Pay and local bank methods. [Wallets like Apple Pay](/articles/donate-button-apple-pay-google-pay-ideal/) do not work in the widget yet, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget), and the widget forms we opened showed only cards and PayPal. Ko-fi also has memberships, a shop and commissions.
 
 **Best for:** creators who want a hosted page, a shop or memberships next to their tips, and who want the lowest platform fee.
 

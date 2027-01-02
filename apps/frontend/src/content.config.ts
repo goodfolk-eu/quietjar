@@ -27,6 +27,12 @@ const articles = defineCollection({
     publishedDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     pillar: z.enum(["goals", "craft", "audience", "quiet"]),
+    // Slugs without a locale. resolveReadNext fails the build on a slug that is
+    // missing, a draft or the article itself.
+    readNext: z
+      .array(z.string())
+      .length(3)
+      .refine((slugs) => new Set(slugs).size === slugs.length, "readNext has a duplicate slug"),
     faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     draft: z.boolean().default(false),
   }),

@@ -81,6 +81,25 @@
         "path": "/articles/best-buy-me-a-coffee-alternatives/"
       }
     ],
+    "guidesHeading": "Guides",
+    "guideLinks": [
+      {
+        "title": "Accept donations with Stripe",
+        "path": "/articles/can-you-use-stripe-to-accept-donations/"
+      },
+      {
+        "title": "Add a PayPal donate button",
+        "path": "/articles/paypal-donate-button/"
+      },
+      {
+        "title": "Is Ko-fi safe?",
+        "path": "/articles/is-ko-fi-safe-is-buy-me-a-coffee-legit/"
+      },
+      {
+        "title": "Donation widgets compared",
+        "path": "/articles/best-donation-widgets-for-your-website/"
+      }
+    ],
     "copyright": "Copyright © {year} QuietJar · A quiet way to accept support.",
     "poweredBy": "Powered by",
     "sourceCode": "QuietJar source code",

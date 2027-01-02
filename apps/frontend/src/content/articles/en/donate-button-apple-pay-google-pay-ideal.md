@@ -4,6 +4,10 @@ description: Donorbox, Ko-fi, PayRequest, Stripe Payment Links and QuietJar supp
 publishedDate: 2026-11-16
 updatedDate: 2026-12-25
 pillar: audience
+readNext:
+  - can-you-use-stripe-to-accept-donations
+  - paypal-donate-button
+  - european-alternative-to-buy-me-a-coffee-and-patreon
 draft: false
 faq:
   - question: Which donation button supports Apple Pay, Google Pay and iDEAL | Wero?

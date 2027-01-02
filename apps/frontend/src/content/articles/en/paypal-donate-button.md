@@ -4,6 +4,10 @@ description: Make a PayPal donate button with a personal or business account. Se
 publishedDate: 2026-12-26
 updatedDate: 2026-12-30
 pillar: audience
+readNext:
+  - can-you-use-stripe-to-accept-donations
+  - best-donation-widgets-for-your-website
+  - how-to-add-a-donate-button-to-your-website
 draft: false
 faq:
   - question: Can I create a PayPal donate button with a personal account?
@@ -179,7 +183,7 @@ Usually not. PayPal says donors without an account can [pay by card](https://www
 
 That form is long, though. For a €5 donation it asked for the card details, name, address, phone number and email. Someone who already has PayPal can log in instead.
 
-We saw no Apple Pay, Google Pay or iDEAL | Wero on those three pages. We used one desktop browser, so your donors may see something else.
+We saw no [Apple Pay, Google Pay or iDEAL | Wero](/articles/donate-button-apple-pay-google-pay-ideal/) on those three pages. We used one desktop browser, so your donors may see something else.
 
 ## What can go wrong, and how do you fix it?
 

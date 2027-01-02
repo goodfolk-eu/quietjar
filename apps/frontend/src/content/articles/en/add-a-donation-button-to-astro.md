@@ -4,6 +4,10 @@ description: Run npx astro add @quietjar/astro and add your site key. The button
 publishedDate: 2026-11-16
 updatedDate: 2026-12-24
 pillar: audience
+readNext:
+  - how-to-add-a-donation-goal-progress-bar-to-your-website
+  - cover-your-hosting-bill-with-a-monthly-goal
+  - how-much-does-a-donate-button-make
 draft: false
 faq:
   - question: How do I add a donate button to my Astro site?
@@ -20,7 +24,7 @@ faq:
 
 To add a donation button to an Astro site, run `npx astro add @quietjar/astro` and put your site key in `astro.config.mjs`. The button then shows up on every page. Supporters pay right on your page, with Apple Pay, Google Pay, cards or iDEAL | Wero.
 
-The usual advice is to link to Ko-fi or a Stripe payment page. A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends. We ran every step on a fresh Astro 7.5 site in December 2026.
+The usual advice is to link to Ko-fi or [a Stripe payment page](/articles/can-you-use-stripe-to-accept-donations/). A link like that works, but visitors leave your site to pay, and the button asks forever. This guide shows the QuietJar way, with a goal that ends. We ran every step on a fresh Astro 7.5 site in December 2026.
 
 ## What do you need before you start?
 

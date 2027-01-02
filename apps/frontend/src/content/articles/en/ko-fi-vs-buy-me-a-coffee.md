@@ -4,6 +4,10 @@ description: Ko-fi is cheaper for one-time tips if you switch off Standard mode.
 publishedDate: 2026-12-23
 updatedDate: 2026-12-30
 pillar: audience
+readNext:
+  - is-ko-fi-safe-is-buy-me-a-coffee-legit
+  - what-each-platform-takes-from-a-5-euro-donation
+  - how-many-websites-use-buy-me-a-coffee-and-ko-fi
 draft: false
 faq:
   - question: Is Ko-fi cheaper than Buy Me a Coffee?
@@ -133,7 +137,7 @@ The payment methods in the widget can differ from those on the hosted page. We o
 - **Ko-fi.** The hosted pages of three creators showed cards and Bancontact, and one of them showed iDEAL | Wero too. The widget forms of the same three offered cards, plus PayPal for two of them. Apple Pay and Google Pay are "not currently possible" in the widget, says [Ko-fi's help center](https://help.ko-fi.com/hc/en-us/articles/360018381678-Ko-fi-tip-widget).
 - **Buy Me a Coffee.** The hosted pages of three creators showed iDEAL | Wero and cards. We opened the website widget of one of them, and it showed the same two.
 
-We stopped before paying, and our browser could not show Apple Pay. What your supporters see depends on their country, device and browser, and on your currency and Stripe settings. So open your own widget and look before you decide.
+We stopped before paying, and our browser could not show [Apple Pay, which needs the right device](/articles/donate-button-apple-pay-google-pay-ideal/). What your supporters see depends on their country, device and browser, and on your currency and Stripe settings. So open your own widget and look before you decide.
 
 Pick on fit. The tip panel suits a sidebar or an about page. The floating widget suits a blog where you want the option visible everywhere.
 
